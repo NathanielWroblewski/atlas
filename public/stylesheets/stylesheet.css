@@ -1,0 +1,77 @@
+html, body {
+  overflow: hidden;
+  background: #000000;
+  height: 100vh;  
+  height: 100dvh;
+}
+
+.sans-serif {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+  color: #444444;
+}
+
+.serif {
+  font-family: "Libre Baskerville", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  color: #444444;
+}
+
+.prompt {
+  background-color: #eeeeee;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.column {
+  width: 800px;
+  margin: 0 auto;
+}
+
+.prompt .column {
+  padding: 1rem 0rem;
+}
+
+.quiz-config {
+  display: flex;
+  gap: 5px;
+}
+
+.submit {
+  margin-left: auto;
+}
+
+.submit:hover {
+  cursor: pointer;
+}
+
+.loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eeeeee;
+  color: #9ab;
+  font: 14px system-ui, sans-serif;
+  letter-spacing: .08em;
+  transition: opacity .8s;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.loading.done { opacity: 0; }
+
+#globe {
+  height: 100%; 
+}
+
+.center {
+  text-align: center;
+}

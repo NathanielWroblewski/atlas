@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Copyright (c) 2026 Nathaniel Wroblewski -->
+    <!-- I am making my contributions/submissions to this project solely in my -->
+    <!-- personal capacity and am not conveying any rights to any intellectual -->
+    <!-- property of any third parties. -->
+  
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A satisfying geography quiz" />
+
+    <title>Atlas</title>
+
+    <!-- Load fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Libre+Baskerville&display=swap" />
+
+    <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Montserrat:600|Libre+Baskerville" />
+    <link rel="stylesheet" type="text/css" href="/atlas/public/stylesheets/reset.css" />
+    <link rel="stylesheet" type="text/css" href="/atlas/public/stylesheets/stylesheet.css" />
+    <link rel="stylesheet" type="text/css" href="/atlas/public/stylesheets/cesium.css" />
+
+    <!-- TODO: favicon -->
+
+    <!-- Twitter card data -->
+    <meta name="twitter:card" value="summary">
+    <meta name="twitter:title" content="Atlas">
+    <meta name="twitter:description" content="A satisfying geography quiz">
+    <!-- <meta name="twitter:image" content="//d9n2q0aon7p4b.cloudfront.net/images/screenshot.png"> -->
+
+    <!-- Open Graph data -->
+    <meta property="og:title" content="Atlas" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.nathaniel.ai/atlas" />
+    <!-- <meta property="og:image" content="//d9n2q0aon7p4b.cloudfront.net/images/screenshot.png" /> -->
+    <meta property="og:description" content="A satisfying geography quiz" />
+    <meta property="og:site_name" content="Atlas" />
+
+    <!-- Schema.org markup for Google+ -->
+    <meta itemprop="name" content="Atlas">
+    <meta itemprop="description" content="A satisfying geography quiz">
+    <!-- <meta itemprop="image" content="//d9n2q0aon7p4b.cloudfront.net/images/screenshot.png"> -->
+
+    <script src="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Cesium.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  </head>
+  <body>
+    <div id="globe"></div>
+    <div class="prompt"></div>
+    <div class="loading">LOADING…</div>
+  </body>
+  <script type="module" src="/atlas/public/javascripts/main.js"></script>
+  <script type="text/javascript" src="/atlas/public/javascripts/globe.js"></script>
+</html>

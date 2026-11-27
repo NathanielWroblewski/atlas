@@ -1,0 +1,87 @@
+import FiniteStateMachine from './finite_state_machine.js'
+import {
+  ALL_SOLUTION_TYPES,
+  ALL_SOLUTION_OBJECTS,
+  ALL_FILTERS,
+  ALL_BORDER_OPTIONS
+} from '../constants/config.js'
+import { isPlainObject } from '../utils/type.js'
+
+// Copyright (c) 2026 Nathaniel Wroblewski
+//
+// I am making my contributions/submissions to this project solely in my
+// personal capacity and am not conveying any rights to any intellectual
+// property of any third parties.
+
+const CONFIGURE_QUIZ = 'configure_quiz'
+const PROMPT_USER = 'prompt_user'
+const SEE_SOLUTION = 'see_solution'
+const SUMMARY = 'summary'
+
+// Application transitions:
+// ┌──▶ configure_quiz ──▶ prompt_user ⇄ see_solution ──▶ summary ──┐
+// └────────────────────────────────────────────────────────────────┘
+// TODO: consider invalid form state
+const TRANSITIONS = [
+  { from: CONFIGURE_QUIZ, to: PROMPT_USER },
+  { from: PROMPT_USER, to: SEE_SOLUTION },
+  { from: SEE_SOLUTION, to: PROMPT_USER },
+  { from: SEE_SOLUTION, to: SUMMARY },
+  { from: SUMMARY, to: CONFIGURE_QUIZ },
+]
+
+class GameState extends FiniteStateMachine {
+  constructor ({ transitions = TRANSITIONS, state = CONFIGURE_QUIZ }) {
+    super({ transitions, state })
+
+    this.data = {
+      config: {}
+    }
+  }
+
+  configureQuiz () {
+    this.transition(CONFIGURE_QUIZ) 
+  }
+
+  promptUser () {
+    if (this.isValidConfiguration(this.data.config)) {
+      this.transition(PROMPT_USER)      
+    }
+  }
+
+  seeSolution () {
+    this.transition(SEE_SOLUTION)
+  }
+
+  summary () {
+    this.transition(SUMMARY)
+  }
+
+  setConfiguration (newConfiguration) {    
+    if (this.isValidConfiguration(newConfiguration)) {
+      this.data.config = newConfiguration
+    }
+  }
+
+  getConfiguration () {
+    return JSON.parse(JSON.stringify(this.data.config))
+  }
+  
+  isValidConfiguration (config) {
+    return (
+      isPlainObject(config)
+      && ALL_SOLUTION_TYPES.includes(config.solution_type)
+      && ALL_SOLUTION_OBJECTS.includes(config.solution_object)
+      && ALL_FILTERS.includes(config.filter)
+      && ALL_BORDER_OPTIONS.includes(config.show_borders)
+    )
+  }
+
+  populateQuestionBank () {
+    if (this.isValidConfiguration(this._config)) {
+      // TODO
+    }    
+  }
+}
+
+export default GameState

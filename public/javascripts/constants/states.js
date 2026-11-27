@@ -1,0 +1,45 @@
+import STATES_GEOJSON from '../data/states.slim.geojson' with { type: 'json' }
+import { MAP_COUNTRY_TO_CONTINENT } from './countries.js'
+import {
+  FILTER_NONE,
+  FILTER_AFRICA,
+  FILTER_ASIA,
+  FILTER_EUROPE,
+  FILTER_NORTH_AMERICA,
+  FILTER_OCEANIA,
+  FILTER_SOUTH_AMERICA,
+} from './config.js'
+
+// Copyright (c) 2026 Nathaniel Wroblewski
+//
+// I am making my contributions/submissions to this project solely in my
+// personal capacity and am not conveying any rights to any intellectual
+// property of any third parties.
+
+const MAP_CONTINENT_TO_STATE_NAMES = STATES_GEOJSON.features.reduce((memo, state) => {
+  const country = state.properties.admin === 'China' ? "People's Republic of China" : state.properties.admin
+  const continent = MAP_COUNTRY_TO_CONTINENT[country]
+  const fullName = `${state.properties.name_en}, ${state.properties.admin}`
+  const names = memo[continent] ||= []
+
+  names.push(fullName)
+
+  return memo
+}, {}) 
+
+export const MAP_FILTER_TO_STATES_PROMPT = {
+  [FILTER_AFRICA]: MAP_CONTINENT_TO_STATE_NAMES.Africa,
+  [FILTER_ASIA]: MAP_CONTINENT_TO_STATE_NAMES.Asia,
+  [FILTER_EUROPE]: MAP_CONTINENT_TO_STATE_NAMES.Europe,
+  [FILTER_NORTH_AMERICA]: MAP_CONTINENT_TO_STATE_NAMES['North America'],
+  [FILTER_OCEANIA]: MAP_CONTINENT_TO_STATE_NAMES.Oceania,
+  [FILTER_SOUTH_AMERICA]: MAP_CONTINENT_TO_STATE_NAMES['South America'],
+  [FILTER_NONE]: [ 
+    ...MAP_CONTINENT_TO_STATE_NAMES.Africa,
+    ...MAP_CONTINENT_TO_STATE_NAMES.Asia,
+    ...MAP_CONTINENT_TO_STATE_NAMES.Europe,
+    ...MAP_CONTINENT_TO_STATE_NAMES['North America'],
+    ...MAP_CONTINENT_TO_STATE_NAMES.Oceania,
+    ...MAP_CONTINENT_TO_STATE_NAMES['South America'],
+  ]
+}
