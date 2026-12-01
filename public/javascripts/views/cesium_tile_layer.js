@@ -1,10 +1,5 @@
-import { TILE_URL_TEMPLATE, TILE_SIZE, MIN_ZOOM, MAX_ZOOM, CREDIT } from '../constants/cesium.js'
-import { importWithFallback } from '../utils/import.js'
-
-const Cesium = await importWithFallback(
-  'https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Cesium.js',
-  '../vendor/cesium@v1.120.0.min.js'
-)
+import { TILE_SIZE, MIN_ZOOM, MAX_ZOOM, CREDIT } from '../constants/cesium.js'
+import { TILE_URL_TEMPLATE } from '../constants/media.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -12,10 +7,10 @@ const Cesium = await importWithFallback(
 // personal capacity and am not conveying any rights to any intellectual
 // property of any third parties.
 
-export const render = tileLayer => {
-  const provider = new Cesium.UrlTemplateImageryProvider({
+const render = ({ tileLayer, cesium }) => {
+  const provider = new cesium.UrlTemplateImageryProvider({
     url: TILE_URL_TEMPLATE.replace('{y}', '{reverseY}'),
-    tilingScheme: new Cesium.GeographicTilingScheme(),
+    tilingScheme: new cesium.GeographicTilingScheme(),
     tileWidth: TILE_SIZE,
     tileHeight: TILE_SIZE,
     minimumLevel: MIN_ZOOM,
@@ -25,6 +20,8 @@ export const render = tileLayer => {
 
   const layer = tileLayer.addImageryProvider(provider)
 
-  layer.minificationFilter  = Cesium.TextureMinificationFilter.LINEAR
-  layer.magnificationFilter = Cesium.TextureMagnificationFilter.LINEAR
+  layer.minificationFilter  = cesium.TextureMinificationFilter.LINEAR
+  layer.magnificationFilter = cesium.TextureMagnificationFilter.LINEAR
 }
+
+export default render

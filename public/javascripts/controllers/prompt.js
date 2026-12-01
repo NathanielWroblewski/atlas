@@ -1,6 +1,13 @@
 import Base from './base.js'
 import Dealer from '../models/dealer.js'
 import renderPrompt from '../views/prompt.js'
+import { ST_PINPOINT, ST_NAME } from '../constants/config.js'
+import { importWithFallback } from '../utils/import.js'
+
+const Cesium = await importWithFallback(
+  'https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Cesium.js',
+  '../vendor/cesium@v1.120.0.min.js'
+)
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -14,19 +21,32 @@ class Prompt extends Base {
     
     this.dealer = new Dealer({ config: gameState.getConfiguration() })
     this.dealer.hit()
+
+    this.guess = null;
   }
   
-  render ({ element }) {
-    renderPrompt({ element, prompt: this.dealer.last() })
+  render ({ element, gameState }) {
+    const { solution_type } = gameState.getConfiguration()
+
+    renderPrompt({ element, solutionType: solution_type, prompt: this.dealer.last() })
   }
 
-  setListeners ({ gameState }) {
-    // if naming countries
+  setListeners ({ gameState, globe }) {
+    const { solution_type } = gameState.getConfiguration()
+    
+    if (solution_type === ST_PINPOINT) {
+      globe.setPinOnClick(location => this.setGuess(location))
+    }
+
+    if (gameState.solutionType === ST_NAME) {
       // TODO: Listen to user input
-      // TODO: Listen to submit
-    // else if pinpointing
-      // TODO: Listen to pin drag and drop
-      // TODO: listen to submit
+    }
+
+    // TODO: on submit    
+  }
+
+  setGuess (newGuess) {
+    this.guess = newGuess
   }
 
   removeListeners () {

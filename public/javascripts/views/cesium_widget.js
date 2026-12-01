@@ -9,3 +9,5 @@ const render = widget => {
 
   widget.resolutionScale = DPR
 }
+
+export default render

@@ -17,24 +17,25 @@ const CONTROLLERS = {
 }
 
 class Router {
-  constructor ({ element, gameState }) {
+  constructor ({ element, gameState, globe }) {
     this.element = element
     this.gameState = gameState
+    this.globe = globe
 
     this.gameState.on('change', () => this.update())
     this.controller = null
   }
 
   update () {
-    const { element, gameState } = this
+    const { element, gameState, globe } = this
 
     if (this.controller) {
-      this.controller.removeListeners({ element, gameState })
+      this.controller.removeListeners({ element, gameState, globe })
     }
 
     this.controller = new CONTROLLERS[gameState.state]({ gameState })
     this.controller.render({ element, gameState })
-    this.controller.setListeners({ element, gameState })
+    this.controller.setListeners({ element, gameState, globe })
     this.controller.run({ element, gameState })
   }
 }

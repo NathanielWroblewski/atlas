@@ -21,7 +21,7 @@ html, body {
   color: #444444;
 }
 
-.prompt {
+.banner {
   background-color: #eeeeee;
   position: fixed;
   top: 0;
@@ -32,10 +32,6 @@ html, body {
 .column {
   width: 800px;
   margin: 0 auto;
-}
-
-.prompt .column {
-  padding: 1rem 0rem;
 }
 
 .quiz-config {
@@ -74,4 +70,36 @@ html, body {
 
 .center {
   text-align: center;
+}
+
+.small {
+  font-size: 0.8rem;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  align-items: center;
+}
+
+.current-prompt {
+  flex: 1;
+  text-align: center;
+}
+
+.italicize {
+  font-style: italic;
+}
+
+.light {
+  color: #888888;
+}
+
+.quiz-config {
+  padding: 1rem 0rem;
+}
+
+.prompt {
+  padding: 0.5rem 0rem; 
 }

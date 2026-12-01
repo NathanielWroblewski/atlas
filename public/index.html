@@ -44,13 +44,18 @@
     <!-- <meta itemprop="image" content="//d9n2q0aon7p4b.cloudfront.net/images/screenshot.png"> -->
 
     <script src="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Cesium.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+    <script>
+      // If CDN is unavailable, use vendored source
+      window.Cesium || document.write(
+        '<script src="/atlas/public/javascripts/vendor/cesium@1.120.0"><\/script>'
+      )
+    </script>
   </head>
   <body>
     <div id="globe"></div>
-    <div class="prompt"></div>
+    <div class="banner"></div>
     <div class="loading">LOADING…</div>
   </body>
   <script type="module" src="/atlas/public/javascripts/main.js"></script>
-  <script type="text/javascript" src="/atlas/public/javascripts/globe.js"></script>
+  <!-- <script type="text/javascript" src="/atlas/public/javascripts/globe.js"></script> -->
 </html>
