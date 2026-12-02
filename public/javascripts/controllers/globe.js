@@ -7,12 +7,16 @@ import renderTileLayer from '../views/cesium_tile_layer.js'
 import renderZoomLimits from '../views/cesium_zoom_limits.js'
 import renderClouds from '../views/cesium_clouds.js'
 import { PIN_IMG } from '../constants/media.js'
+import { SO_COUNTRIES, SO_STATES } from '../constants/config.js'
+import { nameToGeoJSON } from '../utils/name_to_geo.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
 // I am making my contributions/submissions to this project solely in my
 // personal capacity and am not conveying any rights to any intellectual
 // property of any third parties.
+
+const HIGHLIGHT_COLOR = '#ffd54a'
 
 class Globe extends Base {
   constructor ({ element, loading, cesium }) {
@@ -28,14 +32,20 @@ class Globe extends Base {
       skyBox: false,
       orderIndependentTranslucency: false,
     })
+    // pinpointing
     const billboards = this.widget.scene.primitives.add(new cesium.BillboardCollection())
     this.pin = billboards.add({
       image: PIN_IMG,
       position: cesium.Cartesian3.ZERO,
       show: false,
       verticalOrigin: cesium.VerticalOrigin.BOTTOM,
-      disableDepthTestDistance: Number.POSITIVE_INFINITY,
     })  
+    // highlighting
+    this.dataSourceCollection = new cesium.DataSourceCollection()
+    this.dataSourceDisplay = new cesium.DataSourceDisplay({
+      scene: this.widget.scene,
+      dataSourceCollection: this.dataSourceCollection,
+    })
   }
 
   render () {
@@ -54,6 +64,8 @@ class Globe extends Base {
 
   setListeners () {
     const globe = this.widget.scene.globe
+
+    // Loading screen
     let ready = false
 
     this.widget.scene.globe.tileLoadProgressEvent.addEventListener(pending => {
@@ -65,16 +77,27 @@ class Globe extends Base {
 
     setTimeout(() => this.loading.classList.add('done'), 8000) // safety net
     
-    this.handleResize = () => this.renderZoomLimits(this.widget)
+    // Resizing window
+    this.handleResize = () => renderZoomLimits({ widget: this.widget, cesium: this.cesium })
 
     window.addEventListener('resize', this.handleResize)
     
     // TODO: Country Highlighting
+    this._preRenderDataSourceDisplay = () => {
+      this.dataSourceDisplay.update(this.widget.clock.currentTime)
+    }
+
+    this.widget.scene.preRender.addEventListener(this._preRenderDataSourceDisplay)
   }
 
   removeListeners () {
+    // Remove resetting zoom limits on resize
     window.removeEventListener('resize', this.handleResize)
-    // TODO: Remove country highlighting
+
+    // Remove country highlighting
+    if (this._preRenderDataSourceDisplay) {
+      this.widget.scene.preRender.removeEventListener(this._preRenderDataSourceDisplay)
+    }
   }
 
   setPinOnClick (setGuessHandler) {
@@ -96,6 +119,65 @@ class Globe extends Base {
 
       setGuessHandler(cartesian)
     }, cesium.ScreenSpaceEventType.LEFT_CLICK)
+  }
+
+  findLocation (solutionObject, prompt) {
+    return nameToGeoJSON(solutionObject, prompt)
+  }
+
+  async highlightLocation (solutionObject, geoJSON) {
+    const cesium = this.cesium
+    const color = cesium.Color.fromCssColorString(HIGHLIGHT_COLOR)
+
+    if ([SO_COUNTRIES, SO_STATES].includes(solutionObject)) { 
+      this.highlight = await cesium.GeoJsonDataSource.load(
+        { type: 'FeatureCollection', features: [geoJSON] },
+        { clampToGround: true, fill: color.withAlpha(0.18), stroke: color, strokeWidth: 3  },
+      )
+
+      // clamped polygons don't draw outlines, so add the border as clamped polylines
+      const border = this.drawBorder(this.highlight)
+    }
+
+    this.dataSourceCollection.add(this.highlight)
+  }
+
+  drawBorder (country) {
+    const cesium = this.cesium
+    const points = []
+
+    for (const e of [...country.entities.values]) {
+      if (!e.polygon) continue;
+
+      const positions = e.polygon.hierarchy.getValue(this.widget.clock.currentTime).positions;
+
+      points.push(...positions);
+
+      this.highlight.entities.add({
+        polyline: {
+          positions: [...positions, positions[0]],
+          clampToGround: true,
+          width: 3,
+           material: cesium.Color.fromCssColorString(HIGHLIGHT_COLOR),
+        },
+      });
+    }
+
+    return points
+  }
+
+  clearHighlightedLocation () {
+    if (this.highlight) {
+      this.dataSourceCollection.remove(this.highlight, true)
+    }
+  }
+
+  hidePin () {
+    this.pin.show = false
+  }
+
+  flyToHighlighted () {
+    
   }
 }
 

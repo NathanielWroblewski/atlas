@@ -2,12 +2,6 @@ import Base from './base.js'
 import Dealer from '../models/dealer.js'
 import renderPrompt from '../views/prompt.js'
 import { ST_PINPOINT, ST_NAME } from '../constants/config.js'
-import { importWithFallback } from '../utils/import.js'
-
-const Cesium = await importWithFallback(
-  'https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Cesium.js',
-  '../vendor/cesium@v1.120.0.min.js'
-)
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -16,12 +10,16 @@ const Cesium = await importWithFallback(
 // property of any third parties.
 
 class Prompt extends Base {
-  constructor ({ gameState }) {
+  constructor ({ element, gameState }) {
     super({ gameState })
+    
+    this.element = element
+    this.gameState = gameState
     
     this.dealer = new Dealer({ config: gameState.getConfiguration() })
     this.dealer.hit()
 
+    this.status = 'prompt'
     this.guess = null;
   }
   
@@ -42,11 +40,56 @@ class Prompt extends Base {
       // TODO: Listen to user input
     }
 
-    // TODO: on submit    
+    this._handleSubmit = event => {
+      event.preventDefault()
+      this.handleSubmit(globe, gameState)
+    }
+
+    document.addEventListener('submit', this._handleSubmit)
   }
 
   setGuess (newGuess) {
     this.guess = newGuess
+  }
+
+  handleSubmit (globe, gameState) {    
+    this.status === 'prompt'
+      ? this.handleGuessSubmission(globe, gameState)
+      : this.handleNextPrompt(globe, gameState)
+  }
+
+  handleGuessSubmission (globe, gameState) {
+    this.guess
+      ? this.showSolution(globe, gameState)
+      : undefined // Display error to drop a pin first
+  }
+
+  handleNextPrompt (globe, gameState) {
+    if (this.dealer.isStockExhausted()) {
+      // TODO: to summary
+    } else {
+      globe.clearHighlightedLocation()
+      globe.hidePin()
+      
+      this.status = 'prompt'
+      this.guess = null
+      this.dealer.hit()
+      this.render({ element: this.element, gameState })
+    }
+  }
+
+  showSolution (globe, gameState) {    
+    const answer = this.dealer.last()
+    const { solution_object } = gameState.getConfiguration()
+    const geojson = globe.findLocation(solution_object, answer)
+
+    this.status = 'solution'
+
+    // TODO: Support capitals
+    globe.highlightLocation(solution_object, geojson)
+    globe.flyToHighlighted(answer)
+    // TODO: Show right/wrong and score?
+
   }
 
   removeListeners () {

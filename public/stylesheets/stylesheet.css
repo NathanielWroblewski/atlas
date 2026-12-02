@@ -76,16 +76,18 @@ html, body {
   font-size: 0.8rem;
 }
 
-.row {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
 }
 
-.current-prompt {
-  flex: 1;
-  text-align: center;
+.left {
+  justify-self: start;
+}
+
+.right {
+  justify-self: end;
 }
 
 .italicize {

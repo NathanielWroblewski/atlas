@@ -1,0 +1,27 @@
+import COUNTRIES_GEOJSON from '../data/countries.slim.geojson' with { type: 'json' }
+import STATES_GEOJSON from '../data/states.slim.geojson' with { type: 'json' }
+import COUNTRY_CAPITALS_GEOJSON from '../data/countries.capitals.slim.geojson' with { type: 'json' }
+import STATE_CAPITALS_GEOJSON from '../data/states.capitals.slim.geojson' with { type: 'json' }
+import { SO_COUNTRIES, SO_STATES, SO_COUNTRY_CAPITALS, SO_STATE_CAPITALS } from '../constants/config.js'
+
+const SOLUTION_OBJECT_TO_DATASET = {
+  [SO_COUNTRIES]: COUNTRIES_GEOJSON,
+  [SO_STATES]: STATES_GEOJSON,
+  [SO_COUNTRY_CAPITALS]: COUNTRY_CAPITALS_GEOJSON,
+  [SO_STATE_CAPITALS]: STATE_CAPITALS_GEOJSON,
+}
+
+const SOLUTION_OBJECT_TO_NAME_ATTR = {
+  [SO_COUNTRIES]: 'NAME_EN',
+  [SO_STATES]: 'name_en',
+  [SO_COUNTRY_CAPITALS]: 'name',
+  [SO_STATE_CAPITALS]: 'name',
+}
+
+export const nameToGeoJSON = (solutionObject, name) => {
+  const dataset = SOLUTION_OBJECT_TO_DATASET[solutionObject]
+  const nameAttribute = SOLUTION_OBJECT_TO_NAME_ATTR[solutionObject]
+  const entityName = name.split(',')[0]
+
+  return dataset.features.find(entity => entity.properties[nameAttribute] === entityName)
+}

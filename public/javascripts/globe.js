@@ -134,7 +134,7 @@ cloudImg.onload = () => {
   }));
 
   const smooth = (t) => { t = Math.min(Math.max(t, 0), 1); return t * t * (3 - 2 * t); };
-  let angle = 0, last = performance.now();
+  let angle = 0, last = window.performance.now();
 
   scene.preRender.addEventListener(() => {
     const h = scene.camera.positionCartographic.height;
