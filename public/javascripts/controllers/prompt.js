@@ -78,7 +78,7 @@ class Prompt extends Base {
     }
   }
 
-  showSolution (globe, gameState) {    
+  async showSolution (globe, gameState) {    
     const answer = this.dealer.last()
     const { solution_object } = gameState.getConfiguration()
     const geojson = globe.findLocation(solution_object, answer)
@@ -86,8 +86,8 @@ class Prompt extends Base {
     this.status = 'solution'
 
     // TODO: Support capitals
-    globe.highlightLocation(solution_object, geojson)
-    globe.flyToHighlighted(answer)
+    const points = await globe.highlightLocation(solution_object, geojson)
+    globe.flyToLocation(points)
     // TODO: Show right/wrong and score?
 
   }

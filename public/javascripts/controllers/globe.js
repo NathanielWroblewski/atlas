@@ -128,6 +128,7 @@ class Globe extends Base {
   async highlightLocation (solutionObject, geoJSON) {
     const cesium = this.cesium
     const color = cesium.Color.fromCssColorString(HIGHLIGHT_COLOR)
+    let border = []
 
     if ([SO_COUNTRIES, SO_STATES].includes(solutionObject)) { 
       this.highlight = await cesium.GeoJsonDataSource.load(
@@ -136,10 +137,12 @@ class Globe extends Base {
       )
 
       // clamped polygons don't draw outlines, so add the border as clamped polylines
-      const border = this.drawBorder(this.highlight)
+      border = this.drawBorder(this.highlight)
     }
 
     this.dataSourceCollection.add(this.highlight)
+
+    return border
   }
 
   drawBorder (country) {
@@ -158,7 +161,7 @@ class Globe extends Base {
           positions: [...positions, positions[0]],
           clampToGround: true,
           width: 3,
-           material: cesium.Color.fromCssColorString(HIGHLIGHT_COLOR),
+          material: cesium.Color.fromCssColorString(HIGHLIGHT_COLOR),
         },
       });
     }
@@ -176,8 +179,16 @@ class Globe extends Base {
     this.pin.show = false
   }
 
-  flyToHighlighted () {
-    
+  flyToLocation (points) {
+    const cesium = this.cesium
+    const sphere = cesium.BoundingSphere.fromPoints(points)
+
+    sphere.radius *= 1.2
+
+    this.widget.scene.camera.flyToBoundingSphere(sphere, {
+      duration: 1.5,
+      offset: new cesium.HeadingPitchRange(0, -cesium.Math.PI_OVER_TWO, 0),
+    })
   }
 }
 
