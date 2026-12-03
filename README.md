@@ -152,10 +152,8 @@ Additionally, the following countries have a continent named "Seven seas (open o
 
 Current Tasks
 ---
- - score not working on countries
- - methods to reach into config in gameState
+ - find the actual max guess length
  - correct vs incorrect animation
- - Show pinpoint capital solution
  - User input on prompt, prompt controller
  - Text input
  - Fuzzy match

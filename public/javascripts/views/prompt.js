@@ -1,4 +1,5 @@
-import { ST_PINPOINT } from "../constants/config.js"
+import { ST_PINPOINT } from '../constants/config.js'
+import { MAX_GUESS_LENGTH } from '../constants/input.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -14,36 +15,10 @@ const renderScore = paddedScore => {
   }, '')
 }
 
-const getOffset = digit => 19 - parseInt(digit, 10)
-
-const setPlace = (wheel, offset) => {
-  wheel.style.transform = `translateY(${-offset}em)`
-}
-
-const tabulateScore = ({ element, score, lastScore, animate }) => {
-  const places = element.querySelectorAll('.digit')
-
-  places.forEach((place, index) => {
-    const wheel = place.firstElementChild
-    wheel.style.transition = 'none'
-    setPlace(wheel, getOffset(lastScore[index]))
-
-    void wheel.offsetHeight
-
-    if (animate) {
-      const steps = (parseInt(score[index], 10) - parseInt(lastScore[index], 10) + 10) % 10
-
-      wheel.style.transition = ''
-      wheel.style.transitionDelay = `${(score.length - 1 - index) * 80}ms`
-      setPlace(wheel, getOffset(lastScore[index]) - steps)
-    }
-  })
-}
-
-const render = ({ element, solutionType, prompt, guess, lastScore, score, animate, buttonText = 'Submit' }) => {
+const render = ({ element, solutionType, prompt, guess, score, buttonText = 'Submit' }) => {
   const header = solutionType === ST_PINPOINT
     ? prompt.toUpperCase()
-    : (guess || '').toUpperCase()
+    : `<span class="guess">${guess || ''}</span><span class="cursor"></span>`
   
   element.innerHTML = `
     <div class="column">
@@ -60,7 +35,7 @@ const render = ({ element, solutionType, prompt, guess, lastScore, score, animat
           <p class="serif small light center">
             ${solutionType === ST_PINPOINT ? 'Pinpoint' : 'Name'}
           </p>
-          <h2 class="sans-serif center truncate ${header.length > 27 ? 'reduce' : ''}">
+          <h2 class="all-caps sans-serif center truncate ${header.length > 27 ? 'reduce' : ''}">
             ${header}
           </h2>
         </div>
@@ -69,14 +44,16 @@ const render = ({ element, solutionType, prompt, guess, lastScore, score, animat
             Score ${renderScore(score)}
           </p>
           <form class="right next">
-            <input type="submit" value="${buttonText}" class="serif submit" />
+            <input type="submit" value="${buttonText}" class="serif submit submit-guess" />
           </form>
         </div>
       </div>
     </div>
+    ${
+      solutionType !== ST_PINPOINT
+      && `<input class="name-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="${MAX_GUESS_LENGTH}" />`
+    }
   `
-
-  tabulateScore({ element, score, lastScore, animate })
 }
 
 export default render

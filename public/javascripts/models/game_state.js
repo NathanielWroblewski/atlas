@@ -3,9 +3,12 @@ import {
   ALL_SOLUTION_TYPES,
   ALL_SOLUTION_OBJECTS,
   ALL_FILTERS,
-  ALL_BORDER_OPTIONS
+  ALL_BORDER_OPTIONS,
+  ST_NAME,
+  ST_PINPOINT,
 } from '../constants/config.js'
 import { isPlainObject } from '../utils/type.js'
+import { MAX_GUESS_LENGTH } from '../constants/input.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -93,13 +96,43 @@ class GameState extends FiniteStateMachine {
     this.data.config = {}
   }
 
+  getSolutionType () {
+    return this.getConfiguration().solution_type
+  }
+
+  isNaming () {
+    return this.getSolutionType() === ST_NAME
+  }
+
+  isPinpointing () {
+    return this.getSolutionType() === ST_PINPOINT
+  }
+
+  getSolutionObject () {
+    return this.getConfiguration().solution_object
+  }
+
+  getFilter () {
+    return this.getConfiguration().filter
+  }
+
+  getBorderVisibility () {
+    return this.getConfiguration().show_borders
+  }
+
   // User guesses
   getGuess () {
     return this.data.guess
   }
 
   setGuess (guess) {
-    this.data.guess = guess
+    if (this.isValidGuess(guess)) {
+      this.data.guess = guess
+    }
+  } 
+
+  isValidGuess (guess) {
+    return guess.length <= MAX_GUESS_LENGTH
   } 
 
   resetGuess () {
@@ -133,7 +166,7 @@ class GameState extends FiniteStateMachine {
     return this.getScoreHistory().reduce((memo, score) => memo += score, 0)
   }
 
-  penultimateScore () {
+  prevScore () {
     return this.lastScore() - (this.data.scores[this.data.scores.length - 1] || 0)
   }
   

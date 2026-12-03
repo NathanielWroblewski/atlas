@@ -34,8 +34,10 @@ class Router {
     }
 
     this.controller = new CONTROLLERS[gameState.state]({ element, gameState, globe })
+    this.controller.prepare({ element, gameState, globe })
     this.controller.render({ element, gameState, globe })
     this.controller.setListeners({ element, gameState, globe })
+    this.controller.run({ element, gameState, globe })
   }
 }
 

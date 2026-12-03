@@ -15,52 +15,49 @@ class Summary extends Base {
     this.element = element
     this.gameState = gameState    
   }
+
+  prepare () {
+    this.setEventHandlers()
+  }
   
-  render ({ element, gameState }) {
-    const {
-      solution_type, solution_object, filter, show_borders,
-    } = gameState.getConfiguration()
-    const score = padScore({
-      score: gameState.lastScore(),
-      solutionObject: solution_object,
-      filter,
-    })
+  render ({ element }) {
+    const solutionType = this.gameState.getSolutionType()
+    const solutionObject = this.gameState.getSolutionObject()
+    const filter = this.gameState.getFilter()
+    const showBorders = this.gameState.getBorderVisibility()
+    const score = padScore({ score: this.gameState.lastScore(), solutionObject, filter })
     
-    renderSummary({
-      element,
-      solutionType: solution_type,
-      solutionObject: solution_object,
-      filter,
-      showBorders: show_borders,
-      score: score,
-    })
+    renderSummary({ element, solutionType, solutionObject, filter, showBorders, score })
   }
 
   setListeners () {
-    // Text input
-    this.handleKeys = event => {
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      
-      if (event.key === 'Enter') {
-        event.preventDefault()
-        this.newQuiz()
-      }
-    }
-
-    document.addEventListener('keydown', this.handleKeys)
-
-    // Form submissions
-    this.handleSubmit = event => {
-      event.preventDefault()
-      this.newQuiz()
-    }
-
+    document.addEventListener('keydown', this.handleEnter)
     document.addEventListener('submit', this.handleSubmit)
   }
 
   removeListeners () {
+    document.removeEventListener('keydown', this.handleEnter)
     document.removeEventListener('submit', this.handleSubmit)
-    document.removeEventListener('keydown', this.handleKeys)
+  }
+
+  setEventHandlers () {
+    // form submission via enter key
+    this.handleEnter = event => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      
+      if (event.key === 'Enter') {
+        event.preventDefault()
+
+        this.newQuiz()
+      }
+    }
+
+    // Form submissions via button click
+    this.handleSubmit = event => {
+      event.preventDefault()
+
+      this.newQuiz()
+    }
   }
 
   newQuiz () {

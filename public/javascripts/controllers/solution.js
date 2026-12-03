@@ -1,5 +1,6 @@
 import Base from './base.js'
 import renderScore from '../views/solution.js'
+import animateScore from '../views/animated_score.js'
 import { scoreDistance, padScore } from '../utils/score.js'
 import { getDistance } from '../utils/distance.js'
 import { MAP_CONFIG_TO_TOTAL_QUESTIONS } from '../constants/score.js'
@@ -17,93 +18,96 @@ class Solution extends Base {
     this.element = element
     this.gameState = gameState
     this.globe = globe
+  }
 
+  prepare () {
+    this.setEventHandlers()
     this.scoreGuess()
   }
   
-  async render ({ element, gameState, globe }) {
-    const prompt = gameState.lastPrompt()
-    const { solution_object, solution_type, filter } = gameState.getConfiguration()
-    const geojson = globe.findLocation(solution_object, prompt)
-    const lastScore = padScore({
-      score: this.gameState.penultimateScore(),
-      solutionObject: solution_object,
-      filter,
-    })
-    const score = padScore({
-      score: this.gameState.lastScore(),
-      solutionObject: solution_object,
-      filter,
-    })
+  async render () {
+    const solutionObject = this.gameState.getSolutionObject()
+    const filter = this.gameState.getFilter()
+    const lastScore = padScore({ score: this.gameState.prevScore(), solutionObject, filter })
+    const score = padScore({ score: this.gameState.lastScore(), solutionObject, filter })
+    const points = await globe.highlightLocation(solutionObject, this.getPromptGeoJSON())
 
-    const points = await globe.highlightLocation(solution_object, geojson)
     globe.flyToLocation(points)
 
+    renderScore({ element, solutionType: this.gameState.getSolutionType(), prompt, score })
     // TODO: Render nearest?
-    renderScore({
-      element,
-      solutionType: solution_type,
-      prompt,
-      lastScore,
-      score,
-    })
   }
 
-  setListeners ({ gameState, globe }) {
-    // Form submission
+  setListeners () {
+    document.addEventListener('submit', this.handleSubmit)
+    document.addEventListener('keydown', this.handleEnter)
+  }
+  
+  removeListeners () {
+    document.removeEventListener('submit', this.handleSubmit)
+    document.removeEventListener('keydown', this.handleEnter)
+  }
+
+  setEventHandlers () {
+    // Form submission on button click
     this.handleSubmit = event => {
       event.preventDefault()
-      this.handleNextPrompt(globe, gameState)
+      
+      this.handleNextPrompt()
     }
 
-    document.addEventListener('submit', this.handleSubmit)
-
-    // Text input
-    this.handleKeys = event => {
+    // Form submission on enter
+    this.handleEnter = event => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       
       if (event.key === 'Enter') {
         event.preventDefault()
+
         this.handleNextPrompt()
       }
     }
-
-    document.addEventListener('keydown', this.handleKeys)
   }
 
-  handleNextPrompt (globe, gameState) {
-    const { solution_object, filter } = this.gameState.getConfiguration()
-    const promptCount = MAP_CONFIG_TO_TOTAL_QUESTIONS[solution_object][filter]
-
-    globe.clearHighlightedLocation()
-    globe.hidePin()
-
-    this.gameState.getPromptHistory().length < promptCount
-      ? gameState.promptUser()
-      : gameState.summary()
-  }
-
-  removeListeners () {
-    document.removeEventListener('submit', this.handleSubmit)
-    document.removeEventListener('keydown', this.handleKeys)
+  run () {
+    animateScore({
+      element: this.element,
+      score: this.gameState.lastScore(),
+      lastScore: this.gameState.prevScore(),
+    })
   }
 
   scoreGuess () {
-    const cesium = this.globe.cesium
-    const { solution_object } = this.gameState.getConfiguration()
-    const geojson = this.globe.findLocation(solution_object, this.gameState.lastPrompt())
-    const { longitude, latitude } = cesium.Cartographic.fromCartesian(this.gameState.getGuess())
-    const lonlat = [cesium.Math.toDegrees(longitude), cesium.Math.toDegrees(latitude)]
-    const { km } = getDistance(lonlat, geojson)
+    const { km } = getDistance(
+      this.gameState.getGuess(),
+      this.getPromptGeoJSON(),
+    )
 
     this.recordScore(km)    
   }
 
   recordScore (km) {
-    const { solution_object } = this.gameState.getConfiguration()
-    const score = scoreDistance(km, solution_object)
+    const score = scoreDistance(km, this.gameState.getSolutionObject())
 
     this.gameState.recordScore(score)
+  }
+
+  handleNextPrompt () {
+    const { solution_object, filter } = this.gameState.getConfiguration()
+    const promptCount = MAP_CONFIG_TO_TOTAL_QUESTIONS[solution_object][filter]
+
+    this.globe.clearHighlightedLocation()
+    this.globe.hidePin()
+
+    this.gameState.getPromptHistory().length < promptCount
+      ? this.gameState.promptUser()
+      : this.gameState.summary()
+  }
+
+  getPromptGeoJSON () {
+    return this.globe.findLocation(
+      this.gameState.getSolutionObject(),
+      this.gameState.lastPrompt(),
+    )
   }
 }
 

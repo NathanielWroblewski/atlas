@@ -6,9 +6,9 @@ import renderPrompt from './prompt.js'
 // personal capacity and am not conveying any rights to any intellectual
 // property of any third parties.
 
-const render = ({ element, solutionType, prompt, guess, lastScore, score }) => {
+const render = ({ element, solutionType, prompt, guess, score }) => {
   renderPrompt({
-    element, solutionType, prompt, guess, lastScore, score, animate: true, buttonText: 'Next',
+    element, solutionType, prompt, guess, lastScore, score, buttonText: 'Next',
   })
 }
 

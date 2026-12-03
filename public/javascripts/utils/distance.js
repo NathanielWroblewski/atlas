@@ -117,11 +117,12 @@ const distanceToNearestBorder = (guess, feature) => {
   return cesium.Cartographic.fromCartesian(surface)
 }
 
-// guess = [lon, lat]
 export const getDistance = (guess, feature) => {
+  const coords = cesium.Cartographic.fromCartesian(guess)
+  const [longitude, latitude] = cartographicToLonLat(coords)
   const nearest = feature.geometry.type === 'Point'
     ? cesium.Cartographic.fromDegrees(feature.geometry.coordinates[0], feature.geometry.coordinates[1])
-    : distanceToNearestBorder(guess, feature)
+    : distanceToNearestBorder([longitude, latitude], feature)
 
   if (nearest.km === 0) {
     return nearest
@@ -129,12 +130,9 @@ export const getDistance = (guess, feature) => {
 
   // Ellipsoidal distance
   const km = new cesium.EllipsoidGeodesic(
-    cesium.Cartographic.fromDegrees(guess[0], guess[1]),
+    cesium.Cartographic.fromDegrees(longitude, latitude),
     nearest,
   ).surfaceDistance / 1000
 
-  return {
-    km,
-    nearest: cartographicToLonLat(nearest),
-  }
+  return { km, nearest: cartographicToLonLat(nearest) }
 }

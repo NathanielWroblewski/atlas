@@ -5,6 +5,10 @@
 // property of any third parties.
 
 class Base {  
+  prepare () {
+    // no-op
+  }
+  
   render () {
     // no-op
   }
@@ -14,6 +18,10 @@ class Base {
   }
 
   removeListeners () {
+    // no-op
+  }
+
+  run () {
     // no-op
   }
 }

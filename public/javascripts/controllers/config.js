@@ -1,5 +1,7 @@
 import Base from './base.js'
 import renderConfig from '../views/config.js'
+import { CONFIG_FORM_SELECTOR } from '../constants/selectors.js'
+import { ENTER } from '../constants/keys.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -12,20 +14,43 @@ class Config extends Base {
     renderConfig({ element })
   }
 
-  setListeners ({ gameState }) {
+  prepare () {
+    this.setEventHandlers()
+  }
+
+  setListeners () {
+    this.element.addEventListener('submit', this.handleSubmit)
+    this.element.addEventListener('keydown', this.handleKeys)
+  }
+
+  removeListeners () {
+    this.element.removeEventListener('submit', this.handleSubmit)
+    this.element.removeEventListener('keydown', this.handleEnter)
+  }
+
+  setEventHandlers () {
+    // Form submission via clicking the button
     this.handleSubmit = event => {
       event.preventDefault()
 
-      this.updateConfig(gameState)
+      this.beginQuiz()
     }
     
-    document.addEventListener('submit', this.handleSubmit)
+    // Form submission via enter key
+    this.handleEnter = event => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      
+      if (event.key === ENTER) {
+        event.preventDefault()
+
+        this.beginQuiz()
+      }
+    }
   }
 
   getValues () {
     try {
-      const form = document.querySelector('.quiz-config')
-      const data = new FormData(form)
+      const data = new FormData(this.getForm())
       const json = Object.fromEntries(data.entries())
 
       return {
@@ -39,15 +64,13 @@ class Config extends Base {
     }
   }
 
-  updateConfig (gameState) {
-    const configValues = this.getValues()
-  
-    gameState.setConfiguration(configValues)
-    gameState.promptUser() // push validation check into gameState
+  getForm () {
+    return this.element.querySelector(CONFIG_FORM_SELECTOR)
   }
 
-  removeListeners () {
-    document.removeEventListener('submit', this.handleSubmit)
+  beginQuiz () {  
+    this.gameState.setConfiguration(this.getValues())
+    this.gameState.promptUser()
   }
 }
 

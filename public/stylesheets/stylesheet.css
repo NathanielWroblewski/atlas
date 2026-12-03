@@ -148,3 +148,30 @@ html, body {
   display: block;
   transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
+.name-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  left: -9999px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: #444444;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.all-caps {
+  text-transform: uppercase;
+}
