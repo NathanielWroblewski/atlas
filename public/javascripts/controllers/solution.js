@@ -1,7 +1,8 @@
 import Base from './base.js'
 import renderScore from '../views/solution.js'
-import { ST_PINPOINT, ST_NAME } from '../constants/config.js'
-import { MAX_SCORE_LENGTH } from '../constants/score.js'
+import { scoreDistance, padScore } from '../utils/score.js'
+import { getDistance } from '../utils/distance.js'
+import { MAP_CONFIG_TO_TOTAL_QUESTIONS } from '../constants/score.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -10,24 +11,43 @@ import { MAX_SCORE_LENGTH } from '../constants/score.js'
 // property of any third parties.
 
 class Solution extends Base {
-  constructor ({ element, gameState }) {
+  constructor ({ element, gameState, globe }) {
     super({ element, gameState })
     
     this.element = element
-    this.gameState = gameState    
+    this.gameState = gameState
+    this.globe = globe
+
+    this.scoreGuess()
   }
   
-  render ({ element, gameState, globe }) {
-    const { solution_type } = gameState.getConfiguration()
+  async render ({ element, gameState, globe }) {
+    const prompt = gameState.lastPrompt()
+    const { solution_object, solution_type, filter } = gameState.getConfiguration()
+    const geojson = globe.findLocation(solution_object, prompt)
+    const lastScore = padScore({
+      score: this.gameState.penultimateScore(),
+      solutionObject: solution_object,
+      filter,
+    })
+    const score = padScore({
+      score: this.gameState.lastScore(),
+      solutionObject: solution_object,
+      filter,
+    })
 
+    // TODO: Support capitals
+    const points = await globe.highlightLocation(solution_object, geojson)
+    globe.flyToLocation(points)
+
+    // TODO: Render nearest?
     renderScore({
       element,
       solutionType: solution_type,
-      prompt: gameState.lastPrompt(),
-      lastScore: `${1234}`.padStart(MAX_SCORE_LENGTH, '0'), // score must be a string padded to the max score
-      score: `${2756}`.padStart(MAX_SCORE_LENGTH, '0'),
+      prompt,
+      lastScore,
+      score,
     })
-    this.renderSolution(globe, this.gameState)
   }
 
   setListeners ({ gameState, globe }) {
@@ -53,27 +73,38 @@ class Solution extends Base {
   }
 
   handleNextPrompt (globe, gameState) {
+    const { solution_object, filter } = this.gameState.getConfiguration()
+    const promptCount = MAP_CONFIG_TO_TOTAL_QUESTIONS[solution_object][filter]
+
     globe.clearHighlightedLocation()
     globe.hidePin()
 
-    // TODO: figure out how to get isStockExhausted without dealer
-    // TODO: transition to summary in that case
-    gameState.promptUser()
-  }
-
-  async renderSolution (globe, gameState) {    
-    const prompt = gameState.lastPrompt()
-    const { solution_object } = gameState.getConfiguration()
-    const geojson = globe.findLocation(solution_object, prompt)
-
-    // TODO: Support capitals
-    const points = await globe.highlightLocation(solution_object, geojson)
-    globe.flyToLocation(points)
+    this.gameState.getPromptHistory().length < promptCount
+      ? gameState.promptUser()
+      : gameState.summary()
   }
 
   removeListeners () {
     document.removeEventListener('submit', this.handleSubmit)
     document.removeEventListener('keydown', this.handleKeys)
+  }
+
+  scoreGuess () {
+    const cesium = this.globe.cesium
+    const { solution_object } = this.gameState.getConfiguration()
+    const geojson = this.globe.findLocation(solution_object, this.gameState.lastPrompt())
+    const { longitude, latitude } = cesium.Cartographic.fromCartesian(this.gameState.getGuess())
+    const lonlat = [cesium.Math.toDegrees(longitude), cesium.Math.toDegrees(latitude)]
+    const { km } = getDistance(lonlat, geojson)
+
+    this.recordScore(km)    
+  }
+
+  recordScore (km) {
+    const { solution_object } = this.gameState.getConfiguration()
+    const score = scoreDistance(km, solution_object)
+
+    this.gameState.recordScore(score)
   }
 }
 

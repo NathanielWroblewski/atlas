@@ -40,7 +40,7 @@ const tabulateScore = ({ element, score, lastScore, animate }) => {
   })
 }
 
-const render = ({ element, solutionType, prompt, guess, lastScore, score, animate }) => {
+const render = ({ element, solutionType, prompt, guess, lastScore, score, animate, buttonText = 'Submit' }) => {
   element.innerHTML = `
     <div class="column">
       <div class="grid prompt">
@@ -65,7 +65,7 @@ const render = ({ element, solutionType, prompt, guess, lastScore, score, animat
             Score ${renderScore(score)}
           </p>
           <form class="right next">
-            <input type="submit" value="Next" class="serif submit" />
+            <input type="submit" value="${buttonText}" class="serif submit" />
           </form>
         </div>
       </div>

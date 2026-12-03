@@ -1,3 +1,9 @@
+// Copyright (c) 2026 Nathaniel Wroblewski
+//
+// I am making my contributions/submissions to this project solely in my
+// personal capacity and am not conveying any rights to any intellectual
+// property of any third parties.
+
 // path to gdal2tiles output
 export const TILE_URL_TEMPLATE = '/atlas-media/images/blue_marble/2km/tiles/{z}/{x}/{y}.webp'
 export const CLOUD_URL = "/atlas-media/images/clouds/fair_clouds_4k_rgba.png"; // grayscale equirectangular, white = cloud

@@ -1,7 +1,7 @@
 import Config from '../controllers/config.js'
 import Prompt from '../controllers/prompt.js'
 import Solution from '../controllers/solution.js'
-//import Summary from '../controllers/summary.js'
+import Summary from '../controllers/summary.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -13,7 +13,7 @@ const CONTROLLERS = {
   configure_quiz: Config,
   prompt_user: Prompt,
   see_solution: Solution,
-//  summary: Summary,
+  summary: Summary,
 }
 
 class Router {

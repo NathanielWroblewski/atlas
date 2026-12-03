@@ -8,7 +8,7 @@ import renderPrompt from './prompt.js'
 
 const render = ({ element, solutionType, prompt, guess, lastScore, score }) => {
   renderPrompt({
-    element, solutionType, prompt, guess, lastScore, score, animate: true
+    element, solutionType, prompt, guess, lastScore, score, animate: true, buttonText: 'Next',
   })
 }
 

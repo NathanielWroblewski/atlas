@@ -117,6 +117,29 @@ class GameState extends FiniteStateMachine {
   resetPromptHistory () {
     this.data.prompts = []
   }
+
+  // score
+  getScoreHistory () {
+    return this.data.scores
+  }
+
+  lastScore () {
+    return this.getScoreHistory().reduce((memo, score) => memo += score, 0)
+  }
+
+  penultimateScore () {
+    return this.lastScore() - (this.data.scores[this.data.scores.length - 1] || 0)
+  }
+  
+  recordScore (newScore) {
+    if (this.getScoreHistory().length < this.getPromptHistory().length) {
+      this.data.scores.push(newScore)
+    }
+  }
+
+  resetScoreHistory () {
+    this.data.scores = []
+  }
 }
 
 export default GameState

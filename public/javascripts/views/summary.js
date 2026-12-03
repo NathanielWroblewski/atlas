@@ -1,0 +1,45 @@
+import { ST_PINPOINT, FILTER_NONE } from "../constants/config.js"
+
+// Copyright (c) 2026 Nathaniel Wroblewski
+//
+// I am making my contributions/submissions to this project solely in my
+// personal capacity and am not conveying any rights to any intellectual
+// property of any third parties.
+
+const separate = internalText => internalText.replace('_', ' ')
+const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1)
+
+const render = ({ element, solutionType, solutionObject, filter, showBorders, score }) => {
+  const type = solutionType === ST_PINPOINT ? 'Pinpoint' : 'Name'
+  const object = separate(solutionObject)
+  const region = filter === FILTER_NONE ? 'globally' : `in ${capitalize(separate(filter))}`
+  const borderVisibility = showBorders ? 'with' : 'without'
+
+  element.innerHTML = `
+    <div class="column">
+      <div class="grid prompt">
+        <div class="left">
+          <p class="serif small light italicize">
+            ${type} ${object}
+          </p>
+          <p class="serif small light italicize">
+            ${region} ${borderVisibility} borders
+          </p>
+        </div>
+        <div>
+          <p class="serif small light center">
+            Score
+          </p>
+          <h2 class="sans-serif center">
+            ${score}
+          </h2>
+        </div>
+        <form class="right next">
+          <input type="submit" value="New Quiz" class="serif submit" />
+        </form>
+      </div>
+    </div>
+  `
+}
+
+export default render

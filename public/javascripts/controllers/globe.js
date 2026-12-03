@@ -137,21 +137,26 @@ class Globe extends Base {
   async highlightLocation (solutionObject, geoJSON) {
     const cesium = this.cesium
     const color = cesium.Color.fromCssColorString(HIGHLIGHT_COLOR)
-    let border = []
-
-    if ([SO_COUNTRIES, SO_STATES].includes(solutionObject)) { 
-      this.highlight = await cesium.GeoJsonDataSource.load(
-        { type: 'FeatureCollection', features: [geoJSON] },
-        { clampToGround: true, fill: color.withAlpha(0.18), stroke: color, strokeWidth: 3  },
-      )
-
-      // clamped polygons don't draw outlines, so add the border as clamped polylines
-      border = this.drawBorder(this.highlight)
-    }
+    const border = [SO_COUNTRIES, SO_STATES].includes(solutionObject)
+      ? this.highlightRegion(geoJSON) 
+      : this.highlightCapital(geoJSON)
 
     this.dataSourceCollection.add(this.highlight)
 
     return border
+  }
+
+  highlightRegion (geoJSON) {
+    const cesium = this.cesium
+    const color = cesium.Color.fromCssColorString(HIGHLIGHT_COLOR)
+    
+    this.highlight = await cesium.GeoJsonDataSource.load(
+      { type: 'FeatureCollection', features: [geoJSON] },
+      { clampToGround: true, fill: color.withAlpha(0.18), stroke: color, strokeWidth: 3  },
+    )
+
+    // clamped polygons don't draw outlines, so add the border as clamped polylines
+    return this.drawBorder(this.highlight)
   }
 
   drawBorder (country) {
@@ -176,6 +181,25 @@ class Globe extends Base {
     }
 
     return points
+  }
+
+  highlightCapital (geoJSON) {
+    const cesium = this.cesium
+    const [lon, lat] = feature.geometry.coordinates
+    const position = cesium.Cartesian3.fromDegrees(lon, lat)
+
+    this.highlight = new cesium.CustomDataSources('highlight')
+    this.highlight.entities.add({
+      position,
+      point: {
+        pixelSize: 14,
+        color: cesium.Color.fromCssColorString(HIGHLIGHT_COLOR),
+        outlineColor: cesium.Color.BLACK,
+        outlineWidth: 2,
+      },
+    })
+
+    return [position]
   }
 
   clearHighlightedLocation () {

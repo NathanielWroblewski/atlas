@@ -153,11 +153,7 @@ Additionally, the following countries have a continent named "Seven seas (open o
 Current Tasks
 ---
  - methods to reach into config in gameState
- - reset quiz button
- - show score
- - calculate score
  - correct vs incorrect animation
- - score incrementing animation
  - Show pinpoint capital solution
  - User input on prompt, prompt controller
  - Text input

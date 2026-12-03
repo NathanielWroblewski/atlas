@@ -2,7 +2,7 @@ import Base from './base.js'
 import Dealer from '../models/dealer.js'
 import renderPrompt from '../views/prompt.js'
 import { ST_PINPOINT, ST_NAME } from '../constants/config.js'
-import { MAX_SCORE_LENGTH } from '../constants/score.js'
+import { padScore } from '../utils/score.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -32,15 +32,20 @@ class Prompt extends Base {
   }
   
   render ({ element, gameState }) {
-    const { solution_type } = gameState.getConfiguration()
+    const { solution_type, solution_object, filter } = gameState.getConfiguration()
+    const score = padScore({
+      score: this.gameState.lastScore(),
+      solutionObject: solution_object,
+      filter,
+    })
 
     renderPrompt({
       element,
       solutionType: solution_type,
       prompt: this.gameState.lastPrompt(),
       guess: this.gameState.getGuess(),
-      lastScore: `${1234}`.padStart(MAX_SCORE_LENGTH, '0'), // score must be a string padded to the max score
-      score: `${2756}`.padStart(MAX_SCORE_LENGTH, '0'),
+      lastScore: score,
+      score: score,
     })
   }
 
