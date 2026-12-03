@@ -36,7 +36,6 @@ class Solution extends Base {
       filter,
     })
 
-    // TODO: Support capitals
     const points = await globe.highlightLocation(solution_object, geojson)
     globe.flyToLocation(points)
 

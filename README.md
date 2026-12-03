@@ -152,6 +152,7 @@ Additionally, the following countries have a continent named "Seven seas (open o
 
 Current Tasks
 ---
+ - score not working on countries
  - methods to reach into config in gameState
  - correct vs incorrect animation
  - Show pinpoint capital solution

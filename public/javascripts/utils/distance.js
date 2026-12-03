@@ -123,6 +123,10 @@ export const getDistance = (guess, feature) => {
     ? cesium.Cartographic.fromDegrees(feature.geometry.coordinates[0], feature.geometry.coordinates[1])
     : distanceToNearestBorder(guess, feature)
 
+  if (nearest.km === 0) {
+    return nearest
+  }
+
   // Ellipsoidal distance
   const km = new cesium.EllipsoidGeodesic(
     cesium.Cartographic.fromDegrees(guess[0], guess[1]),
