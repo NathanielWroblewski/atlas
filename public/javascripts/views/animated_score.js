@@ -11,6 +11,7 @@ const setPlace = (wheel, offset) => wheel.style.transform = `translateY(${-offse
 
 const renderAnimatedScore = ({ element, score, lastScore }) => {
   const places = element.querySelectorAll(DIGIT_SELECTOR)
+  const isAnimating = score !== lastScore
 
   places.forEach((place, index) => {
     const wheel = place.firstElementChild
@@ -19,7 +20,7 @@ const renderAnimatedScore = ({ element, score, lastScore }) => {
     setPlace(wheel, getOffset(lastScore[index]))
     void wheel.offsetHeight // reflow
 
-    if (score !== lastScore) { // animate from last score to current score
+    if (isAnimating) { // animate from last score to current score
       const steps = (parseInt(score[index], 10) - parseInt(lastScore[index], 10) + 10) % 10
 
       wheel.style.transition = ''

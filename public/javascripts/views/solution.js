@@ -7,9 +7,7 @@ import renderPrompt from './prompt.js'
 // property of any third parties.
 
 const render = ({ element, solutionType, prompt, guess, score }) => {
-  renderPrompt({
-    element, solutionType, prompt, guess, lastScore, score, buttonText: 'Next',
-  })
+  renderPrompt({ element, solutionType, prompt, guess, score, buttonText: 'Next' })
 }
 
 export default render

@@ -10,6 +10,13 @@ import { ENTER } from '../constants/keys.js'
 // property of any third parties.
 
 class Config extends Base {
+  constructor ({ element, gameState }) {
+    super({ element, gameState })
+
+    this.element = element
+    this.gameState = gameState
+  }
+  
   render ({ element }) {
     renderConfig({ element })
   }

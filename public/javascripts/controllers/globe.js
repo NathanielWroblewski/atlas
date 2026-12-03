@@ -135,8 +135,6 @@ class Globe extends Base {
   }
 
   async highlightLocation (solutionObject, geoJSON) {
-    const cesium = this.cesium
-    const color = cesium.Color.fromCssColorString(HIGHLIGHT_COLOR)
     const border = [SO_COUNTRIES, SO_STATES].includes(solutionObject)
       ? await this.highlightRegion(geoJSON) 
       : this.highlightCapital(geoJSON)

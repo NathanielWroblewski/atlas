@@ -1,4 +1,4 @@
-import { ST_PINPOINT } from '../constants/config.js'
+import { ST_PINPOINT, ST_NAME } from '../constants/config.js'
 import { MAX_GUESS_LENGTH } from '../constants/input.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
@@ -15,11 +15,17 @@ const renderScore = paddedScore => {
   }, '')
 }
 
+const renderHiddenInput = solutionType => {
+  return solutionType === ST_NAME
+    ? `<input class="name-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="${MAX_GUESS_LENGTH}" />`
+    : ''
+}
+
 const render = ({ element, solutionType, prompt, guess, score, buttonText = 'Submit' }) => {
   const header = solutionType === ST_PINPOINT
-    ? prompt.toUpperCase()
+    ? prompt
     : `<span class="guess">${guess || ''}</span><span class="cursor"></span>`
-  
+
   element.innerHTML = `
     <div class="column">
       <div class="grid prompt">
@@ -48,11 +54,8 @@ const render = ({ element, solutionType, prompt, guess, score, buttonText = 'Sub
           </form>
         </div>
       </div>
+    ${renderHiddenInput(solutionType)}
     </div>
-    ${
-      solutionType !== ST_PINPOINT
-      && `<input class="name-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="${MAX_GUESS_LENGTH}" />`
-    }
   `
 }
 

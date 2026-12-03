@@ -61,7 +61,7 @@ class GameState extends FiniteStateMachine {
   }
 
   seeSolution () {
-    if (this.data.guess) {
+    if (this.isValidGuess(this.getGuess())) {
       this.transition(SEE_SOLUTION)
     }
   }
@@ -132,7 +132,17 @@ class GameState extends FiniteStateMachine {
   } 
 
   isValidGuess (guess) {
-    return guess.length <= MAX_GUESS_LENGTH
+    if (this.isNaming()) {
+      const guessLength = (guess || '').length
+
+      return guessLength <= MAX_GUESS_LENGTH && guessLength > 0
+    }
+
+    if (this.isPinpointing()) {
+      return !!guess
+    }
+
+    return false
   } 
 
   resetGuess () {

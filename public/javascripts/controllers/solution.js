@@ -25,27 +25,24 @@ class Solution extends Base {
     this.scoreGuess()
   }
   
-  async render () {
+  render ({ element }) {
+    const solutionType = this.gameState.getSolutionType()
     const solutionObject = this.gameState.getSolutionObject()
     const filter = this.gameState.getFilter()
-    const lastScore = padScore({ score: this.gameState.prevScore(), solutionObject, filter })
     const score = padScore({ score: this.gameState.lastScore(), solutionObject, filter })
-    const points = await globe.highlightLocation(solutionObject, this.getPromptGeoJSON())
+    const prompt = this.gameState.lastPrompt()
 
-    globe.flyToLocation(points)
-
-    renderScore({ element, solutionType: this.gameState.getSolutionType(), prompt, score })
-    // TODO: Render nearest?
+    renderScore({ element, solutionType, prompt, score })
   }
 
   setListeners () {
-    document.addEventListener('submit', this.handleSubmit)
-    document.addEventListener('keydown', this.handleEnter)
+    this.element.addEventListener('submit', this.handleSubmit)
+    this.element.addEventListener('keydown', this.handleEnter)
   }
   
   removeListeners () {
-    document.removeEventListener('submit', this.handleSubmit)
-    document.removeEventListener('keydown', this.handleEnter)
+    this.element.removeEventListener('submit', this.handleSubmit)
+    this.element.removeEventListener('keydown', this.handleEnter)
   }
 
   setEventHandlers () {
@@ -68,12 +65,23 @@ class Solution extends Base {
     }
   }
 
-  run () {
-    animateScore({
-      element: this.element,
-      score: this.gameState.lastScore(),
-      lastScore: this.gameState.prevScore(),
-    })
+  async run ({ globe }) {
+    const solutionObject = this.gameState.getSolutionObject()
+
+    // highlight and fly to solution
+    if (this.gameState.isPinpointing()) {
+      const prompt = this.gameState.lastPrompt()
+      const points = await globe.highlightLocation(solutionObject, this.getPromptGeoJSON())
+
+      globe.flyToLocation(points)
+    }
+    
+    // animate the scoreboard
+    const filter = this.gameState.getFilter()
+    const score = padScore({ score: this.gameState.lastScore(), solutionObject, filter })
+    const lastScore = padScore({ score: this.gameState.prevScore(), solutionObject, filter })
+
+    animateScore({ element: this.element, score, lastScore })
   }
 
   scoreGuess () {

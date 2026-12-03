@@ -126,7 +126,10 @@ class Prompt extends Base {
   }
 
   run ({ globe }) {
-    const score = this.gameState.lastScore()
+    const solutionObject = this.gameState.getSolutionObject()
+    const filter = this.gameState.getFilter()
+    const score = padScore({ score: this.gameState.lastScore(), solutionObject, filter })
+
     // By setting lastScore = score, score wheels will be offset but will not spin
     animateScore({ element: this.element, score, lastScore: score })
 
@@ -141,7 +144,7 @@ class Prompt extends Base {
   }
 
   submitGuess () {
-    this.gameState.getGuess()
+    this.gameState.isValidGuess(this.gameState.getGuess())
       ? this.gameState.seeSolution()
       : this.invalidGuess()
   }
