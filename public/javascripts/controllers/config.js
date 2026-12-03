@@ -43,7 +43,6 @@ class Config extends Base {
     const configValues = this.getValues()
   
     gameState.setConfiguration(configValues)
-    gameState.populateQuestionBank() // push validation check into gameState
     gameState.promptUser() // push validation check into gameState
   }
 

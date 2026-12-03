@@ -152,17 +152,16 @@ Additionally, the following countries have a continent named "Seven seas (open o
 
 Current Tasks
 ---
- - Consider subclassing QuizControllers for each configuration?
- - Show pinpoint country solution
+ - methods to reach into config in gameState
+ - reset quiz button
+ - show score
+ - calculate score
+ - correct vs incorrect animation
+ - score incrementing animation
  - Show pinpoint capital solution
- - Consider moving guess into game state
- - Consider moving quiz status into game state
- - Consider keeping state changes between prompt & solution, how to persist dealer
- - Quiz should know about the dealer, the config should not even though config determines the dealer
  - User input on prompt, prompt controller
  - Text input
  - Fuzzy match
- - Dynamic highlighting
  - Show name country solution
  - Show name capital solution
  - Summary page
@@ -176,3 +175,5 @@ Current Tasks
  - Clean up code
  - Remove semicolons except that 1
  - Translate globe.js into MVC
+ - Ensure disclaimer is in every file
+ - Remove unused files

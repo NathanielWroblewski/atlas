@@ -1,6 +1,6 @@
 import Config from '../controllers/config.js'
 import Prompt from '../controllers/prompt.js'
-//import Solution from '../controllers/solution.js'
+import Solution from '../controllers/solution.js'
 //import Summary from '../controllers/summary.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
@@ -12,7 +12,7 @@ import Prompt from '../controllers/prompt.js'
 const CONTROLLERS = {
   configure_quiz: Config,
   prompt_user: Prompt,
-//  see_solution: Solution,
+  see_solution: Solution,
 //  summary: Summary,
 }
 
@@ -33,10 +33,9 @@ class Router {
       this.controller.removeListeners({ element, gameState, globe })
     }
 
-    this.controller = new CONTROLLERS[gameState.state]({ element, gameState })
-    this.controller.render({ element, gameState })
+    this.controller = new CONTROLLERS[gameState.state]({ element, gameState, globe })
+    this.controller.render({ element, gameState, globe })
     this.controller.setListeners({ element, gameState, globe })
-    this.controller.run({ element, gameState })
   }
 }
 

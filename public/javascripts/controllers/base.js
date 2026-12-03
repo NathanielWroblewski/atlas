@@ -16,10 +16,6 @@ class Base {
   removeListeners () {
     // no-op
   }
-
-  run () {
-    // no-op
-  }
 }
 
 export default Base

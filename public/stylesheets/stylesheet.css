@@ -9,7 +9,7 @@ html, body {
   font-family: "Montserrat", sans-serif;
   font-optical-sizing: auto;
   font-weight: 600;
-  font-style: normal;
+  font-style: normal2
   color: #444444;
 }
 
@@ -73,7 +73,7 @@ html, body {
 }
 
 .small {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 
 .grid {
@@ -104,4 +104,36 @@ html, body {
 
 .prompt {
   padding: 0.5rem 0rem; 
+}
+
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-6px); }
+  80%      { transform: translateX(6px); }
+}
+
+.score {
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums slashed-zero;
+}
+
+.digit {
+  display: inline-block;
+  height: 1em;
+  line-height: 1em;
+  overflow: hidden;
+  vertical-align: -0.2em;
+  text-align: center;
+}
+.digit[hidden] { display: none; }
+
+.digit-wheel {
+  display: block;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }

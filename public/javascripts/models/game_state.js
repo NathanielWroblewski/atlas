@@ -35,9 +35,14 @@ class GameState extends FiniteStateMachine {
     super({ transitions, state })
 
     this.data = {
-      config: {}
+      config: {},
+      guess: null,
+      prompts: [],
+      scores: [],
     }
   }
+
+  // State transitions
 
   configureQuiz () {
     this.transition(CONFIGURE_QUIZ) 
@@ -45,17 +50,22 @@ class GameState extends FiniteStateMachine {
 
   promptUser () {
     if (this.isValidConfiguration(this.data.config)) {
+      this.resetGuess()
       this.transition(PROMPT_USER)      
     }
   }
 
   seeSolution () {
-    this.transition(SEE_SOLUTION)
+    if (this.data.guess) {
+      this.transition(SEE_SOLUTION)
+    }
   }
 
   summary () {
     this.transition(SUMMARY)
   }
+
+  // Quiz configuration
 
   setConfiguration (newConfiguration) {    
     if (this.isValidConfiguration(newConfiguration)) {
@@ -77,10 +87,35 @@ class GameState extends FiniteStateMachine {
     )
   }
 
-  populateQuestionBank () {
-    if (this.isValidConfiguration(this._config)) {
-      // TODO
-    }    
+  // User guesses
+  getGuess () {
+    return this.data.guess
+  }
+
+  setGuess (guess) {
+    this.data.guess = guess
+  } 
+
+  resetGuess () {
+    this.data.guess = null
+  }
+
+  // Dealt prompts
+
+  getPromptHistory () {
+    return this.data.prompts
+  }
+
+  recordPrompt (prompt) {
+    this.data.prompts.push(prompt)
+  }
+
+  lastPrompt () {
+    return this.data.prompts[this.data.prompts.length - 1]
+  }
+
+  resetPromptHistory () {
+    this.data.prompts = []
   }
 }
 

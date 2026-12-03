@@ -11,10 +11,10 @@ import { SO_COUNTRIES, SO_STATES, SO_COUNTRY_CAPITALS, SO_STATE_CAPITALS } from 
 // property of any third parties.
 
 class Dealer {
-  constructor ({ config }) {
+  constructor ({ config, dealt }) {
     this.config = config // quiz filter and prompt type
-    this.stock = this.shuffle(this.deck()) // stock contains undealt prompts
-    this.dealt = [] // prompts dealt from the deck
+    this.dealt = new Set(dealt || []) // prompts dealt from the deck
+    this.stock = this.shuffle(this.deck()).filter(card => !this.dealt.has(card)) // stock contains undealt prompts
   }
 
   // complete, ordered set of all prompts
@@ -42,22 +42,15 @@ class Dealer {
     return deck
   }
 
-  // Removes a prompt from the stock, adds it to dealt, and returns the prompt
+  // Removes a prompt from the stock and returns it
   hit () {
     if (!this.isStockExhausted()) {
-      const prompt = this.stock.pop()
-      this.dealt.push(prompt)
-
-      return prompt
+      return this.stock.pop()
     }
   }
 
   isStockExhausted () {
     return this.stock.length === 0
-  }
-
-  last () {
-    return this.dealt[this.dealt.length - 1]
   }
 }
 

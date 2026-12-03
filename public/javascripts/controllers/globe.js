@@ -105,9 +105,10 @@ class Globe extends Base {
     const scene = this.widget.scene
     const camera = this.widget.camera
     const pin = this.pin
-    const handler = new cesium.ScreenSpaceEventHandler(this.widget.canvas)
 
-    handler.setInputAction(click => {
+    this.pinOnClickHandler = new cesium.ScreenSpaceEventHandler(this.widget.canvas)
+
+    this.pinOnClickHandler.setInputAction(click => {
       const ray = camera.getPickRay(click.position)
       if (!ray) return;
 
@@ -119,6 +120,14 @@ class Globe extends Base {
 
       setGuessHandler(cartesian)
     }, cesium.ScreenSpaceEventType.LEFT_CLICK)
+  }
+
+  removePinOnClick () {    
+    if (this.pinOnClickHandler) {
+      this.pinOnClickHandler.destroy()
+    }
+
+    this.pinOnClickHandler = null
   }
 
   findLocation (solutionObject, prompt) {
@@ -181,13 +190,20 @@ class Globe extends Base {
 
   flyToLocation (points) {
     const cesium = this.cesium
-    const sphere = cesium.BoundingSphere.fromPoints(points)
+    const camera = this.widget.scene.camera
+    const currentZoom = camera.positionCartographic.height
+    const center = cesium.BoundingSphere.fromPoints(points).center
+    const { latitude, longitude } = cesium.Cartographic.fromCartesian(center)
+    const destination = cesium.Cartesian3.fromRadians(longitude, latitude, currentZoom)
 
-    sphere.radius *= 1.2
-
-    this.widget.scene.camera.flyToBoundingSphere(sphere, {
+    this.widget.scene.camera.flyTo({
+      destination,
+      orientation: {
+        heading: 0,
+        pitch: -cesium.Math.PI_OVER_TWO, // looking straight down
+        roll: 0,
+      },
       duration: 1.5,
-      offset: new cesium.HeadingPitchRange(0, -cesium.Math.PI_OVER_TWO, 0),
     })
   }
 }

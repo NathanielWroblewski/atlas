@@ -2,6 +2,7 @@ import Base from './base.js'
 import Dealer from '../models/dealer.js'
 import renderPrompt from '../views/prompt.js'
 import { ST_PINPOINT, ST_NAME } from '../constants/config.js'
+import { MAX_SCORE_LENGTH } from '../constants/score.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -9,92 +10,95 @@ import { ST_PINPOINT, ST_NAME } from '../constants/config.js'
 // personal capacity and am not conveying any rights to any intellectual
 // property of any third parties.
 
+const INVALID_GUESS_CLASS = 'shake'
+const SUBMIT_BUTTON = 'input[type="submit"]'
+
 class Prompt extends Base {
   constructor ({ element, gameState }) {
-    super({ gameState })
+    super({ element, gameState })
     
     this.element = element
     this.gameState = gameState
     
-    this.dealer = new Dealer({ config: gameState.getConfiguration() })
-    this.dealer.hit()
+    this.dealer = new Dealer({
+      config: gameState.getConfiguration(),
+      dealt: gameState.getPromptHistory(),
+    })
+    this.populatePrompt()
+  }
 
-    this.status = 'prompt'
-    this.guess = null;
+  populatePrompt () {
+    this.gameState.recordPrompt(this.dealer.hit())
   }
   
   render ({ element, gameState }) {
     const { solution_type } = gameState.getConfiguration()
 
-    renderPrompt({ element, solutionType: solution_type, prompt: this.dealer.last() })
+    renderPrompt({
+      element,
+      solutionType: solution_type,
+      prompt: this.gameState.lastPrompt(),
+      guess: this.gameState.getGuess(),
+      lastScore: `${1234}`.padStart(MAX_SCORE_LENGTH, '0'), // score must be a string padded to the max score
+      score: `${2756}`.padStart(MAX_SCORE_LENGTH, '0'),
+    })
   }
 
   setListeners ({ gameState, globe }) {
     const { solution_type } = gameState.getConfiguration()
     
     if (solution_type === ST_PINPOINT) {
-      globe.setPinOnClick(location => this.setGuess(location))
+      globe.setPinOnClick(location => this.gameState.setGuess(location))
     }
 
     if (gameState.solutionType === ST_NAME) {
       // TODO: Listen to user input
     }
 
-    this._handleSubmit = event => {
-      event.preventDefault()
-      this.handleSubmit(globe, gameState)
-    }
-
-    document.addEventListener('submit', this._handleSubmit)
-  }
-
-  setGuess (newGuess) {
-    this.guess = newGuess
-  }
-
-  handleSubmit (globe, gameState) {    
-    this.status === 'prompt'
-      ? this.handleGuessSubmission(globe, gameState)
-      : this.handleNextPrompt(globe, gameState)
-  }
-
-  handleGuessSubmission (globe, gameState) {
-    this.guess
-      ? this.showSolution(globe, gameState)
-      : undefined // Display error to drop a pin first
-  }
-
-  handleNextPrompt (globe, gameState) {
-    if (this.dealer.isStockExhausted()) {
-      // TODO: to summary
-    } else {
-      globe.clearHighlightedLocation()
-      globe.hidePin()
+    // Text input
+    this.handleKeys = event => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
       
-      this.status = 'prompt'
-      this.guess = null
-      this.dealer.hit()
-      this.render({ element: this.element, gameState })
+      if (event.key === 'Enter') {
+        event.preventDefault()
+        this.submitGuess()
+      }
     }
+
+    document.addEventListener('keydown', this.handleKeys)
+
+    // Form submissions
+    this.handleSubmit = event => {
+      event.preventDefault()
+      this.submitGuess()
+    }
+
+    document.addEventListener('submit', this.handleSubmit)
+
+    // Invalid guess animations
+    const button = this.element.querySelector(SUBMIT_BUTTON)
+
+    button.addEventListener('animationend', () => button.classList.remove(INVALID_GUESS_CLASS))
   }
 
-  async showSolution (globe, gameState) {    
-    const answer = this.dealer.last()
-    const { solution_object } = gameState.getConfiguration()
-    const geojson = globe.findLocation(solution_object, answer)
+  removeListeners ({ globe }) {
+    document.removeEventListener('submit', this.handleSubmit)
+    document.removeEventListener('keydown', this.handleKeys)
 
-    this.status = 'solution'
-
-    // TODO: Support capitals
-    const points = await globe.highlightLocation(solution_object, geojson)
-    globe.flyToLocation(points)
-    // TODO: Show right/wrong and score?
-
+    globe.removePinOnClick()
   }
 
-  removeListeners () {
-    // TODO: Remove listeners on user input
-    // document.removeEventListener('submit', this.handleSubmit)
+  submitGuess () {
+    this.gameState.getGuess()
+      ? this.gameState.seeSolution()
+      : this.invalidGuess()
+  }
+
+  invalidGuess () {
+    const button = this.element.querySelector(SUBMIT_BUTTON)
+
+    button.classList.remove(INVALID_GUESS_CLASS)
+    button.classList.add(INVALID_GUESS_CLASS)
   }
 }
 
