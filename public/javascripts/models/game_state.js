@@ -45,6 +45,8 @@ class GameState extends FiniteStateMachine {
   // State transitions
 
   configureQuiz () {
+    this.reset()
+    
     this.transition(CONFIGURE_QUIZ) 
   }
 
@@ -85,6 +87,10 @@ class GameState extends FiniteStateMachine {
       && ALL_FILTERS.includes(config.filter)
       && ALL_BORDER_OPTIONS.includes(config.show_borders)
     )
+  }
+
+  resetConfiguration () {
+    this.data.config = {}
   }
 
   // User guesses
@@ -139,6 +145,13 @@ class GameState extends FiniteStateMachine {
 
   resetScoreHistory () {
     this.data.scores = []
+  }
+
+  reset () {    
+    this.resetConfiguration()
+    this.resetPromptHistory()
+    this.resetScoreHistory()
+    this.resetGuess()
   }
 }
 

@@ -138,7 +138,7 @@ class Globe extends Base {
     const cesium = this.cesium
     const color = cesium.Color.fromCssColorString(HIGHLIGHT_COLOR)
     const border = [SO_COUNTRIES, SO_STATES].includes(solutionObject)
-      ? this.highlightRegion(geoJSON) 
+      ? await this.highlightRegion(geoJSON) 
       : this.highlightCapital(geoJSON)
 
     this.dataSourceCollection.add(this.highlight)
@@ -146,7 +146,7 @@ class Globe extends Base {
     return border
   }
 
-  highlightRegion (geoJSON) {
+  async highlightRegion (geoJSON) {
     const cesium = this.cesium
     const color = cesium.Color.fromCssColorString(HIGHLIGHT_COLOR)
     
@@ -185,10 +185,10 @@ class Globe extends Base {
 
   highlightCapital (geoJSON) {
     const cesium = this.cesium
-    const [lon, lat] = feature.geometry.coordinates
+    const [lon, lat] = geoJSON.geometry.coordinates
     const position = cesium.Cartesian3.fromDegrees(lon, lat)
 
-    this.highlight = new cesium.CustomDataSources('highlight')
+    this.highlight = new cesium.CustomDataSource('highlight')
     this.highlight.entities.add({
       position,
       point: {

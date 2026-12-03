@@ -106,6 +106,17 @@ html, body {
   padding: 0.5rem 0rem; 
 }
 
+.reduce {
+  font-size: 1.1rem;
+}
+
+.truncate {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .shake {
   animation: shake 0.4s ease-in-out;
 }

@@ -41,6 +41,10 @@ const tabulateScore = ({ element, score, lastScore, animate }) => {
 }
 
 const render = ({ element, solutionType, prompt, guess, lastScore, score, animate, buttonText = 'Submit' }) => {
+  const header = solutionType === ST_PINPOINT
+    ? prompt.toUpperCase()
+    : (guess || '').toUpperCase()
+  
   element.innerHTML = `
     <div class="column">
       <div class="grid prompt">
@@ -56,8 +60,8 @@ const render = ({ element, solutionType, prompt, guess, lastScore, score, animat
           <p class="serif small light center">
             ${solutionType === ST_PINPOINT ? 'Pinpoint' : 'Name'}
           </p>
-          <h2 class="sans-serif center">
-            ${solutionType === ST_PINPOINT ? prompt.toUpperCase() : (guess || '').toUpperCase()}
+          <h2 class="sans-serif center truncate ${header.length > 27 ? 'reduce' : ''}">
+            ${header}
           </h2>
         </div>
         <div class="right">

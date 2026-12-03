@@ -5,6 +5,12 @@ import {
   MAP_CONFIG_TO_TOTAL_QUESTIONS,
   CAPITAL_CLOSE_ENOUGH,
 } from '../constants/score.js'
+import {
+  SO_COUNTRIES,
+  SO_STATES,
+  SO_COUNTRY_CAPITALS,
+  SO_STATE_CAPITALS,
+} from '../constants/config.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
