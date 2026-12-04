@@ -134,4 +134,4 @@ Current Tasks
  - add global borders option
  - Add to personal site
  - Add photo of site to S3 for personal site in every resolution
- - Remove semicolons except that 1
+ - Mobile support
