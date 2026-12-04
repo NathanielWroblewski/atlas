@@ -6,6 +6,7 @@ import { getDistance } from '../utils/distance.js'
 import { MAP_CONFIG_TO_TOTAL_QUESTIONS, MAX_QUESTION_POINTS } from '../constants/score.js'
 import { isCloseEnough } from '../utils/text_comparison.js'
 import { SOLUTION_ALIASES } from '../constants/aliases.js'
+import { BANNER_FORM_SELECTOR, NEW_QUIZ_NAME } from '../constants/selectors.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -39,21 +40,24 @@ class Solution extends Base {
   }
 
   setListeners () {
-    this.element.addEventListener('submit', this.handleSubmit)
+    this.getForm().addEventListener('submit', this.handleSubmit)
     document.addEventListener('keydown', this.handleEnter)
   }
   
   removeListeners () {
-    this.element.removeEventListener('submit', this.handleSubmit)
+    this.getForm().removeEventListener('submit', this.handleSubmit)
     document.removeEventListener('keydown', this.handleEnter)
   }
 
   setEventHandlers () {
-    // Form submission on button click
+    // Form submission or new quiz via clicking the form buttons
     this.handleSubmit = event => {
       event.preventDefault()
-      
-      this.handleNextPrompt()
+      event.stopPropagation()
+
+      event.submitter.name === NEW_QUIZ_NAME
+        ? this.newQuiz()
+        : this.handleNextPrompt()
     }
 
     // Form submission on enter
@@ -117,8 +121,7 @@ class Solution extends Base {
     const { solution_object, filter } = this.gameState.getConfiguration()
     const promptCount = MAP_CONFIG_TO_TOTAL_QUESTIONS[solution_object][filter]
 
-    this.globe.clearHighlightedLocation()
-    this.globe.hidePin()
+    this.clearGlobe()
 
     this.gameState.getPromptHistory().length < promptCount
       ? this.gameState.promptUser()
@@ -130,6 +133,20 @@ class Solution extends Base {
       this.gameState.getSolutionObject(),
       this.gameState.lastPrompt(),
     )
+  }
+
+  getForm () {
+    return this.element.querySelector(BANNER_FORM_SELECTOR)
+  }
+
+  newQuiz () {
+    this.clearGlobe()
+    this.gameState.configureQuiz()
+  }
+
+  clearGlobe () {
+    this.globe.clearHighlightedLocation()
+    this.globe.hidePin()
   }
 }
 
