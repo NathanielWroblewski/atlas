@@ -1,3 +1,9 @@
+// Copyright (c) 2026 Nathaniel Wroblewski
+//
+// I am making my contributions/submissions to this project solely in my
+// personal capacity and am not conveying any rights to any intellectual
+// property of any third parties.
+
 export const MIN_ZOOM = 0
 export const MAX_ZOOM = 6 // (2km ≈ 6; 500m ≈ 8)
 export const TILE_SIZE = 256

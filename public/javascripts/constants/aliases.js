@@ -352,4 +352,106 @@ export const SOLUTION_ALIASES = {
   'west bank': [
     'palestine',
   ],  
+
+
+
+
+  'st. petersburg': [
+    'saint petersburg',
+    'st petersburg',
+  ],
+  "st. john's": [
+    'saint johns',
+    'st johns',
+  ],
+  'st. paul': [
+    'saint paul',
+    'st paul',
+  ],
+
+
+
+  'dadra and nagar haveli and daman and diu': [
+    'dadra',
+    'nagar haveli',
+    'daman',
+    'diu',
+    'dadra nagar haveli daman and diu',
+    'dadra nagar haveli daman diu',
+    'dadra nagar haveli daman & diu',
+  ],
+  'republic of adygea': [
+    'adygea',
+  ],
+  'saint petersburg': [
+    'st petersburg',
+  ],
+  'republic of buryatia': [
+    'buryatia',
+  ],
+  'republic of dagestan': [
+    'dagestan',
+  ],
+  'republic of kalmykia': [
+    'kalmykia',
+  ],
+  'republic of mordovia': [
+    'mordovia',
+  ],
+  'republic of khakassia': [
+    'khakassia',
+  ],
+  'republic of tartarstan': [
+    'tartarstan',
+  ],
+  'republic of ingushetia': [
+    'ingushetia',
+  ],
+  'nenets autonomous okrug': [
+    'nenets',
+  ],
+  'chukotka autonomous okrug': [
+    'chukotka',
+  ],
+  'newfoundland and labrador': [
+    'newfoundland',
+    'labrador',
+    'newfoundland & labrador',
+  ],
+  'karachay-cherkess republic': [
+    'karachay',
+    'karachay-cherkess',
+    'cherkess',
+  ],
+  'andaman and nicobar islands': [
+    'andaman',
+    'andaman island',
+    'nicobar',
+    'nicobar island',
+    'nicobar and andaman islands',
+    'andaman & nicobar islands',
+    'andaman & nicobar',
+    'andaman and nicobar',
+    'nicobar and andaman',
+    'nicobar & andaman',
+  ],
+  'autonomous republic of crimea': [
+    'crimea',
+  ],
+  'khanty-mansi autonomous okrug': [
+    'khanty',
+    'mansi',
+    'khanty-mansi',
+  ],
+  'yamalo-nenets autonomous okrug': [
+    'yamalo',
+    'nenets',
+    'yamalo-nenets',
+  ],
+  'republic of north ossetia-alania': [
+    'north ossetia-alania',
+    'north ossetia',
+    'ossetia-alania',
+    'alania',
+  ],
 }

@@ -1,36 +1,16 @@
 Atlas
 ===
 
-App for learning geography
-  - Pinpoint a country's capital on a blank map
-  - Pinpoint a country on a blank map
-  - Provide the name of a country given its outline on a blank map
-  - Provide the name of a country given its outline on a map with country and region outlines
-  - Provide the name of a capital given its location on a blank map
-  - Provide the name of a capital given its location on a map with country and region outlines
-  - Provide the name of a capital given its location and country name and outline on a map
+App for learning global or regional geography:
+  - Pinpoint a country on a map with{,out} borders
+  - Pinpoint a state or territory on a map with{,out} borders
+  - Pinpoint a country's capital on a map with{,out} borders
+  - Pinpoint a state or territory's capital on a map with{,out} borders
+  - Name a country given its outline on a map with{,out} borders
+  - Name a territory given its outline on a map with{,out} borders
+  - Name a country's capital given its location on a map with{,out} borders
+  - Name a state or territory's capital given its location on a map with{,out} borders
 
-Mode:
-  - Radio Button: Pinpoint / Name
-  - Radio Button: Country / Capital / Region
-  - Filter to Region
-    - Country:
-        Central America,
-        South America,
-        North America,
-        Europe,
-        Africa,
-        Middle East,
-        Asia,
-        World,
-        Island Nations
-    - Capitals: same
-    - Region:
-        US
-        Canada
-        China
-        Japan
-        Mexico
 
 Each mode is broken out into regions:
   - US
@@ -43,8 +23,6 @@ Each mode is broken out into regions:
   - Europe
   - Central America
   - World
-
- Collect stamps in your passport for each region you complete
 
 Media generation pipeline
 ---
@@ -155,13 +133,12 @@ Current Tasks
  - find the actual max guess length
  - Share link?
  - add global borders option
- - Domain
+ - favicon
  - Upload assets to S3
  - Upload assets to CDN
  - Replace asset URLs with CDN URLs
  - Add to personal site
  - Add photo of site to S3 for personal site in every resolution
- - Clean up code
  - Remove semicolons except that 1
  - Translate globe.js into MVC
  - Ensure disclaimer is in every file

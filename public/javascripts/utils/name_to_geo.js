@@ -4,6 +4,12 @@ import COUNTRY_CAPITALS_GEOJSON from '../data/countries.capitals.slim.geojson' w
 import STATE_CAPITALS_GEOJSON from '../data/states.capitals.slim.geojson' with { type: 'json' }
 import { SO_COUNTRIES, SO_STATES, SO_COUNTRY_CAPITALS, SO_STATE_CAPITALS } from '../constants/config.js'
 
+// Copyright (c) 2026 Nathaniel Wroblewski
+//
+// I am making my contributions/submissions to this project solely in my
+// personal capacity and am not conveying any rights to any intellectual
+// property of any third parties.
+
 const SOLUTION_OBJECT_TO_DATASET = {
   [SO_COUNTRIES]: COUNTRIES_GEOJSON,
   [SO_STATES]: STATES_GEOJSON,
