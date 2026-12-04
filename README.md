@@ -24,6 +24,8 @@ Each mode is broken out into regions:
   - Central America
   - World
 
+![screenshot](https://dhyigdzi7m5gx.cloudfront.net/images/screenshot.png)
+
 Media generation pipeline
 ---
 
@@ -130,8 +132,11 @@ Additionally, the following countries have a continent named "Seven seas (open o
 
 Current Tasks
 ---
- - Share link?
- - add global borders option
- - Add to personal site
- - Add photo of site to S3 for personal site in every resolution
+ - render a less granular border when zoomed way out
+ - enter key not advancing on the solution page
+ - Dataset clean-up, some very small countries/states
+ - Share link
+ - add support for visible borders
+ - add option for number of questions in quiz
  - Mobile support
+ - browser cache to save progress
