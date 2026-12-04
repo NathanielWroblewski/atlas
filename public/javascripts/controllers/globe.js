@@ -164,9 +164,9 @@ class Globe extends Base {
     for (const e of [...country.entities.values]) {
       if (!e.polygon) continue;
 
-      const positions = e.polygon.hierarchy.getValue(this.widget.clock.currentTime).positions;
+      const positions = e.polygon.hierarchy.getValue(this.widget.clock.currentTime).positions
 
-      points.push(...positions);
+      points.push(...positions)
 
       this.highlight.entities.add({
         polyline: {
@@ -175,7 +175,7 @@ class Globe extends Base {
           width: 3,
           material: cesium.Color.fromCssColorString(HIGHLIGHT_COLOR),
         },
-      });
+      })
     }
 
     return points
