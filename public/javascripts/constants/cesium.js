@@ -8,10 +8,10 @@ export const MIN_ZOOM = 0
 export const MAX_ZOOM = 6 // (2km ≈ 6; 500m ≈ 8)
 export const TILE_SIZE = 256
 export const CREDIT = 'NASA Blue Marble Dataset'
-export const MAX_OVERZOOM = 1.5; // allow zooming in until 1 tile texel = this many screen pixels (1 = never blurry)
+export const MAX_OVERZOOM = 1.5 // allow zooming in until 1 tile texel = this many screen pixels (1 = never blurry)
 
-export const CLOUD_HEIGHT = 20000;     // meters above surface
-export const CLOUD_MAX_ALPHA = 0.85;   // lower = more minimal
-export const CLOUD_SHOW_ABOVE_HEIGHT = 9.0e6; // camera height (m): visible above this
-export const CLOUD_HIDE_BELOW_HEIGHT = 5.0e6; // hidden below this
-export const CLOUD_DRIFT_DPS  = 0.15;  // degrees/sec of slow drift (0 = static)
+export const CLOUD_HEIGHT = 20000     // meters above surface
+export const CLOUD_MAX_ALPHA = 0.85   // lower = more minimal
+export const CLOUD_SHOW_ABOVE_HEIGHT = 9.0e6 // camera height (m): visible above this
+export const CLOUD_HIDE_BELOW_HEIGHT = 5.0e6 // hidden below this
+export const CLOUD_DRIFT_DPS  = 0.15  // degrees/sec of slow drift (0 = static)
