@@ -4,4 +4,6 @@
 // personal capacity and am not conveying any rights to any intellectual
 // property of any third parties.
 
-export const MAX_GUESS_LENGTH = 70 
+export const MAX_GUESS_LENGTH = 40 
+export const GUESS_RESIZE_THRESHOLD = 24
+

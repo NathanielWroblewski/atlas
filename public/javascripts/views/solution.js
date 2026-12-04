@@ -47,7 +47,7 @@ const render = ({ element, solutionType, prompt, wasCorrect, score }) => {
           <p class="serif small light center">
             ${solutionType === ST_PINPOINT ? 'Pinpoint' : 'Name'}
           </p>
-          <h2 class="all-caps sans-serif center truncate ${header.length > 27 ? 'reduce' : ''}">
+          <h2 class="all-caps sans-serif center truncate ${prompt.length > 27 ? 'reduce' : ''}">
             ${header}
           </h2>
         </div>
