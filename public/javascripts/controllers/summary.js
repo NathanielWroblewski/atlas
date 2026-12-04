@@ -24,7 +24,7 @@ class Summary extends Base {
     const solutionType = this.gameState.getSolutionType()
     const solutionObject = this.gameState.getSolutionObject()
     const filter = this.gameState.getFilter()
-    const showBorders = this.gameState.getBorderVisibility()
+    const showBorders = this.gameState.showBorders()
     const score = padScore({ score: this.gameState.lastScore(), solutionObject, filter })
     
     renderSummary({ element, solutionType, solutionObject, filter, showBorders, score })

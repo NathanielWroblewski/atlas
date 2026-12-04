@@ -7,6 +7,7 @@ import {
   ALL_BORDER_OPTIONS,
   ST_NAME,
   ST_PINPOINT,
+  SHOW_BORDERS,
 } from '../constants/config.js'
 import { MAX_GUESS_LENGTH } from '../constants/input.js'
 
@@ -117,8 +118,8 @@ class GameState extends FiniteStateMachine {
     return this.getConfiguration().filter
   }
 
-  getBorderVisibility () {
-    return this.getConfiguration().show_borders
+  showBorders () {
+    return this.getConfiguration().show_borders === SHOW_BORDERS
   }
 
   // User guesses

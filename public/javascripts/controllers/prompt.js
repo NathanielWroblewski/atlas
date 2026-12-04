@@ -154,6 +154,8 @@ class Prompt extends Base {
       this.highlightPrompt(globe)
       this.refocus()
     }
+
+    globe.toggleBorders(solutionObject, this.gameState.showBorders())
   }
 
   populatePrompt () {
