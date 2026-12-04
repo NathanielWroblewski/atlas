@@ -5,8 +5,8 @@
 // property of any third parties.
 
 // path to gdal2tiles output
-export const TILE_URL_TEMPLATE = '/atlas-media/images/blue_marble/2km/tiles/{z}/{x}/{y}.webp'
-export const CLOUD_URL = "/atlas-media/images/clouds/fair_clouds_4k_rgba.png"; // grayscale equirectangular, white = cloud
+export const TILE_URL_TEMPLATE = 'https://dhyigdzi7m5gx.cloudfront.net/images/blue_marble/2km/tiles/{z}/{x}/{y}.webp'
+export const CLOUD_URL = 'https://dhyigdzi7m5gx.cloudfront.net/images/clouds/fair_clouds_4k_rgba.png'; // grayscale equirectangular, white = cloud
 
 export const PIN_SVG = `
   <svg xmlns="http://www.w3.org/2000/svg" width="32" height="48" viewBox="0 0 32 48">
