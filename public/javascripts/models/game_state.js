@@ -1,4 +1,5 @@
 import FiniteStateMachine from './finite_state_machine.js'
+import { isPlainObject } from '../utils/type.js'
 import {
   ALL_SOLUTION_TYPES,
   ALL_SOLUTION_OBJECTS,
@@ -7,7 +8,6 @@ import {
   ST_NAME,
   ST_PINPOINT,
 } from '../constants/config.js'
-import { isPlainObject } from '../utils/type.js'
 import { MAX_GUESS_LENGTH } from '../constants/input.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
@@ -23,13 +23,14 @@ const SUMMARY = 'summary'
 
 // Application transitions:
 // ┌──▶ configure_quiz ──▶ prompt_user ⇄ see_solution ──▶ summary ──┐
-// └────────────────────────────────────────────────────────────────┘
-// TODO: consider invalid form state
+// └────────────────────────────┴──────────────┴────────────────────┘
 const TRANSITIONS = [
   { from: CONFIGURE_QUIZ, to: PROMPT_USER },
   { from: PROMPT_USER, to: SEE_SOLUTION },
+  { from: PROMPT_USER, to: CONFIGURE_QUIZ },
   { from: SEE_SOLUTION, to: PROMPT_USER },
   { from: SEE_SOLUTION, to: SUMMARY },
+  { from: SEE_SOLUTION, to: CONFIGURE_QUIZ },
   { from: SUMMARY, to: CONFIGURE_QUIZ },
 ]
 

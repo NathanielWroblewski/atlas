@@ -49,8 +49,9 @@ const render = ({ element, solutionType, prompt, guess, score }) => {
           <p class="serif light small score">
             Score ${renderScore(score)}
           </p>
-          <form class="right next">
-            <input type="submit" value="Submit" class="serif submit submit-guess" />
+          <form class="right next banner-form">
+            <input name="new-quiz" type="submit" value="Reset" class="serif submit secondary" />
+            <input name="submit-guess" type="submit" value="Submit" class="serif submit" />
           </form>
         </div>
       </div>

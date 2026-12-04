@@ -5,7 +5,11 @@
 // property of any third parties.
 
 export const CONFIG_FORM_SELECTOR = '.quiz-config'
-export const GUESS_SUBMIT_SELECTOR = '.submit-guess'
 export const HIDDEN_NAME_INPUT_SELECTOR = '.name-input'
 export const DISPLAYED_GUESS_SELECTOR = '.guess'
 export const DIGIT_SELECTOR = '.digit'
+export const BANNER_FORM_SELECTOR = '.banner-form'
+
+export const GUESS_SUBMIT_NAME = 'submit-guess'
+export const NEXT_PROMPT_NAME = 'next-prompt'
+export const NEW_QUIZ_NAME = 'new-quiz'

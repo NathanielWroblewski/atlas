@@ -108,7 +108,7 @@ html, body {
 }
 
 .reduce {
-  font-size: 1.1rem;
+  font-size: 0.9rem;
 }
 
 .truncate {
@@ -183,4 +183,13 @@ html, body {
 
 .red {
   color: #f22613;
+}
+
+.secondary {
+  color: #888888;
+  border-color: #aaaaaa;
+  border-radius: 3px;
+  border-style: solid;
+  border-width: 1px;
+  box-shadow: none;
 }

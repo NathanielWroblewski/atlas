@@ -6,7 +6,9 @@ import { padScore } from '../utils/score.js'
 import {
   HIDDEN_NAME_INPUT_SELECTOR,
   DISPLAYED_GUESS_SELECTOR,
-  GUESS_SUBMIT_SELECTOR,
+  BANNER_FORM_SELECTOR,
+  GUESS_SUBMIT_NAME,
+  NEW_QUIZ_NAME,
 } from '../constants/selectors.js'
 import { CURSOR_MOVES, ENTER } from '../constants/keys.js'
 import { INVALID_GUESS_ANIMATION } from '../constants/animations.js'
@@ -18,11 +20,12 @@ import { INVALID_GUESS_ANIMATION } from '../constants/animations.js'
 // property of any third parties.
 
 class Prompt extends Base {
-  constructor ({ element, gameState }) {
-    super({ element, gameState })
+  constructor ({ element, gameState, globe }) {
+    super({ element, gameState, globe })
     
     this.element = element
     this.gameState = gameState
+    this.globe = globe
     
     this.dealer = new Dealer({
       config: gameState.getConfiguration(),
@@ -53,6 +56,9 @@ class Prompt extends Base {
   }
 
   setListeners ({ globe }) {    
+    const form = this.getForm()
+    const submitButton = this.getSubmitButton()
+    
     if (this.gameState.isPinpointing()) {
       globe.setPinOnClick(location => this.gameState.setGuess(location))
     }
@@ -66,12 +72,15 @@ class Prompt extends Base {
       hiddenInput.addEventListener('mousedown', this.ignoreUnfocus)
     }
 
-    document.addEventListener('keydown', this.handleKeys)
-    this.element.addEventListener('submit', this.handleSubmit)
-    this.getSubmitButton().addEventListener('animationend', this.removeAnimation)
+    document.addEventListener('keydown', this.handleEnter)
+    form.addEventListener('submit', this.handleSubmit)
+    submitButton.addEventListener('animationend', this.removeAnimation)
   }
 
   removeListeners ({ globe }) {
+    const form = this.getForm()
+    const submitButton = this.getSubmitButton()
+
     if (this.gameState.isPinpointing()) {
       globe.removePinOnClick()
     }
@@ -85,9 +94,9 @@ class Prompt extends Base {
       hiddenInput.removeEventListener('mousedown', this.ignoreUnfocus)
     }
 
-    this.element.removeEventListener('submit', this.handleSubmit)
-    document.removeEventListener('keydown', this.handleKeys)
-    this.getSubmitButton().removeEventListener('animationend', this.removeAnimation)
+    document.removeEventListener('keydown', this.handleEnter)
+    form.removeEventListener('submit', this.handleSubmit)
+    submitButton.removeEventListener('animationend', this.removeAnimation)
   }
 
   setEventHandlers () {
@@ -100,7 +109,7 @@ class Prompt extends Base {
     }
 
     // Form submission via enter key
-    this.handleKeys = event => {
+    this.handleEnter = event => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       
       if (event.key === ENTER) {
@@ -110,11 +119,14 @@ class Prompt extends Base {
       }
     }
 
-    // Form submission via clicking the submit button
+    // Form submission or new quiz via clicking the form buttons
     this.handleSubmit = event => {
       event.preventDefault()
+      event.stopPropagation()
 
-      this.submitGuess()
+      event.submitter.name === NEW_QUIZ_NAME
+        ? this.newQuiz()
+        : this.submitGuess()
     }
 
     // Remove invalid guess animations after animation completes
@@ -182,7 +194,11 @@ class Prompt extends Base {
   }
 
   getSubmitButton () {
-    return this.element.querySelector(GUESS_SUBMIT_SELECTOR)
+    return this.getForm().querySelector(`input[name="${GUESS_SUBMIT_NAME}"]`)
+  }
+
+  getForm () {
+    return this.element.querySelector(BANNER_FORM_SELECTOR)
   }
 
   refocus () {
@@ -199,6 +215,16 @@ class Prompt extends Base {
 
       globe.flyToLocation(points)
     }
+  }
+
+  newQuiz () {
+    this.clearGlobe()
+    this.gameState.configureQuiz()
+  }
+
+  clearGlobe () {
+    this.globe.clearHighlightedLocation()
+    this.globe.hidePin()
   }
 }
 
