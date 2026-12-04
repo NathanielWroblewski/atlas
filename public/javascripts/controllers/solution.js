@@ -33,8 +33,9 @@ class Solution extends Base {
     const filter = this.gameState.getFilter()
     const score = padScore({ score: this.gameState.lastScore(), solutionObject, filter })
     const prompt = this.gameState.lastPrompt()
+    const wasCorrect = this.gameState.isNaming() && this.isCloseEnough()
 
-    renderScore({ element, solutionType, prompt, score })
+    renderScore({ element, solutionType, prompt, score, wasCorrect })
   }
 
   setListeners () {
@@ -95,12 +96,17 @@ class Solution extends Base {
     }
 
     if (this.gameState.isNaming()) {
-      const prompt = this.gameState.lastPrompt().split(',')[0].toLowerCase()
-      const aliases = [prompt].concat(SOLUTION_ALIASES[prompt] || [])
-      const isCorrect = isCloseEnough(this.gameState.getGuess(), aliases)
-
-      this.recordScore(isCorrect ? MAX_QUESTION_POINTS : 0)
+      this.recordScore(this.isCloseEnough() ? MAX_QUESTION_POINTS : 0)
     }    
+  }
+
+  isCloseEnough () {
+    if (!this.gameState.isNaming()) return false
+
+    const prompt = this.gameState.lastPrompt().split(',')[0].toLowerCase()
+    const aliases = [prompt].concat(SOLUTION_ALIASES[prompt] || [])
+
+    return isCloseEnough(this.gameState.getGuess(), aliases)
   }
 
   recordScore (score) {

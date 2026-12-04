@@ -153,12 +153,8 @@ Additionally, the following countries have a continent named "Seven seas (open o
 Current Tasks
 ---
  - find the actual max guess length
- - correct vs incorrect animation
- - Name submission and fuzzy matching
- - Show name country solution
- - Show name capital solution
- - Summary page
  - Share link?
+ - add global borders option
  - Domain
  - Upload assets to S3
  - Upload assets to CDN

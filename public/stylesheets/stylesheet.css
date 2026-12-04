@@ -175,3 +175,11 @@ html, body {
 .all-caps {
   text-transform: uppercase;
 }
+
+.green {
+  color: #16a085;
+}
+
+.red {
+  color: #f22613;
+}

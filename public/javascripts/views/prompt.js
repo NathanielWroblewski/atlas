@@ -21,7 +21,7 @@ const renderHiddenInput = solutionType => {
     : ''
 }
 
-const render = ({ element, solutionType, prompt, guess, score, buttonText = 'Submit' }) => {
+const render = ({ element, solutionType, prompt, guess, score }) => {
   const header = solutionType === ST_PINPOINT
     ? prompt
     : `<span class="guess">${guess || ''}</span><span class="cursor"></span>`
@@ -50,7 +50,7 @@ const render = ({ element, solutionType, prompt, guess, score, buttonText = 'Sub
             Score ${renderScore(score)}
           </p>
           <form class="right next">
-            <input type="submit" value="${buttonText}" class="serif submit submit-guess" />
+            <input type="submit" value="Submit" class="serif submit submit-guess" />
           </form>
         </div>
       </div>
