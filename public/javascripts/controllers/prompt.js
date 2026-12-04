@@ -11,7 +11,8 @@ import {
   NEW_QUIZ_NAME,
 } from '../constants/selectors.js'
 import { CURSOR_MOVES, ENTER } from '../constants/keys.js'
-import { INVALID_GUESS_ANIMATION } from '../constants/animations.js'
+import { INVALID_GUESS_ANIMATION, REDUCE_TEXT_SIZE } from '../constants/animations.js'
+import { GUESS_RESIZE_THRESHOLD, MAX_GUESS_LENGTH } from '../constants/input.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -189,7 +190,22 @@ class Prompt extends Base {
 
   setDisplayedGuess (text) {
     if (this.gameState.isNaming()) {
-      this.getDisplayedGuess().textContent = text || ''
+      const element = this.getDisplayedGuess()
+      const guess = text || ''
+
+      if (guess.length > GUESS_RESIZE_THRESHOLD && !element.classList.contains(REDUCE_TEXT_SIZE)) {
+        element.classList.add(REDUCE_TEXT_SIZE)
+      }
+
+      if (guess.length <= GUESS_RESIZE_THRESHOLD && element.classList.contains(REDUCE_TEXT_SIZE)) {
+        element.classList.remove(REDUCE_TEXT_SIZE)
+      } 
+
+      const truncated = guess.length < MAX_GUESS_LENGTH
+        ? guess
+        : `${guess.slice(0, MAX_GUESS_LENGTH)}…`
+
+      element.textContent = truncated
     }
   }
 

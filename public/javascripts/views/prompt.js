@@ -24,7 +24,10 @@ const renderHiddenInput = solutionType => {
 const render = ({ element, solutionType, prompt, guess, score }) => {
   const header = solutionType === ST_PINPOINT
     ? prompt
-    : `<span class="guess">${guess || ''}</span><span class="cursor"></span>`
+    : `<span class="guess truncate">${guess || ''}</span><span class="cursor"></span>`
+  const isReduced = solutionType === ST_PINPOINT
+    ? prompt.length > 27
+    : (guess || '').length > 27
 
   element.innerHTML = `
     <div class="column">
@@ -41,7 +44,7 @@ const render = ({ element, solutionType, prompt, guess, score }) => {
           <p class="serif small light center">
             ${solutionType === ST_PINPOINT ? 'Pinpoint' : 'Name'}
           </p>
-          <h2 class="all-caps sans-serif center truncate ${header.length > 27 ? 'reduce' : ''}">
+          <h2 class="all-caps sans-serif center truncate ${isReduced ? 'reduce' : ''}">
             ${header}
           </h2>
         </div>
