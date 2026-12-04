@@ -130,7 +130,6 @@ Additionally, the following countries have a continent named "Seven seas (open o
 
 Current Tasks
 ---
- - find the actual max guess length
  - Share link?
  - add global borders option
  - favicon
