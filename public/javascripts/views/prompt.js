@@ -1,5 +1,5 @@
 import { ST_PINPOINT, ST_NAME } from '../constants/config.js'
-import { MAX_GUESS_LENGTH } from '../constants/input.js'
+import { GUESS_RESIZE_THRESHOLD, MAX_GUESS_LENGTH } from '../constants/input.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -26,8 +26,8 @@ const render = ({ element, solutionType, prompt, guess, score }) => {
     ? prompt
     : `<span class="guess truncate">${guess || ''}</span><span class="cursor"></span>`
   const isReduced = solutionType === ST_PINPOINT
-    ? prompt.length > 27
-    : (guess || '').length > 27
+    ? prompt.length > GUESS_RESIZE_THRESHOLD
+    : (guess || '').length > GUESS_RESIZE_THRESHOLD
 
   element.innerHTML = `
     <div class="column">
