@@ -40,7 +40,7 @@ const render = ({ element, solutionType, prompt, guess, score }) => {
             Drag to spin / Scroll to zoom
           </p>
         </div>
-        <div>
+        <div class="banner-header-container">
           <p class="serif small light center">
             ${solutionType === ST_PINPOINT ? 'Pinpoint' : 'Name'}
           </p>

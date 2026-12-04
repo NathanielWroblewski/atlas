@@ -7,6 +7,7 @@ import {
   HIDDEN_NAME_INPUT_SELECTOR,
   DISPLAYED_GUESS_SELECTOR,
   BANNER_FORM_SELECTOR,
+  BANNER_HEADER_SELECTOR,
   GUESS_SUBMIT_NAME,
   NEW_QUIZ_NAME,
 } from '../constants/selectors.js'
@@ -66,11 +67,14 @@ class Prompt extends Base {
 
     if (this.gameState.isNaming()) {
       const hiddenInput = this.getHiddenInput()
+      const header = this.getBannerHeader()
 
       hiddenInput.addEventListener('input', this.handleName)
       hiddenInput.addEventListener('keydown', this.ignoreCursor)
-      hiddenInput.addEventListener('blur', this.ignoreBlur)
-      hiddenInput.addEventListener('mousedown', this.ignoreUnfocus)
+      hiddenInput.addEventListener('blur', this.handleRefocus)
+      hiddenInput.addEventListener('mousedown', this.handleRefocus)
+
+      header.addEventListener('click', this.handleRefocus)
     }
 
     document.addEventListener('keydown', this.handleEnter)
@@ -88,11 +92,14 @@ class Prompt extends Base {
 
     if (this.gameState.isNaming()) {
       const hiddenInput = this.getHiddenInput()
+      const header = this.getBannerHeader()
     
       hiddenInput.removeEventListener('input', this.handleName)
       hiddenInput.removeEventListener('keydown', this.handleName)
-      hiddenInput.removeEventListener('blur', this.ignoreBlur)
-      hiddenInput.removeEventListener('mousedown', this.ignoreUnfocus)
+      hiddenInput.removeEventListener('blur', this.handleRefocus)
+      hiddenInput.removeEventListener('mousedown', this.handleRefocus)
+
+      header.removeEventListener('click', this.handleRefocus)
     }
 
     document.removeEventListener('keydown', this.handleEnter)
@@ -105,8 +112,7 @@ class Prompt extends Base {
     if (this.gameState.isNaming()) {
       this.handleName = () => this.recordNameChange()
       this.ignoreCursor = event => CURSOR_MOVES.includes(event.key) && event.preventDefault()
-      this.ignoreBlur = () => setTimeout(() => this.refocus(), 0)
-      this.ignoreUnfocus = () => setTimeout(() => this.refocus(), 0)
+      this.handleRefocus = () => setTimeout(() => this.refocus(), 0)
     }
 
     // Form submission via enter key
@@ -133,7 +139,7 @@ class Prompt extends Base {
     // Remove invalid guess animations after animation completes
     this.removeAnimation = () => {
       this.getSubmitButton().classList.remove(INVALID_GUESS_ANIMATION)
-    }    
+    }
   }
 
   run ({ globe }) {
@@ -215,6 +221,12 @@ class Prompt extends Base {
 
   getForm () {
     return this.element.querySelector(BANNER_FORM_SELECTOR)
+  }
+
+  getBannerHeader () {
+    if (this.gameState.isNaming()) {
+      return this.element.querySelector(BANNER_HEADER_SELECTOR)
+    }
   }
 
   refocus () {
