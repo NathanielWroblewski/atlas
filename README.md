@@ -154,9 +154,7 @@ Current Tasks
 ---
  - find the actual max guess length
  - correct vs incorrect animation
- - User input on prompt, prompt controller
- - Text input
- - Fuzzy match
+ - Name submission and fuzzy matching
  - Show name country solution
  - Show name capital solution
  - Summary page

@@ -3,7 +3,9 @@ import renderScore from '../views/solution.js'
 import animateScore from '../views/animated_score.js'
 import { scoreDistance, padScore } from '../utils/score.js'
 import { getDistance } from '../utils/distance.js'
-import { MAP_CONFIG_TO_TOTAL_QUESTIONS } from '../constants/score.js'
+import { MAP_CONFIG_TO_TOTAL_QUESTIONS, MAX_QUESTION_POINTS } from '../constants/score.js'
+import { isCloseEnough } from '../utils/text_comparison.js'
+import { SOLUTION_ALIASES } from '../constants/aliases.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -85,17 +87,23 @@ class Solution extends Base {
   }
 
   scoreGuess () {
-    const { km } = getDistance(
-      this.gameState.getGuess(),
-      this.getPromptGeoJSON(),
-    )
+    if (this.gameState.isPinpointing()) {
+      const { km } = getDistance(this.gameState.getGuess(), this.getPromptGeoJSON())
+      const score = scoreDistance(km, this.gameState.getSolutionObject())
 
-    this.recordScore(km)    
+      this.recordScore(score)
+    }
+
+    if (this.gameState.isNaming()) {
+      const prompt = this.gameState.lastPrompt().split(',')[0].toLowerCase()
+      const aliases = [prompt].concat(SOLUTION_ALIASES[prompt] || [])
+      const isCorrect = isCloseEnough(this.gameState.getGuess(), aliases)
+
+      this.recordScore(isCorrect ? MAX_QUESTION_POINTS : 0)
+    }    
   }
 
-  recordScore (km) {
-    const score = scoreDistance(km, this.gameState.getSolutionObject())
-
+  recordScore (score) {
     this.gameState.recordScore(score)
   }
 
