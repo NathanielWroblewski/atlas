@@ -29,7 +29,7 @@ const renderHeader = (solutionType, prompt, wasCorrect) => {
   }
 }
 
-const render = ({ element, solutionType, prompt, wasCorrect, score }) => {
+const render = ({ element, solutionType, prompt, wasCorrect, score, promptNumber, totalPrompts }) => {
   const header = renderHeader(solutionType, prompt, wasCorrect)
 
   element.innerHTML = `
@@ -52,6 +52,9 @@ const render = ({ element, solutionType, prompt, wasCorrect, score }) => {
           </h2>
         </div>
         <div class="right">
+          <p class="serif light small page-number">
+            # ${promptNumber} / ${totalPrompts}
+          </p>
           <p class="serif light small score">
             Score ${renderScore(score)}
           </p>

@@ -47,11 +47,6 @@ html, body {
   height: 0;
 }
 
-.quiz-config .submit {
-  margin-left: auto;
-  /* flex: 0 0 auto; */
-}
-
 .submit {
   margin-left: auto;
 }
@@ -142,9 +137,14 @@ html, body {
   80%      { transform: translateX(6px); }
 }
 
+.page-number {
+  text-align: right;
+}
+
 .score {
   text-align: right;
   font-variant-numeric: tabular-nums lining-nums slashed-zero;
+  margin-bottom: 3px;
 }
 
 .digit {

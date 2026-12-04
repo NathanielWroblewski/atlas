@@ -36,14 +36,20 @@ class Solution extends Base {
   }
   
   render ({ element }) {
-    const solutionType = this.gameState.getSolutionType()
     const solutionObject = this.gameState.getSolutionObject()
     const filter = this.gameState.getFilter()
     const score = padScore({ score: this.gameState.lastScore(), solutionObject, filter })
-    const prompt = this.gameState.lastPrompt()
     const wasCorrect = this.gameState.isNaming() && this.isCloseEnough()
 
-    renderScore({ element, solutionType, prompt, score, wasCorrect })
+    renderScore({
+      element,
+      solutionType: this.gameState.getSolutionType(),
+      prompt: this.gameState.lastPrompt(),
+      score,
+      wasCorrect,
+      promptNumber: this.dealer.promptNumber(),
+      totalPrompts: this.dealer.totalPrompts(),
+    })
   }
 
   setListeners () {

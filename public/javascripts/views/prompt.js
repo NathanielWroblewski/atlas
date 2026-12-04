@@ -21,7 +21,7 @@ const renderHiddenInput = solutionType => {
     : ''
 }
 
-const render = ({ element, solutionType, prompt, guess, score }) => {
+const render = ({ element, solutionType, prompt, guess, score, promptNumber, totalPrompts }) => {
   const header = solutionType === ST_PINPOINT
     ? prompt
     : `<span class="guess truncate">${guess || ''}</span><span class="cursor"></span>`
@@ -49,6 +49,9 @@ const render = ({ element, solutionType, prompt, guess, score }) => {
           </h2>
         </div>
         <div class="right">
+          <p class="serif light small page-number">
+            # ${promptNumber} / ${totalPrompts}
+          </p>
           <p class="serif light small score">
             Score ${renderScore(score)}
           </p>

@@ -1,4 +1,4 @@
-import { ST_PINPOINT, FILTER_NONE } from "../constants/config.js"
+import { ST_PINPOINT, FILTER_NONE, STATIC_DAILY_ORDER } from "../constants/config.js"
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -9,18 +9,20 @@ import { ST_PINPOINT, FILTER_NONE } from "../constants/config.js"
 const separate = internalText => internalText.replace('_', ' ')
 const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1)
 
-const render = ({ element, solutionType, solutionObject, filter, showBorders, score }) => {
+const render = ({ element, solutionType, solutionObject, filter, showBorders, score, limit, order }) => {
   const type = solutionType === ST_PINPOINT ? 'Pinpoint' : 'Name'
   const object = separate(solutionObject)
   const region = filter === FILTER_NONE ? 'globally' : `in ${capitalize(separate(filter))}`
   const borderVisibility = showBorders ? 'with' : 'without'
+  const count = limit === Infinity ? 'all' : limit
+  const sequencing = order === STATIC_DAILY_ORDER ? 'daily' : order
 
   element.innerHTML = `
     <div class="column">
       <div class="grid prompt">
         <div class="left">
           <p class="serif small light italicize">
-            ${type} ${object}
+            ${type} ${count} ${sequencing} ${object}
           </p>
           <p class="serif small light italicize">
             ${region} ${borderVisibility} borders
