@@ -56,6 +56,8 @@ class Prompt extends Base {
       prompt: this.gameState.lastPrompt(),
       guess: this.gameState.getGuess(),
       score: score,
+      promptNumber: this.dealer.promptNumber(),
+      totalPrompts: this.dealer.totalPrompts(),
     })
   }
 

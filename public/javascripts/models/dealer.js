@@ -119,12 +119,24 @@ class Dealer {
   // Removes a prompt from the stock and returns it
   hit () {
     if (!this.isStockExhausted()) {
-      return this.stock.pop()
+      const prompt = this.stock.pop()
+
+      this.dealt.add(prompt)
+
+      return prompt
     }
   }
 
   isStockExhausted () {
     return this.stock.length === 0
+  }
+
+  promptNumber () {
+    return this.dealt.size
+  }
+
+  totalPrompts () {
+    return this.dealt.size + this.stock.length
   }
 }
 

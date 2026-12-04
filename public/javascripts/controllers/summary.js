@@ -21,13 +21,20 @@ class Summary extends Base {
   }
   
   render ({ element }) {
-    const solutionType = this.gameState.getSolutionType()
     const solutionObject = this.gameState.getSolutionObject()
     const filter = this.gameState.getFilter()
-    const showBorders = this.gameState.showBorders()
     const score = padScore({ score: this.gameState.lastScore(), solutionObject, filter })
     
-    renderSummary({ element, solutionType, solutionObject, filter, showBorders, score })
+    renderSummary({
+      element,
+      solutionType: this.gameState.getSolutionType(),
+      solutionObject,
+      filter,
+      showBorders: this.gameState.showBorders(),
+      limit: this.gameState.getLimit(),
+      order: this.gameState.getOrder(),
+      score
+    })
   }
 
   setListeners () {
