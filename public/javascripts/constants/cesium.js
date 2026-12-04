@@ -15,3 +15,8 @@ export const CLOUD_MAX_ALPHA = 0.85   // lower = more minimal
 export const CLOUD_SHOW_ABOVE_HEIGHT = 9.0e6 // camera height (m): visible above this
 export const CLOUD_HIDE_BELOW_HEIGHT = 5.0e6 // hidden below this
 export const CLOUD_DRIFT_DPS  = 0.15  // degrees/sec of slow drift (0 = static)
+
+export const CHANGE_BORDER_RESOLUTION_HEIGHT_THRESHOLD = 1.5e6
+export const NEAR_BORDER_THICKNESS_PX = 3
+export const FAR_BORDER_THICKNESS_PX = 2.5
+export const FAR_BORDER_ALTITUDE_METERS = 3000 // below cloud height
