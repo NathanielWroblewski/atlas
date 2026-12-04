@@ -40,12 +40,12 @@ class Solution extends Base {
 
   setListeners () {
     this.element.addEventListener('submit', this.handleSubmit)
-    this.element.addEventListener('keydown', this.handleEnter)
+    document.addEventListener('keydown', this.handleEnter)
   }
   
   removeListeners () {
     this.element.removeEventListener('submit', this.handleSubmit)
-    this.element.removeEventListener('keydown', this.handleEnter)
+    document.removeEventListener('keydown', this.handleEnter)
   }
 
   setEventHandlers () {

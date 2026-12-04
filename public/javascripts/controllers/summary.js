@@ -31,12 +31,12 @@ class Summary extends Base {
   }
 
   setListeners () {
-    this.element.addEventListener('keydown', this.handleEnter)
+    document.addEventListener('keydown', this.handleEnter)
     this.element.addEventListener('submit', this.handleSubmit)
   }
 
   removeListeners () {
-    this.element.removeEventListener('keydown', this.handleEnter)
+    document.removeEventListener('keydown', this.handleEnter)
     this.element.removeEventListener('submit', this.handleSubmit)
   }
 

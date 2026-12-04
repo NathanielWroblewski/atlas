@@ -66,9 +66,8 @@ class Prompt extends Base {
       hiddenInput.addEventListener('mousedown', this.ignoreUnfocus)
     }
 
-    this.element.addEventListener('keydown', this.handleKeys)
+    document.addEventListener('keydown', this.handleKeys)
     this.element.addEventListener('submit', this.handleSubmit)
-
     this.getSubmitButton().addEventListener('animationend', this.removeAnimation)
   }
 
@@ -87,8 +86,7 @@ class Prompt extends Base {
     }
 
     this.element.removeEventListener('submit', this.handleSubmit)
-    this.element.removeEventListener('keydown', this.handleKeys)
-
+    document.removeEventListener('keydown', this.handleKeys)
     this.getSubmitButton().removeEventListener('animationend', this.removeAnimation)
   }
 

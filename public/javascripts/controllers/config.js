@@ -27,12 +27,12 @@ class Config extends Base {
 
   setListeners () {
     this.element.addEventListener('submit', this.handleSubmit)
-    this.element.addEventListener('keydown', this.handleKeys)
+    document.addEventListener('keydown', this.handleKeys)
   }
 
   removeListeners () {
     this.element.removeEventListener('submit', this.handleSubmit)
-    this.element.removeEventListener('keydown', this.handleEnter)
+    document.removeEventListener('keydown', this.handleEnter)
   }
 
   setEventHandlers () {
