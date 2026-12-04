@@ -24,6 +24,8 @@ Each mode is broken out into regions:
   - Central America
   - World
 
+![screenshot](https://dhyigdzi7m5gx.cloudfront.net/images/screenshot.png)
+
 Media generation pipeline
 ---
 
