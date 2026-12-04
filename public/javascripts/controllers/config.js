@@ -64,10 +64,22 @@ class Config extends Base {
         solution_type: json['solution-type'], 
         solution_object: json['solution-object'],
         filter: json['filter'],
-        show_borders: json['show-borders']
+        show_borders: json['show-borders'],
+        limit: this.parseLimit(json['limit']),
+        order: json['order'],
       }
     } catch (e) {
       return {}
+    }
+  }
+
+  parseLimit (limit) {
+    switch (limit) {
+      case '5': return 5
+      case '10': return 10
+      case '25': return 25
+      case 'Infinity': return Infinity
+      default: return null
     }
   }
 

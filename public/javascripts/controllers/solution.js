@@ -1,9 +1,10 @@
 import Base from './base.js'
+import Dealer from '../models/dealer.js'
 import renderScore from '../views/solution.js'
 import animateScore from '../views/animated_score.js'
 import { scoreDistance, padScore } from '../utils/score.js'
 import { getDistance } from '../utils/distance.js'
-import { MAP_CONFIG_TO_TOTAL_QUESTIONS, MAX_QUESTION_POINTS } from '../constants/score.js'
+import { MAX_QUESTION_POINTS } from '../constants/score.js'
 import { isCloseEnough } from '../utils/text_comparison.js'
 import { SOLUTION_ALIASES } from '../constants/aliases.js'
 import { BANNER_FORM_SELECTOR, NEW_QUIZ_NAME } from '../constants/selectors.js'
@@ -21,6 +22,12 @@ class Solution extends Base {
     this.element = element
     this.gameState = gameState
     this.globe = globe
+    this.dealer = new Dealer({
+      config: gameState.getConfiguration(),
+      dealt: gameState.getPromptHistory(),
+      limit: gameState.getLimit(),
+      order: gameState.getOrder(),
+    })
   }
 
   prepare () {
@@ -118,12 +125,9 @@ class Solution extends Base {
   }
 
   handleNextPrompt () {
-    const { solution_object, filter } = this.gameState.getConfiguration()
-    const promptCount = MAP_CONFIG_TO_TOTAL_QUESTIONS[solution_object][filter]
-
     this.clearGlobe()
 
-    this.gameState.getPromptHistory().length < promptCount
+    !this.dealer.isStockExhausted()
       ? this.gameState.promptUser()
       : this.gameState.summary()
   }

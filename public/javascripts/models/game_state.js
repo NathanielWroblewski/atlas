@@ -5,6 +5,8 @@ import {
   ALL_SOLUTION_OBJECTS,
   ALL_FILTERS,
   ALL_BORDER_OPTIONS,
+  ALL_SEQUENCING_OPTIONS,
+  ALL_QUANTITY_OPTIONS,
   ST_NAME,
   ST_PINPOINT,
   SHOW_BORDERS,
@@ -91,6 +93,8 @@ class GameState extends FiniteStateMachine {
       && ALL_SOLUTION_OBJECTS.includes(config.solution_object)
       && ALL_FILTERS.includes(config.filter)
       && ALL_BORDER_OPTIONS.includes(config.show_borders)
+      && ALL_QUANTITY_OPTIONS.includes(config.limit)
+      && ALL_SEQUENCING_OPTIONS.includes(config.order)
     )
   }
 
@@ -120,6 +124,14 @@ class GameState extends FiniteStateMachine {
 
   showBorders () {
     return this.getConfiguration().show_borders === SHOW_BORDERS
+  }
+
+  getOrder () {
+    return this.getConfiguration().order
+  }
+
+  getLimit () {
+    return this.getConfiguration().limit
   }
 
   // User guesses
