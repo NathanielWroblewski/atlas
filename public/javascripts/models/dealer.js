@@ -2,7 +2,15 @@ import { MAP_FILTER_TO_COUNTRIES_PROMPT } from '../constants/countries.js'
 import { MAP_FILTER_TO_STATES_PROMPT } from '../constants/states.js'
 import { MAP_FILTER_TO_COUNTRY_CAPITALS_PROMPT } from '../constants/country_capitals.js'
 import { MAP_FILTER_TO_STATE_CAPITALS_PROMPT } from '../constants/state_capitals.js'
-import { SO_COUNTRIES, SO_STATES, SO_COUNTRY_CAPITALS, SO_STATE_CAPITALS } from '../constants/config.js'
+import {
+  SO_COUNTRIES,
+  SO_STATES,
+  SO_COUNTRY_CAPITALS,
+  SO_STATE_CAPITALS,
+  RANDOM_ORDER,
+  ALPHABETICAL_ORDER,
+  STATIC_DAILY_ORDER,
+} from '../constants/config.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -10,11 +18,49 @@ import { SO_COUNTRIES, SO_STATES, SO_COUNTRY_CAPITALS, SO_STATE_CAPITALS } from 
 // personal capacity and am not conveying any rights to any intellectual
 // property of any third parties.
 
+const collator = new Intl.Collator(undefined, {
+  sensitivity: 'base',
+  numeric: true,
+})
+
+const hashSeed = string => {
+  let hash = 1779033703 ^ string.length
+
+  for (let i = 0; i < string.length; i++) {
+    hash = Math.imul(hash ^ string.charCodeAt(i), 3432918353)
+    hash = (hash << 13) | (hash >>> 19)
+  }
+  
+  hash = Math.imul(hash ^ (hash >>> 16), 2246822507)
+  hash = Math.imul(hash ^ (hash >>> 13), 3266489909)
+
+  return (hash ^ (hash >>> 16)) >>> 0
+}
+
+// small, fast, seedable PRNG returning [0, 1)
+const mulberry32 = seed => {
+  let state = seed >>> 0
+
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0
+    let t = state
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
 class Dealer {
-  constructor ({ config, dealt }) {
+  constructor ({ config, dealt, order, limit }) {
     this.config = config // quiz filter and prompt type
     this.dealt = new Set(dealt || []) // prompts dealt from the deck
-    this.stock = this.shuffle(this.deck()).filter(card => !this.dealt.has(card)) // stock contains undealt prompts
+
+    const undealt = this.order(order, this.deck()).filter(card => !this.dealt.has(card))
+    const remaining = Math.max(0, limit - dealt.length)
+
+    // stock contains undealt prompts ordered back to front, so keep last remaining cards
+    this.stock = remaining === 0 ? [] : undealt.slice(-remaining)
   }
 
   // complete, ordered set of all prompts
@@ -31,15 +77,43 @@ class Dealer {
     }
   }
 
-  // NOTE: shuffles in-place
-  shuffle (deck) {
-    for (let i = deck.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1)); // need semicolon given next line starts with [
+  order (sequencing, deck) {
+    switch (sequencing) {
+      case RANDOM_ORDER: return this.shuffleWith(Math.random, deck)
+      case ALPHABETICAL_ORDER: return this.alphabetize(deck).reverse() // prompts are popped from the back
+      case STATIC_DAILY_ORDER: return this.staticDailySort(deck)
+      default: return []
+    }
+  }
 
-      [deck[i], deck[j]] = [deck[j], deck[i]]
+  // NOTE: shuffles in-place
+  shuffleWith (rand, deck) {
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1)) 
+
+      ;[deck[i], deck[j]] = [deck[j], deck[i]]
     }
 
     return deck
+  }
+
+  alphabetize (deck) {
+    return deck.sort(collator.compare)
+  }
+
+  staticDailySort (deck, date = new Date()) {
+    const ordered = this.alphabetize(deck) // ensure consistent starting order
+    const rand = mulberry32(this.getSeedForDate(date))
+
+    return this.shuffleWith(rand, ordered)
+  }
+
+  getSeedForDate (date = new Date()) {
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+
+    return hashSeed(`${year}-${month}-${day}`)
   }
 
   // Removes a prompt from the stock and returns it

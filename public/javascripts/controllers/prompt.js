@@ -32,6 +32,8 @@ class Prompt extends Base {
     this.dealer = new Dealer({
       config: gameState.getConfiguration(),
       dealt: gameState.getPromptHistory(),
+      limit: gameState.getLimit(),
+      order: gameState.getOrder(),
     })
   }
 

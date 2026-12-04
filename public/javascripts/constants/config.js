@@ -27,6 +27,10 @@ export const FILTER_SOUTH_AMERICA = 'south_america'
 export const SHOW_BORDERS = 'show_borders'
 export const HIDE_BORDERS = 'hide_borders'
 
+export const RANDOM_ORDER = 'random'
+export const ALPHABETICAL_ORDER = 'alphabetical'
+export const STATIC_DAILY_ORDER = 'static_daily'
+
 export const ALL_SOLUTION_TYPES = [
   ST_PINPOINT,
   ST_NAME
@@ -53,3 +57,11 @@ export const ALL_BORDER_OPTIONS = [
   SHOW_BORDERS,
   HIDE_BORDERS,
 ]
+
+export const ALL_SEQUENCING_OPTIONS = [
+  RANDOM_ORDER,
+  ALPHABETICAL_ORDER,
+  STATIC_DAILY_ORDER,
+]
+
+export const ALL_QUANTITY_OPTIONS = [5, 10, 25, Infinity]
