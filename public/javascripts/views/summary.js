@@ -37,6 +37,7 @@ const render = ({ element, solutionType, solutionObject, filter, showBorders, sc
           </h2>
         </div>
         <form class="right next">
+          <a class="share light serif" href="#">Share Results</a>
           <input type="submit" value="New Quiz" class="serif submit" />
         </form>
       </div>

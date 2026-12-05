@@ -46,6 +46,7 @@ class GameState extends FiniteStateMachine {
       guess: null,
       prompts: [],
       scores: [],
+      totalPoints: null,
     }
   }
 
@@ -206,6 +207,22 @@ class GameState extends FiniteStateMachine {
 
   resetScoreHistory () {
     this.data.scores = []
+  }
+
+  setTotalPoints (total) {
+    if (total > 0 && total < Infinity) {
+      this.data.totalPoints = total
+    }
+  }
+
+  getTotalPoints () {
+    return this.data.totalPoints || 0
+  }
+
+  getScorePercentage () {
+    if (this.data.totalPoints > 0) {
+      return this.lastScore() / this.getTotalPoints() * 100
+    }
   }
 
   reset () {    
