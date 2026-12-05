@@ -13,15 +13,12 @@ App for learning global or regional geography:
 
 
 Each mode is broken out into regions:
-  - US
-  - Canada
-  - Japan
-  - China
   - Africa
-  - Middle East
-  - South America
+  - Asia
   - Europe
-  - Central America
+  - North America
+  - Oceania
+  - South America
   - World
 
 ![screenshot](https://dhyigdzi7m5gx.cloudfront.net/images/screenshot.png)
@@ -132,10 +129,6 @@ Additionally, the following countries have a continent named "Seven seas (open o
 
 Current Tasks
 ---
- - add option for number of questions in quiz
- - add question count tracker
- - add a sequencing config: alphabetical, random, daily unique (random seed)
  - Dataset clean-up, some very small countries/states, belgium...
- - Share link
  - Mobile support
  - browser cache to save progress

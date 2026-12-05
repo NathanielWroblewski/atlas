@@ -11,6 +11,7 @@ import {
   GUESS_SUBMIT_NAME,
   NEW_QUIZ_NAME,
 } from '../constants/selectors.js'
+import { MAX_QUESTION_POINTS } from '../constants/score.js'
 import { CURSOR_MOVES, ENTER } from '../constants/keys.js'
 import { INVALID_GUESS_ANIMATION, REDUCE_TEXT_SIZE } from '../constants/animations.js'
 import { GUESS_RESIZE_THRESHOLD, MAX_GUESS_LENGTH } from '../constants/input.js'
@@ -40,6 +41,7 @@ class Prompt extends Base {
   prepare () {
     this.setEventHandlers()
     this.populatePrompt()
+    this.setPossiblePoints()
   }
   
   render () {
@@ -259,6 +261,10 @@ class Prompt extends Base {
   clearGlobe () {
     this.globe.clearHighlightedLocation()
     this.globe.hidePin()
+  }
+
+  setPossiblePoints () {
+    this.gameState.setTotalPoints(this.dealer.totalPrompts() * MAX_QUESTION_POINTS)
   }
 }
 

@@ -10,6 +10,7 @@ export const DISPLAYED_GUESS_SELECTOR = '.guess'
 export const DIGIT_SELECTOR = '.digit'
 export const BANNER_FORM_SELECTOR = '.banner-form'
 export const BANNER_HEADER_SELECTOR = '.banner-header-container'
+export const SHARE_LINK_SELECTOR = '.share'
 
 export const GUESS_SUBMIT_NAME = 'submit-guess'
 export const NEXT_PROMPT_NAME = 'next-prompt'
