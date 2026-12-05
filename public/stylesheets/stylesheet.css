@@ -138,7 +138,7 @@ html, body {
 }
 
 .page-number {
-  text-align: right;
+  padding-top: 5px;
 }
 
 .score {
