@@ -41,17 +41,14 @@ const render = ({ element, solutionType, prompt, guess, score, promptNumber, tot
           </p>
         </div>
         <div class="banner-header-container">
-          <p class="serif small light center">
-            ${solutionType === ST_PINPOINT ? 'Pinpoint' : 'Name'}
+          <p class="serif small light center page-number">
+            ${solutionType === ST_PINPOINT ? 'Pinpoint' : 'Name'} ${promptNumber} / ${totalPrompts}
           </p>
           <h2 class="all-caps sans-serif center truncate ${isReduced ? 'reduce' : ''}">
             ${header}
           </h2>
         </div>
         <div class="right">
-          <p class="serif light small page-number">
-            # ${promptNumber} / ${totalPrompts}
-          </p>
           <p class="serif light small score">
             Score ${renderScore(score)}
           </p>
