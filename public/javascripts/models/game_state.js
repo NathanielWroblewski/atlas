@@ -83,7 +83,11 @@ class GameState extends FiniteStateMachine {
   }
 
   getConfiguration () {
-    return JSON.parse(JSON.stringify(this.data.config))
+    const clone = JSON.parse(JSON.stringify(this.data.config))
+
+    clone.limit = this.data.config.limit
+
+    return clone
   }
   
   isValidConfiguration (config) {

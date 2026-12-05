@@ -132,16 +132,10 @@ Additionally, the following countries have a continent named "Seven seas (open o
 
 Current Tasks
 ---
- - render a less granular border when zoomed way out
- - add a question count config
- - add a sequencing config: alphabetical, random, daily unique (random seed)
- - add question count tracker
- - add New Quiz button
- - check kerguelen islands
- - lost focus -> allow clicking display-guess to refocus
- - Dataset clean-up, some very small countries/states
- - Share link
- - add support for visible borders
  - add option for number of questions in quiz
+ - add question count tracker
+ - add a sequencing config: alphabetical, random, daily unique (random seed)
+ - Dataset clean-up, some very small countries/states, belgium...
+ - Share link
  - Mobile support
  - browser cache to save progress
