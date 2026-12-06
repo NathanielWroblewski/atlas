@@ -125,9 +125,10 @@ export const SOLUTION_ALIASES = {
     'pohnpei',
     'kosrae',
   ],
-  'federation of bosnia and herzegovina': [
+  'bosnia and herzegovina': [
     'bosnia',
     'bosnia-herzegovina',
+    'bosnia & herzegovina',
   ],
   'flemish brabant': [
     'flanders',
