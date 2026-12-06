@@ -31,6 +31,7 @@ export const COUNTRY_FALLOFF_KM = 1500
 export const STATE_FALLOFF_KM = 400
 export const CAPITAL_FALLOFF_KM = 600
 
+export const COUNTRY_CLOSE_ENOUGH = 100
 export const CAPITAL_CLOSE_ENOUGH = 200
 
 export const FALLOFF_KM = {
