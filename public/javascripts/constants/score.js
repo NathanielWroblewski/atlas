@@ -41,7 +41,7 @@ export const SEA_FALLOFF_KM = 100
 export const AIRPORT_FALLOFF_KM = 600
 
 export const REGION_CLOSE_ENOUGH = 100
-export const POINT_CLOSE_ENOUGH = 200
+export const POINT_CLOSE_ENOUGH = 100
 
 export const FALLOFF_KM = {
   [SO_COUNTRIES]: COUNTRY_FALLOFF_KM,
