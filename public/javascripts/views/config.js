@@ -5,6 +5,8 @@ import {
   SO_STATES,
   SO_COUNTRY_CAPITALS,
   SO_STATE_CAPITALS,
+  SO_OCEANS,
+  SO_SEAS,
   FILTER_NONE,
   FILTER_AFRICA,
   FILTER_ASIA,
@@ -34,6 +36,8 @@ const SOLUTION_OBJECTS = [
   { name: 'states', value: SO_STATES },
   { name: 'country capitals', value: SO_COUNTRY_CAPITALS },
   { name: 'state capitals', value: SO_STATE_CAPITALS },
+  { name: 'oceans', value: SO_OCEANS },
+  { name: 'seas', value: SO_SEAS },
 ]
 
 const FILTERS = [

@@ -6,12 +6,7 @@ import {
   COUNTRY_CLOSE_ENOUGH,
   CAPITAL_CLOSE_ENOUGH,
 } from '../constants/score.js'
-import {
-  SO_COUNTRIES,
-  SO_STATES,
-  SO_COUNTRY_CAPITALS,
-  SO_STATE_CAPITALS,
-} from '../constants/config.js'
+import { SO_REGIONS, SO_POINTS } from '../constants/config.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -19,19 +14,16 @@ import {
 // personal capacity and am not conveying any rights to any intellectual
 // property of any third parties.
 
-const REGIONS = [SO_COUNTRIES, SO_STATES]
-const POINTS = [SO_COUNTRY_CAPITALS, SO_STATE_CAPITALS]
-
 export const scoreDistance = (km, solutionObject) => {
-  if (REGIONS.includes(solutionObject) && km === 0) {
+  if (SO_REGIONS.includes(solutionObject) && km === 0) {
     return MAX_QUESTION_POINTS
   }
 
-  if (REGIONS.includes(solutionObject) && km <= COUNTRY_CLOSE_ENOUGH) {
+  if (SO_REGIONS.includes(solutionObject) && km <= COUNTRY_CLOSE_ENOUGH) {
     return MAX_QUESTION_POINTS
   }
 
-  if (POINTS.includes(solutionObject) && km <= CAPITAL_CLOSE_ENOUGH) {
+  if (SO_POINTS.includes(solutionObject) && km <= CAPITAL_CLOSE_ENOUGH) {
     return MAX_QUESTION_POINTS
   }
 

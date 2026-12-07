@@ -2,7 +2,16 @@ import COUNTRIES_GEOJSON from '../data/countries.slim.geojson' with { type: 'jso
 import STATES_GEOJSON from '../data/states.slim.geojson' with { type: 'json' }
 import COUNTRY_CAPITALS_GEOJSON from '../data/countries.capitals.slim.geojson' with { type: 'json' }
 import STATE_CAPITALS_GEOJSON from '../data/states.capitals.slim.geojson' with { type: 'json' }
-import { SO_COUNTRIES, SO_STATES, SO_COUNTRY_CAPITALS, SO_STATE_CAPITALS } from '../constants/config.js'
+import OCEANS_GEOJSON from '../data/oceans.slim.geojson' with { type: 'json' }
+import SEAS_GEOJSON from '../data/seas.slim.geojson' with { type: 'json' }
+import {
+  SO_COUNTRIES,
+  SO_STATES,
+  SO_COUNTRY_CAPITALS,
+  SO_STATE_CAPITALS,
+  SO_OCEANS,
+  SO_SEAS,
+} from '../constants/config.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -15,6 +24,8 @@ const SOLUTION_OBJECT_TO_DATASET = {
   [SO_STATES]: STATES_GEOJSON,
   [SO_COUNTRY_CAPITALS]: COUNTRY_CAPITALS_GEOJSON,
   [SO_STATE_CAPITALS]: STATE_CAPITALS_GEOJSON,
+  [SO_OCEANS]: OCEANS_GEOJSON,
+  [SO_SEAS]: SEAS_GEOJSON,
 }
 
 const SOLUTION_OBJECT_TO_NAME_ATTR = {
@@ -22,6 +33,8 @@ const SOLUTION_OBJECT_TO_NAME_ATTR = {
   [SO_STATES]: 'name_en',
   [SO_COUNTRY_CAPITALS]: 'name',
   [SO_STATE_CAPITALS]: 'name',
+  [SO_OCEANS]: 'name',
+  [SO_SEAS]: 'name_en',
 }
 
 export const nameToGeoJSON = (solutionObject, name) => {

@@ -2,11 +2,15 @@ import { MAP_FILTER_TO_COUNTRIES_PROMPT } from '../constants/countries.js'
 import { MAP_FILTER_TO_STATES_PROMPT } from '../constants/states.js'
 import { MAP_FILTER_TO_COUNTRY_CAPITALS_PROMPT } from '../constants/country_capitals.js'
 import { MAP_FILTER_TO_STATE_CAPITALS_PROMPT } from '../constants/state_capitals.js'
+import { MAP_FILTER_TO_OCEANS_PROMPT } from '../constants/oceans.js'
+import { MAP_FILTER_TO_SEAS_PROMPT } from '../constants/seas.js'
 import {
   SO_COUNTRIES,
   SO_STATES,
   SO_COUNTRY_CAPITALS,
   SO_STATE_CAPITALS,
+  SO_OCEANS,
+  SO_SEAS,
   RANDOM_ORDER,
   ALPHABETICAL_ORDER,
   STATIC_DAILY_ORDER,
@@ -72,6 +76,8 @@ class Dealer {
       case SO_STATES: return [...MAP_FILTER_TO_STATES_PROMPT[filter]]
       case SO_COUNTRY_CAPITALS: return [...MAP_FILTER_TO_COUNTRY_CAPITALS_PROMPT[filter]]
       case SO_STATE_CAPITALS: return [...MAP_FILTER_TO_STATE_CAPITALS_PROMPT[filter]]
+      case SO_OCEANS: return [...MAP_FILTER_TO_OCEANS_PROMPT[filter]]
+      case SO_SEAS: return [...MAP_FILTER_TO_SEAS_PROMPT[filter]]
       default:
         throw new Error(`Unhandled configuration solution object "${solution_object}" in Dealer model`)
     }
