@@ -22,6 +22,7 @@ import {
   SO_REGIONS,
   SO_OCEANS,
   SO_SEAS,
+  SO_AIRPORTS,
 } from '../constants/config.js'
 import { HIGHLIGHT_COLOR, HIGHLIGHT_ALPHA, BORDER_COLOR, BORDER_ALPHA } from '../constants/colors.js'
 import COUNTRIES_GEOJSON from '../data/countries.slim.geojson' with { type: 'json' }
@@ -321,7 +322,7 @@ class Globe extends Base {
       this.hideStateBorders()
     }
 
-    if (showBorders && [SO_STATES, SO_STATE_CAPITALS].includes(solutionObject)) {
+    if (showBorders && [SO_STATES, SO_STATE_CAPITALS, SO_AIRPORTS].includes(solutionObject)) {
       this.showStateBorders()
       this.showCountryBorders()
     }
