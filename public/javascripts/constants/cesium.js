@@ -17,6 +17,7 @@ export const CLOUD_HIDE_BELOW_HEIGHT = 5.0e6 // hidden below this
 export const CLOUD_DRIFT_DPS  = 0.15  // degrees/sec of slow drift (0 = static)
 
 export const CHANGE_BORDER_RESOLUTION_HEIGHT_THRESHOLD = 1.5e6
-export const NEAR_BORDER_THICKNESS_PX = 3
-export const FAR_BORDER_THICKNESS_PX = 2.5
+export const BORDER_THICKNESS_PX = 1.5
+export const NEAR_HIGHLIGHTED_BORDER_THICKNESS_PX = 3
+export const FAR_HIGHLIGHTED_BORDER_THICKNESS_PX = 2.5
 export const FAR_BORDER_ALTITUDE_METERS = 3000 // below cloud height
