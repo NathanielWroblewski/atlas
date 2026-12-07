@@ -10,9 +10,10 @@ const separate = internalText => internalText.replace('_', ' ')
 const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1)
 
 const render = ({ element, solutionType, solutionObject, filter, showBorders, score, limit, order }) => {
+  const continent = filter.split('_').map(cont => capitalize(cont)).join(' ')
   const type = solutionType === ST_PINPOINT ? 'Pinpoint' : 'Name'
   const object = separate(solutionObject)
-  const region = filter === FILTER_NONE ? 'globally' : `in ${capitalize(separate(filter))}`
+  const region = filter === FILTER_NONE ? 'globally' : `in ${continent}`
   const borderVisibility = showBorders ? 'with' : 'without'
   const count = limit === Infinity ? 'all' : limit
   const sequencing = order === STATIC_DAILY_ORDER ? 'daily' : order
