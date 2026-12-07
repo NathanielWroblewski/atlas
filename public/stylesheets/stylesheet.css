@@ -9,7 +9,7 @@ html, body {
   font-family: "Montserrat", sans-serif;
   font-optical-sizing: auto;
   font-weight: 600;
-  font-style: normal2
+  font-style: normal;
   color: #444444;
 }
 
@@ -108,6 +108,20 @@ html, body {
 
 .quiz-config {
   padding: 1rem 0rem;
+}
+
+.quiz-config optgroup {
+  font-size: 0.6rem;
+  font-family: "Montserrat", sans-serif;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.quiz-config optgroup option {
+  font-size: 1rem;
+  font-family: "Libre Baskerville", serif;
+  text-transform: none;
+  font-weight: 400;
 }
 
 .prompt {

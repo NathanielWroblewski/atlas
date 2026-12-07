@@ -32,13 +32,17 @@ const SOLUTION_TYPES = [
   { name: 'Name', value: ST_NAME },
 ]
 
-const SOLUTION_OBJECTS = [
+const REGION_SOLUTION_OBJECTS = [
   { name: 'countries', value: SO_COUNTRIES },
   { name: 'states', value: SO_STATES },
-  { name: 'country capitals', value: SO_COUNTRY_CAPITALS },
-  { name: 'state capitals', value: SO_STATE_CAPITALS },
   { name: 'oceans', value: SO_OCEANS },
   { name: 'seas', value: SO_SEAS },
+  { name: 'airports', value: SO_AIRPORTS },
+]
+
+const POINT_SOLUTION_OBJECTS = [
+  { name: 'country capitals', value: SO_COUNTRY_CAPITALS },
+  { name: 'state capitals', value: SO_STATE_CAPITALS },
   { name: 'airports', value: SO_AIRPORTS },
 ]
 
@@ -73,7 +77,8 @@ const SEQUENCING = [
 const renderOption = ({ value, name }) => `<option value="${value}">${name}</option>`
 
 const SOLUTION_TYPES_HTML = SOLUTION_TYPES.reduce((html, option) => html += renderOption(option), '')
-const SOLUTION_OBJECTS_HTML = SOLUTION_OBJECTS.reduce((html, option) => html += renderOption(option), '')
+const REGION_SOLUTION_OBJECTS_HTML = REGION_SOLUTION_OBJECTS.reduce((html, option) => html += renderOption(option), '')
+const POINT_SOLUTION_OBJECTS_HTML = POINT_SOLUTION_OBJECTS.reduce((html, option) => html += renderOption(option), '')
 const FILTERS_HTML = FILTERS.reduce((html, option) => html += renderOption(option), '')
 const BORDER_VISIBILITY_HTML = BORDER_VISIBILITY.reduce((html, option) => html += renderOption(option), '')
 const PROMPT_COUNT_HTML = PROMPT_COUNTS.reduce((html, option) => html += renderOption(option), '')
@@ -91,7 +96,12 @@ const render = ({ element }) => {
             ${PROMPT_COUNT_HTML}
           </select>
           <select name="solution-object" class="serif">
-            ${SOLUTION_OBJECTS_HTML}
+            <optgroup label="Regions">
+              ${REGION_SOLUTION_OBJECTS_HTML}
+            </optgroup>
+            <optgroup label="Points">
+              ${POINT_SOLUTION_OBJECTS_HTML}
+            </optgroup>
           </select>
           <span class="serif">
             from
