@@ -37,7 +37,6 @@ const REGION_SOLUTION_OBJECTS = [
   { name: 'states', value: SO_STATES },
   { name: 'oceans', value: SO_OCEANS },
   { name: 'seas', value: SO_SEAS },
-  { name: 'airports', value: SO_AIRPORTS },
 ]
 
 const POINT_SOLUTION_OBJECTS = [
