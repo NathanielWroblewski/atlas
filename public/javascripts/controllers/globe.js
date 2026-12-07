@@ -7,11 +7,13 @@ import renderTileLayer from '../views/cesium_tile_layer.js'
 import renderZoomLimits from '../views/cesium_zoom_limits.js'
 import renderClouds from '../views/cesium_clouds.js'
 import { nameToGeoJSON } from '../utils/name_to_geo.js'
+import { polygonRings, closeRing, raiseRing } from '../utils/borders.js'
 import { PIN_IMG } from '../constants/media.js'
 import {
   CHANGE_BORDER_RESOLUTION_HEIGHT_THRESHOLD,
-  NEAR_BORDER_THICKNESS_PX,
-  FAR_BORDER_THICKNESS_PX,
+  BORDER_THICKNESS_PX,
+  NEAR_HIGHLIGHTED_BORDER_THICKNESS_PX,
+  FAR_HIGHLIGHTED_BORDER_THICKNESS_PX,
   FAR_BORDER_ALTITUDE_METERS,
 } from '../constants/cesium.js'
 import {
@@ -33,6 +35,11 @@ import STATES_GEOJSON from '../data/states.slim.geojson' with { type: 'json' }
 // I am making my contributions/submissions to this project solely in my
 // personal capacity and am not conveying any rights to any intellectual
 // property of any third parties.
+
+const BORDER_DATASETS = {
+  countries: COUNTRIES_GEOJSON,
+  states: STATES_GEOJSON,
+}
 
 class Globe extends Base {
   constructor ({ element, loading, cesium }) {
@@ -76,12 +83,12 @@ class Globe extends Base {
 
     this.borders = {
       countries: {
-        data: null,
-        loading: false,
+        promise: null,
+        visible: false,
       },
       states: {
-        data: null,
-        loading: false,
+        promise: null,
+        visible: false,
       },
       highlighted: {
         near: [],
@@ -189,55 +196,63 @@ class Globe extends Base {
   }
 
   async highlightRegion (geoJSON) {
+    this.clearHighlightedLocation()
+    
     const cesium = this.cesium
     const color = cesium.Color.fromCssColorString(HIGHLIGHT_COLOR)
     
     this.highlight = await cesium.GeoJsonDataSource.load(
       { type: 'FeatureCollection', features: [geoJSON] },
-      { clampToGround: true, fill: color.withAlpha(HIGHLIGHT_ALPHA), stroke: color, strokeWidth: 3  },
+      { clampToGround: true, fill: color.withAlpha(HIGHLIGHT_ALPHA), stroke: color },
     )
 
     // clamped polygons don't draw outlines, so add the border as clamped polylines
     return this.drawBorder(this.highlight)
   }
 
-  drawBorder (country) {
+  addBorderLine (dataSource, positions, { width, material, clampToGround = false }) {
     const cesium = this.cesium
-    const points = []
+    
+    return dataSource.entities.add({
+      polyline: {
+        positions,
+        width,
+        material,
+        clampToGround,
+        arcType: cesium.ArcType.GEODESIC,
+      }
+    })
+  }
+
+  drawBorder (source) {
+    const cesium = this.cesium
     const material = cesium.Color.fromCssColorString(HIGHLIGHT_COLOR)
+    const time = this.widget.clock.currentTime
+    const points = []
 
     this.borders.highlighted.near = []
     this.borders.highlighted.far = []
 
-    for (const e of [...country.entities.values]) {
-      if (!e.polygon) continue;
+    for (const positions of polygonRings(source, time)) {
+      const ring = closeRing(positions)
 
-      const positions = e.polygon.hierarchy.getValue(this.widget.clock.currentTime).positions
-      const ring = [...positions, positions[0]]
-
-      points.push(...positions)
+      for (const position of positions) points.push(position)
 
       // when zoomed in, render more detail
-      this.borders.highlighted.near.push(this.highlight.entities.add({
-        polyline: { positions: ring, clampToGround: true, width: NEAR_BORDER_THICKNESS_PX, material }
-      }))
-
-      // when zoomed out, render less detail
-      const raised = ring.map(point => {
-        const { longitude, latitude } = cesium.Cartographic.fromCartesian(point)
-
-        return cesium.Cartesian3.fromRadians(longitude, latitude, FAR_BORDER_ALTITUDE_METERS)
-      })
-
-      this.borders.highlighted.far.push(this.highlight.entities.add({
-        polyline: {
-          positions: raised,
-          clampToGround: false,
-          arcType: cesium.ArcType.GEODESIC,
-          width: FAR_BORDER_THICKNESS_PX,
+      this.borders.highlighted.near.push(
+        this.addBorderLine(source, ring, {
+          width: NEAR_HIGHLIGHTED_BORDER_THICKNESS_PX,
           material,
-        },
-      }))
+          clampToGround: true
+        })
+      )
+
+      this.borders.highlighted.far.push(
+        this.addBorderLine(source, raiseRing(cesium, ring, FAR_BORDER_ALTITUDE_METERS), {
+          width: FAR_HIGHLIGHTED_BORDER_THICKNESS_PX,
+          material,
+        })
+      )
     }
 
     this.updateHighlightedBorderResolution(true)
@@ -279,6 +294,7 @@ class Globe extends Base {
   clearHighlightedLocation () {
     if (this.highlight) {
       this.dataSourceCollection.remove(this.highlight, true)
+      this.highlight = null
     }
 
     this.borders.highlighted.near = []
@@ -311,69 +327,69 @@ class Globe extends Base {
 
   // Border visibility
 
-  async toggleBorders (solutionObject, showBorders) {
-    if (!showBorders) {
-      this.hideCountryBorders()
-      this.hideStateBorders()
-    }
+  async toggleBorders (solutionObject, isVisible) {
+    const showStates = isVisible && [SO_STATES, SO_STATE_CAPITALS, SO_AIRPORTS].includes(solutionObject)
+    const showCountries = isVisible && (showStates // show countries when showing states
+      || [SO_COUNTRIES, SO_COUNTRY_CAPITALS, SO_OCEANS, SO_SEAS].includes(solutionObject)
+    )
 
-    if (showBorders && [SO_COUNTRIES, SO_COUNTRY_CAPITALS, SO_OCEANS, SO_SEAS].includes(solutionObject)) {
-      this.showCountryBorders()
-      this.hideStateBorders()
-    }
-
-    if (showBorders && [SO_STATES, SO_STATE_CAPITALS, SO_AIRPORTS].includes(solutionObject)) {
-      this.showStateBorders()
-      this.showCountryBorders()
-    }
+    await Promise.all([
+      this.showBorders('countries', showCountries),
+      this.showBorders('states', showStates),
+    ])
   }
 
-  async showBorders (regionType) {
+  async buildBorders (type) {
     const cesium = this.cesium
-    const key = regionType === 'states' ? 'states' : 'countries'
-    const dataset = key === 'states' ? STATES_GEOJSON : COUNTRIES_GEOJSON
+    const material = cesium.Color.fromCssColorString(BORDER_COLOR).withAlpha(BORDER_ALPHA)
+    const time = this.widget.clock.currentTime
 
-    if (this.borders[key].data || this.borders[key].loading) return;
-
-    this.borders[key].loading = true
-    this.borders[key].data = await cesium.GeoJsonDataSource.load(dataset, {
-      stroke: cesium.Color.fromCssColorString(BORDER_COLOR).withAlpha(BORDER_ALPHA),
-      strokeWidth: 2,
+    const source = await cesium.GeoJsonDataSource.load(BORDER_DATASETS[type], {
+      stroke: cesium.Color.TRANSPARENT,
       fill: cesium.Color.TRANSPARENT,
-      clampToGround: false, // clamped polygons won't draw outlines
     })
-    this.borders[key].loading = false
 
-    this.dataSourceCollection.add(this.borders[key].data)
-  }
-
-  async showCountryBorders () {
-    this.showBorders('countries')
-  }
-
-  async showStateBorders () {
-    this.showBorders('states')
-  }
-
-  hideCountryBorders () {
-    if (this.borders.countries.data) {
-      this.dataSourceCollection.remove(this.borders.countries.data)
-      this.borders.countries.data = null
+    for (const positions of polygonRings(source, time)) {
+      this.addBorderLine(source, closeRing(positions), { width: BORDER_THICKNESS_PX, material })
     }
+
+    // the polygons only existed to be parsed; don't make Cesium build geometry for them
+    for (const entity of source.entities.values) entity.polygon = undefined
+
+    return source
   }
 
-  hideStateBorders () {
-    if (this.borders.states.data) {
-      this.dataSourceCollection.remove(this.borders.states.data)
-      this.borders.states.data = null
+  async showBorders (type, visible) {
+    const entry = this.borders[type]
+
+    entry.visible = visible
+
+    if (!entry.promise) {
+      if (!visible) return
+
+      entry.promise = this.buildBorders(type)
+        .then(source => {
+          this.dataSourceCollection.add(source)
+
+          return source
+        })
+        .catch(err => {
+          entry.promise = null
+
+          throw err
+        })
     }
+
+    const source = await entry.promise
+
+    source.show = entry.visible // latest request wins
   }
 
   updatePinVisibility () {
     if (!this.isPinPlaced) return;
 
     // occlude the pin when it's on the other side of the globe
-    // since we've disabled depth testing in order to render different
+    // since we've disabled depth testing on the pin in order to render different
     // highlighted border resolutions (when far, render the border above the ground and over the pin)
     this.occluder.cameraPosition = this.widget.scene.camera.positionWC
     this.pin.show = this.occluder.isPointVisible(this.pin.position)
