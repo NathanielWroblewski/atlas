@@ -3,8 +3,8 @@ import {
   MAX_MISS_POINTS,
   FALLOFF_KM,
   MAP_CONFIG_TO_TOTAL_QUESTIONS,
-  COUNTRY_CLOSE_ENOUGH,
-  CAPITAL_CLOSE_ENOUGH,
+  REGION_CLOSE_ENOUGH,
+  POINT_CLOSE_ENOUGH,
 } from '../constants/score.js'
 import { SO_REGIONS, SO_POINTS } from '../constants/config.js'
 
@@ -19,11 +19,11 @@ export const scoreDistance = (km, solutionObject) => {
     return MAX_QUESTION_POINTS
   }
 
-  if (SO_REGIONS.includes(solutionObject) && km <= COUNTRY_CLOSE_ENOUGH) {
+  if (SO_REGIONS.includes(solutionObject) && km <= REGION_CLOSE_ENOUGH) {
     return MAX_QUESTION_POINTS
   }
 
-  if (SO_POINTS.includes(solutionObject) && km <= CAPITAL_CLOSE_ENOUGH) {
+  if (SO_POINTS.includes(solutionObject) && km <= POINT_CLOSE_ENOUGH) {
     return MAX_QUESTION_POINTS
   }
 

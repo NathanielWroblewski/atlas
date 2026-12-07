@@ -15,8 +15,9 @@ export const SO_COUNTRY_CAPITALS = 'country_capitals'
 export const SO_STATE_CAPITALS = 'state_capitals'
 export const SO_OCEANS = 'oceans'
 export const SO_SEAS = 'seas'
+export const SO_AIRPORTS = 'airports'
 
-export const SO_POINTS = [SO_COUNTRY_CAPITALS, SO_STATE_CAPITALS]
+export const SO_POINTS = [SO_COUNTRY_CAPITALS, SO_STATE_CAPITALS, SO_AIRPORTS]
 export const SO_REGIONS = [SO_COUNTRIES, SO_STATES, SO_OCEANS, SO_SEAS]
 
 // FILTERS
@@ -38,7 +39,7 @@ export const STATIC_DAILY_ORDER = 'static_daily'
 
 export const ALL_SOLUTION_TYPES = [
   ST_PINPOINT,
-  ST_NAME
+  ST_NAME,
 ]
 
 export const ALL_SOLUTION_OBJECTS = [
@@ -48,6 +49,7 @@ export const ALL_SOLUTION_OBJECTS = [
   SO_STATE_CAPITALS,
   SO_OCEANS,
   SO_SEAS,
+  SO_AIRPORTS,
 ]
 
 export const ALL_FILTERS = [

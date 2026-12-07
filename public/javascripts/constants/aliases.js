@@ -1,10 +1,28 @@
+import { MAP_FILTER_TO_AIRPORTS_PROMPT } from './airports.js'
+import { FILTER_NONE } from './config.js'
+
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
 // I am making my contributions/submissions to this project solely in my
 // personal capacity and am not conveying any rights to any intellectual
 // property of any third parties.
 
+const AIRPORT_ALIASES = MAP_FILTER_TO_AIRPORTS_PROMPT[FILTER_NONE].reduce((memo, airport) => {
+  const [iata, gps, name] = airport.split(',').map(word => word.toLowerCase())
+
+  memo[iata] = [
+    gps,
+    name,
+    `${name} international airport`,
+    `${name} airport`,
+    `${name} intl airport`,
+  ]
+  
+  return memo
+}, {})
+
 export const SOLUTION_ALIASES = {
+  ...AIRPORT_ALIASES,
   'ashmore and cartier islands': [
     'ashmore',
     'cartier',
