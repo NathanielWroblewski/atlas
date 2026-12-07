@@ -19,6 +19,9 @@ import {
   SO_COUNTRY_CAPITALS,
   SO_STATES,
   SO_STATE_CAPITALS,
+  SO_REGIONS,
+  SO_OCEANS,
+  SO_SEAS,
 } from '../constants/config.js'
 import { HIGHLIGHT_COLOR, HIGHLIGHT_ALPHA, BORDER_COLOR, BORDER_ALPHA } from '../constants/colors.js'
 import COUNTRIES_GEOJSON from '../data/countries.slim.geojson' with { type: 'json' }
@@ -175,7 +178,7 @@ class Globe extends Base {
   }
 
   async highlightLocation (solutionObject, geoJSON) {
-    const border = [SO_COUNTRIES, SO_STATES].includes(solutionObject)
+    const border = SO_REGIONS.includes(solutionObject)
       ? await this.highlightRegion(geoJSON) 
       : this.highlightCapital(geoJSON)
 
@@ -313,7 +316,7 @@ class Globe extends Base {
       this.hideStateBorders()
     }
 
-    if (showBorders && [SO_COUNTRIES, SO_COUNTRY_CAPITALS].includes(solutionObject)) {
+    if (showBorders && [SO_COUNTRIES, SO_COUNTRY_CAPITALS, SO_OCEANS, SO_SEAS].includes(solutionObject)) {
       this.showCountryBorders()
       this.hideStateBorders()
     }

@@ -13,6 +13,11 @@ export const SO_COUNTRIES = 'countries'
 export const SO_STATES = 'states'
 export const SO_COUNTRY_CAPITALS = 'country_capitals'
 export const SO_STATE_CAPITALS = 'state_capitals'
+export const SO_OCEANS = 'oceans'
+export const SO_SEAS = 'seas'
+
+export const SO_POINTS = [SO_COUNTRY_CAPITALS, SO_STATE_CAPITALS]
+export const SO_REGIONS = [SO_COUNTRIES, SO_STATES, SO_OCEANS, SO_SEAS]
 
 // FILTERS
 export const FILTER_NONE = 'none'
@@ -41,6 +46,8 @@ export const ALL_SOLUTION_OBJECTS = [
   SO_STATES,
   SO_COUNTRY_CAPITALS,
   SO_STATE_CAPITALS,
+  SO_OCEANS,
+  SO_SEAS,
 ]
 
 export const ALL_FILTERS = [

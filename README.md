@@ -129,6 +129,5 @@ Additionally, the following countries have a continent named "Seven seas (open o
 
 Current Tasks
 ---
- - Dataset clean-up, some very small countries/states, belgium...
  - Mobile support
  - browser cache to save progress
