@@ -2,7 +2,7 @@ import Base from './base.js'
 import renderConfig from '../views/config.js'
 import renderStateFilters from '../views/state_filters.js'
 import renderContinentFilters from '../views/continent_filters.js'
-import { SO_STATES, FILTER_AUSTRALIA } from '../constants/config.js'
+import { SO_STATES, SO_STATE_CAPITALS, FILTER_AUSTRALIA } from '../constants/config.js'
 import { ENTER } from '../constants/keys.js'
 import {
   CONFIG_FORM_SELECTOR,
@@ -70,7 +70,7 @@ class Config extends Base {
   }
 
   handleSolutionObjectChange (solutionObject) {
-    solutionObject === SO_STATES
+    [SO_STATES, SO_STATE_CAPITALS].includes(solutionObject)
       ? this.updateStateFilters()
       : this.updateContinentFilters() 
   }

@@ -8,6 +8,16 @@ import {
   FILTER_NORTH_AMERICA,
   FILTER_OCEANIA,
   FILTER_SOUTH_AMERICA,
+  // state-specific filters
+  FILTER_AUSTRALIA,
+  FILTER_BRAZIL,
+  FILTER_CANADA,
+  FILTER_CHINA,
+  FILTER_INDIA,
+  FILTER_INDONESIA,
+  FILTER_RUSSIA,
+  FILTER_SOUTH_AFRICA,
+  FILTER_USA,
 } from './config.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
@@ -37,6 +47,8 @@ const MAP_NONSTANDARD_COUNTRY_NAME_TO_FORMATTED_COUNTRY_NAME = {
   'eSwatini': 'Eswatini',
 }
 
+const MAP_COUNTRY_TO_STATE_NAMES = {}
+
 const MAP_CONTINENT_TO_STATE_CAPITALS = STATE_CAPITALS_GEOJSON.features.reduce((memo, capital) => {
   const country = MAP_NONSTANDARD_COUNTRY_NAME_TO_STANDARD_COUNTRY_NAME[capital.properties.adm0name]
     || capital.properties.adm0name
@@ -47,6 +59,10 @@ const MAP_CONTINENT_TO_STATE_CAPITALS = STATE_CAPITALS_GEOJSON.features.reduce((
   const names = memo[continent] ||= []
 
   names.push(fullName)
+
+  // build separate mapping on same iteration
+  MAP_COUNTRY_TO_STATE_NAMES[capital.properties.adm0name] ||= []
+  MAP_COUNTRY_TO_STATE_NAMES[capital.properties.adm0name].push(fullName)
 
   return memo
 }, {})
@@ -65,5 +81,15 @@ export const MAP_FILTER_TO_STATE_CAPITALS_PROMPT = {
     ...MAP_CONTINENT_TO_STATE_CAPITALS['North America'],
     ...MAP_CONTINENT_TO_STATE_CAPITALS.Oceania,
     ...MAP_CONTINENT_TO_STATE_CAPITALS['South America'],
-  ]
+  ],
+  // state-specific filters
+  [FILTER_AUSTRALIA]: MAP_COUNTRY_TO_STATE_NAMES.Australia,
+  [FILTER_BRAZIL]: MAP_COUNTRY_TO_STATE_NAMES.Brazil,
+  [FILTER_CANADA]: MAP_COUNTRY_TO_STATE_NAMES.Canada,
+  [FILTER_CHINA]: MAP_COUNTRY_TO_STATE_NAMES.China,
+  [FILTER_INDIA]: MAP_COUNTRY_TO_STATE_NAMES.India,
+  [FILTER_INDONESIA]: MAP_COUNTRY_TO_STATE_NAMES.Indonesia,
+  [FILTER_RUSSIA]: MAP_COUNTRY_TO_STATE_NAMES.Russia,
+  [FILTER_SOUTH_AFRICA]: MAP_COUNTRY_TO_STATE_NAMES['South Africa'],
+  [FILTER_USA]: MAP_COUNTRY_TO_STATE_NAMES['United States of America'],
 }

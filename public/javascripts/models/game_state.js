@@ -11,6 +11,8 @@ import {
   ST_NAME,
   ST_PINPOINT,
   SHOW_BORDERS,
+  SO_STATES,
+  SO_STATE_CAPITALS,
 } from '../constants/config.js'
 import { MAX_GUESS_LENGTH } from '../constants/input.js'
 
@@ -93,7 +95,7 @@ class GameState extends FiniteStateMachine {
   }
   
   isValidConfiguration (config) {
-    const validFilters = config.solution_object === 'states'
+    const validFilters = [SO_STATES, SO_STATE_CAPITALS].includes(config.solution_object)
       ? ALL_STATE_FILTERS
       : ALL_STANDARD_FILTERS
     
