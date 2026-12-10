@@ -29,6 +29,17 @@ export const FILTER_NORTH_AMERICA = 'north_america'
 export const FILTER_OCEANIA = 'oceania'
 export const FILTER_SOUTH_AMERICA = 'south_america'
 
+// STATE FILTERS
+export const FILTER_AUSTRALIA = 'australia'
+export const FILTER_BRAZIL = 'brazil'
+export const FILTER_CANADA = 'canada'
+export const FILTER_CHINA = 'china'
+export const FILTER_INDIA = 'india'
+export const FILTER_INDONESIA = 'indonesia'
+export const FILTER_RUSSIA = 'russia'
+export const FILTER_SOUTH_AFRICA = 'south_africa'
+export const FILTER_USA = 'usa'
+
 // SHOW BORDERS
 export const SHOW_BORDERS = 'show_borders'
 export const HIDE_BORDERS = 'hide_borders'
@@ -52,7 +63,7 @@ export const ALL_SOLUTION_OBJECTS = [
   SO_AIRPORTS,
 ]
 
-export const ALL_FILTERS = [
+export const ALL_STANDARD_FILTERS = [
   FILTER_NONE,
   FILTER_AFRICA,
   FILTER_ASIA,
@@ -60,6 +71,19 @@ export const ALL_FILTERS = [
   FILTER_NORTH_AMERICA,
   FILTER_OCEANIA,
   FILTER_SOUTH_AMERICA,
+]
+
+export const ALL_STATE_FILTERS = [
+  ...ALL_STANDARD_FILTERS,
+  FILTER_AUSTRALIA,
+  FILTER_BRAZIL,
+  FILTER_CANADA,
+  FILTER_CHINA,
+  FILTER_INDIA,
+  FILTER_INDONESIA,
+  FILTER_RUSSIA,
+  FILTER_SOUTH_AFRICA,
+  FILTER_USA,
 ]
 
 export const ALL_BORDER_OPTIONS = [

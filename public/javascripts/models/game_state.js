@@ -3,7 +3,8 @@ import { isPlainObject } from '../utils/type.js'
 import {
   ALL_SOLUTION_TYPES,
   ALL_SOLUTION_OBJECTS,
-  ALL_FILTERS,
+  ALL_STANDARD_FILTERS,
+  ALL_STATE_FILTERS,
   ALL_BORDER_OPTIONS,
   ALL_SEQUENCING_OPTIONS,
   ALL_QUANTITY_OPTIONS,
@@ -92,11 +93,15 @@ class GameState extends FiniteStateMachine {
   }
   
   isValidConfiguration (config) {
+    const validFilters = config.solution_object === 'states'
+      ? ALL_STATE_FILTERS
+      : ALL_STANDARD_FILTERS
+    
     return (
       isPlainObject(config)
       && ALL_SOLUTION_TYPES.includes(config.solution_type)
       && ALL_SOLUTION_OBJECTS.includes(config.solution_object)
-      && ALL_FILTERS.includes(config.filter)
+      && validFilters.includes(config.filter)
       && ALL_BORDER_OPTIONS.includes(config.show_borders)
       && ALL_QUANTITY_OPTIONS.includes(config.limit)
       && ALL_SEQUENCING_OPTIONS.includes(config.order)

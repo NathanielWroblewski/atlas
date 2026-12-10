@@ -5,6 +5,8 @@
 // property of any third parties.
 
 export const CONFIG_FORM_SELECTOR = '.quiz-config'
+export const SOLUTION_OBJECT_CONFIG_SELECTOR = '.config-solution-object'
+export const FILTER_CONFIG_SELECTOR = '.config-filter'
 export const HIDDEN_NAME_INPUT_SELECTOR = '.name-input'
 export const DISPLAYED_GUESS_SELECTOR = '.guess'
 export const DIGIT_SELECTOR = '.digit'

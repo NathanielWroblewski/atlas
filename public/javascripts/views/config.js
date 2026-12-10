@@ -1,3 +1,5 @@
+import renderStateFilters from './state_filters.js'
+import renderContinentFilters from './continent_filters.js'
 import {
   ST_PINPOINT,
   ST_NAME,
@@ -8,13 +10,6 @@ import {
   SO_OCEANS,
   SO_SEAS,
   SO_AIRPORTS,
-  FILTER_NONE,
-  FILTER_AFRICA,
-  FILTER_ASIA,
-  FILTER_EUROPE,
-  FILTER_NORTH_AMERICA,
-  FILTER_OCEANIA,
-  FILTER_SOUTH_AMERICA,
   SHOW_BORDERS,
   HIDE_BORDERS,
   RANDOM_ORDER,
@@ -45,16 +40,6 @@ const POINT_SOLUTION_OBJECTS = [
   { name: 'airports', value: SO_AIRPORTS },
 ]
 
-const FILTERS = [
-  { name: 'any continent', value: FILTER_NONE },
-  { name: 'Africa', value: FILTER_AFRICA },
-  { name: 'Asia', value: FILTER_ASIA },
-  { name: 'Europe', value: FILTER_EUROPE },
-  { name: 'N. America', value: FILTER_NORTH_AMERICA },
-  { name: 'Oceania', value: FILTER_OCEANIA },
-  { name: 'S. America', value: FILTER_SOUTH_AMERICA },
-]
-
 const BORDER_VISIBILITY = [
   { name: 'hidden', value: HIDE_BORDERS },
   { name: 'visible', value: SHOW_BORDERS },
@@ -78,12 +63,15 @@ const renderOption = ({ value, name }) => `<option value="${value}">${name}</opt
 const SOLUTION_TYPES_HTML = SOLUTION_TYPES.reduce((html, option) => html += renderOption(option), '')
 const REGION_SOLUTION_OBJECTS_HTML = REGION_SOLUTION_OBJECTS.reduce((html, option) => html += renderOption(option), '')
 const POINT_SOLUTION_OBJECTS_HTML = POINT_SOLUTION_OBJECTS.reduce((html, option) => html += renderOption(option), '')
-const FILTERS_HTML = FILTERS.reduce((html, option) => html += renderOption(option), '')
 const BORDER_VISIBILITY_HTML = BORDER_VISIBILITY.reduce((html, option) => html += renderOption(option), '')
 const PROMPT_COUNT_HTML = PROMPT_COUNTS.reduce((html, option) => html += renderOption(option), '')
 const SEQUENCING_HTML = SEQUENCING.reduce((html, option) => html += renderOption(option), '')
 
-const render = ({ element }) => {
+const render = ({ element, solutionObject }) => {
+  const renderFilterOptions = solutionObject === SO_STATES
+    ? renderStateFilters
+    : renderContinentFilters
+  
   element.innerHTML = `
     <div class="column">
       <form class="quiz-config">
@@ -94,7 +82,7 @@ const render = ({ element }) => {
           <select name="limit" class="serif">
             ${PROMPT_COUNT_HTML}
           </select>
-          <select name="solution-object" class="serif">
+          <select name="solution-object" class="serif config-solution-object">
             <optgroup label="Regions">
               ${REGION_SOLUTION_OBJECTS_HTML}
             </optgroup>
@@ -105,8 +93,8 @@ const render = ({ element }) => {
           <span class="serif">
             from
           </span>
-          <select name="filter" class="serif">
-            ${FILTERS_HTML}
+          <select name="filter" class="serif config-filter">
+            ${renderFilterOptions()}
           </select>
           <div class="linebreak"></div>
           <span class="serif">

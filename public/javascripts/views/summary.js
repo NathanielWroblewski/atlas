@@ -9,8 +9,15 @@ import { ST_PINPOINT, FILTER_NONE, STATIC_DAILY_ORDER } from "../constants/confi
 const separate = internalText => internalText.replace('_', ' ')
 const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1)
 
+const swaps = text => {
+  switch (text) {
+    case 'Usa': return 'USA'
+    default: return text
+  }
+}
+
 const render = ({ element, solutionType, solutionObject, filter, showBorders, score, limit, order }) => {
-  const continent = filter.split('_').map(cont => capitalize(cont)).join(' ')
+  const continent = swaps(filter.split('_').map(cont => capitalize(cont)).join(' '))
   const type = solutionType === ST_PINPOINT ? 'Pinpoint' : 'Name'
   const object = separate(solutionObject)
   const region = filter === FILTER_NONE ? 'globally' : `in ${continent}`
