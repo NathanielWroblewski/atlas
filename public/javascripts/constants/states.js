@@ -18,15 +18,6 @@ import {
   FILTER_RUSSIA,
   FILTER_SOUTH_AFRICA,
   FILTER_USA,
-  // country regions
-  FILTER_CENTRAL_RUSSIA,
-  FILTER_NORTHWESTERN_RUSSIA,
-  FILTER_SOUTHERN_RUSSIA,
-  FILTER_NORTH_CAUCASIAN_RUSSIA,
-  FILTER_VOLGA_RUSSIA,
-  FILTER_URAL_RUSSIA,
-  FILTER_SIBERIAN_RUSSIA,
-  FILTER_FAR_EASTERN_RUSSIA,
 } from './config.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
@@ -36,6 +27,7 @@ import {
 // property of any third parties.
 
 const MAP_COUNTRY_TO_STATE_NAMES = {}
+const MAP_COUNTRY_REGION_TO_STATE_NAMES = {}
 
 const MAP_CONTINENT_TO_STATE_NAMES = STATES_GEOJSON.features.reduce((memo, state) => {
   const country = state.properties.admin === 'China' ? "People's Republic of China" : state.properties.admin
@@ -48,6 +40,11 @@ const MAP_CONTINENT_TO_STATE_NAMES = STATES_GEOJSON.features.reduce((memo, state
   // build separate mapping on same iteration
   MAP_COUNTRY_TO_STATE_NAMES[state.properties.admin] ||= []
   MAP_COUNTRY_TO_STATE_NAMES[state.properties.admin].push(fullName)
+
+  if (state.properties.country_region) {
+    const list = MAP_COUNTRY_REGION_TO_STATE_NAMES[state.properties.country_region] ||= []
+    list.push(fullName)
+  }
 
   return memo
 }, {})
@@ -78,104 +75,5 @@ export const MAP_FILTER_TO_STATES_PROMPT = {
   [FILTER_SOUTH_AFRICA]: MAP_COUNTRY_TO_STATE_NAMES['South Africa'],
   [FILTER_USA]: MAP_COUNTRY_TO_STATE_NAMES['United States of America'],
 
-  // country region filters
-  [FILTER_CENTRAL_RUSSIA]: [
-    "Belgorod, Russia",
-    "Bryansk, Russia",
-    "Ivanovo, Russia",
-    "Kaluga, Russia",
-    "Kostroma, Russia",
-    "Kursk, Russia",
-    "Lipetsk, Russia",
-    "Moscow, Russia",
-    "Oryol, Russia",
-    "Ryazan, Russia",
-    "Smolensk, Russia",
-    "Tambov, Russia",
-    "Tula, Russia",
-    "Tver, Russia",
-    "Vladimir, Russia",
-    "Voronezh, Russia",
-    "Yaroslavl, Russia",
-  ],
-  [FILTER_NORTHWESTERN_RUSSIA]: [
-    "Arkhangelsk, Russia",
-    "Kaliningrad, Russia",
-    "Karelia, Russia",
-    "Komi Republic, Russia",
-    "Leningrad, Russia",
-    "Murmansk, Russia",
-    "Nenets Autonomous Okrug, Russia",
-    "Novgorod, Russia",
-    "Pskov, Russia",
-    "Saint Petersburg, Russia",
-    "Vologda, Russia",
-  ],
-  [FILTER_SOUTHERN_RUSSIA]: [
-    "Autonomous Republic of Crimea, Russia",
-    "Republic of Adygea, Russia",
-    "Astrakhan, Russia",
-    "Republic of Kalmykia, Russia",
-    "Krasnodar Krai, Russia",
-    "Rostov, Russia",
-    "Volgograd, Russia",
-    "Sevastopol, Russia",
-  ],
-  [FILTER_NORTH_CAUCASIAN_RUSSIA]: [
-    "Republic of Dagestan, Russia",
-    "Republic of Ingushetia, Russia",
-    "Kabardino-Balkaria, Russia",
-    "Karachay-Cherkess Republic, Russia",
-    "Republic of North Ossetia-Alania, Russia",
-    "Stavropol Krai, Russia",
-    "Chechen Republic, Russia",
-  ],
-  [FILTER_VOLGA_RUSSIA]: [
-    "Bashkortostan, Russia",
-    "Kirov, Russia",
-    "Mari El Republic, Russia",
-    "Republic of Mordovia, Russia",
-    "Nizhny Novgorod, Russia",
-    "Orenburg, Russia",
-    "Penza, Russia",
-    "Perm Krai, Russia",
-    "Samara, Russia",
-    "Saratov, Russia",
-    "Republic of Tatarstan, Russia",
-    "Udmurt Republic, Russia",
-    "Ulyanovsk, Russia",
-    "Chuvash Republic, Russia",
-  ],
-  [FILTER_URAL_RUSSIA]: [
-    "Kurgan, Russia",
-    "Sverdlovsk, Russia",
-    "Tyumen, Russia",
-    "Khanty-Mansi Autonomous Okrug, Russia",
-    "Chelyabinsk, Russia",
-    "Yamalo-Nenets Autonomous Okrug, Russia",
-  ],
-  [FILTER_SIBERIAN_RUSSIA]: [
-    "Altai Republic, Russia",
-    "Irkutsk, Russia",
-    "Kemerovo, Russia",
-    "Krasnoyarsk Krai, Russia",
-    "Novosibirsk, Russia",
-    "Omsk, Russia",
-    "Tomsk, Russia",
-    "Tuva Republic, Russia",
-    "Republic of Khakassia, Russia",
-  ],
-  [FILTER_FAR_EASTERN_RUSSIA]: [
-    "Amur, Russia",
-    "Republic of Buryatia, Russia",
-    "Jewish, Russia",
-    "Zabaykalsky Krai, Russia",
-    "Kamchatka Krai, Russia",
-    "Magadan, Russia",
-    "Primorsky Krai, Russia",
-    "Sakha Republic, Russia",
-    "Sakhalin, Russia",
-    "Khabarovsk Krai, Russia",
-    "Chukotka Autonomous Okrug, Russia",
-  ],
+  ...MAP_COUNTRY_REGION_TO_STATE_NAMES,
 }
