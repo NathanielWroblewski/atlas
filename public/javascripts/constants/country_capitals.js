@@ -16,12 +16,13 @@ import {
 // personal capacity and am not conveying any rights to any intellectual
 // property of any third parties.
 
+// TODO: Just fix these in the data
 const MAP_NONSTANDARD_COUNTRY_NAME_TO_STANDARD_COUNTRY_NAME = {
   'Vatican': 'Vatican City',
   'eSwatini': 'Eswatini',
   'Antigua and Barbuda': 'Antigua',
   'Guinea Bissau': 'Guinea-Bissau',
-  'Congo (Brazzaville)': 'Democratic Republic of the Congo',
+  'Congo (Brazzaville)': 'Republic of the Congo',
   'Congo (Kinshasa)': 'Democratic Republic of the Congo',
   'Bosnia and Herzegovina': 'Federation of Bosnia and Herzegovina',
   'Sao Tome and Principe': 'São Tomé and Príncipe',
@@ -32,10 +33,12 @@ const MAP_NONSTANDARD_COUNTRY_NAME_TO_STANDARD_COUNTRY_NAME = {
 }
 
 const MAP_NONSTANDARD_COUNTRY_NAME_TO_FORMATTED_COUNTRY_NAME = {
-  'Congo (Kinshasa)': 'Congo',
-  'Congo (Brazzaville)': 'Congo',
+  'Congo (Kinshasa)': 'DR Congo',
+  'Congo (Brazzaville)': 'Rep. of the Congo',
   'eSwatini': 'Eswatini',
 }
+
+const MAP_CONTINENT_REGION_TO_COUNTRY_NAMES = {}
 
 const MAP_CONTINENT_TO_COUNTRY_CAPITALS = COUNTRY_CAPITALS_GEOJSON.features.reduce((memo, capital) => {
   const country = MAP_NONSTANDARD_COUNTRY_NAME_TO_STANDARD_COUNTRY_NAME[capital.properties.adm0name]
@@ -45,6 +48,11 @@ const MAP_CONTINENT_TO_COUNTRY_CAPITALS = COUNTRY_CAPITALS_GEOJSON.features.redu
     || capital.properties.adm0name
   const fullName = `${capital.properties.name}, ${formattedCountry}`
   const names = memo[continent] ||= []
+
+  if (capital.properties.continent_region) {
+    const list = MAP_CONTINENT_REGION_TO_COUNTRY_NAMES[capital.properties.continent_region] || = []
+    list.push(fullName)
+  }
 
   names.push(fullName)
 
@@ -65,5 +73,6 @@ export const MAP_FILTER_TO_COUNTRY_CAPITALS_PROMPT = {
     ...MAP_CONTINENT_TO_COUNTRY_CAPITALS['North America'],
     ...MAP_CONTINENT_TO_COUNTRY_CAPITALS.Oceania,
     ...MAP_CONTINENT_TO_COUNTRY_CAPITALS['South America'],
-  ]
+  ],
+  ...MAP_CONTINENT_REGION_TO_COUNTRY_NAMES,
 }
