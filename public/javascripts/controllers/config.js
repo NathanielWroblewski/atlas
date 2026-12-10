@@ -1,7 +1,14 @@
 import Base from './base.js'
 import renderConfig from '../views/config.js'
-import { CONFIG_FORM_SELECTOR } from '../constants/selectors.js'
+import renderStateFilters from '../views/state_filters.js'
+import renderContinentFilters from '../views/continent_filters.js'
+import { SO_STATES, FILTER_AUSTRALIA } from '../constants/config.js'
 import { ENTER } from '../constants/keys.js'
+import {
+  CONFIG_FORM_SELECTOR,
+  SOLUTION_OBJECT_CONFIG_SELECTOR,
+  FILTER_CONFIG_SELECTOR,
+} from '../constants/selectors.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -26,16 +33,23 @@ class Config extends Base {
   }
 
   setListeners () {
+    this.getSolutionObjectSelectBox().addEventListener('change', this.updateDependents)
     this.element.addEventListener('submit', this.handleSubmit)
     document.addEventListener('keydown', this.handleKeys)
   }
 
   removeListeners () {
+    this.getSolutionObjectSelectBox().removeEventListener('change', this.updateDependents)
     this.element.removeEventListener('submit', this.handleSubmit)
     document.removeEventListener('keydown', this.handleEnter)
   }
 
   setEventHandlers () {
+    // Update dependent select boxes when solution object changes
+    this.updateDependents = event => {
+      this.handleSolutionObjectChange(event.target.value)
+    }
+    
     // Form submission via clicking the button
     this.handleSubmit = event => {
       event.preventDefault()
@@ -52,6 +66,32 @@ class Config extends Base {
 
         this.beginQuiz()
       }
+    }
+  }
+
+  handleSolutionObjectChange (solutionObject) {
+    solutionObject === SO_STATES
+      ? this.updateStateFilters()
+      : this.updateContinentFilters() 
+  }
+
+  updateStateFilters () {
+    const select = this.getFilterSelectBox()
+    const options = Array.from(select.options)
+    const hasStateFilter = options.find(option => option.value === FILTER_AUSTRALIA)
+
+    if (!hasStateFilter) {
+      select.innerHTML = renderStateFilters()
+    }
+  }
+
+  updateContinentFilters () {
+    const select = this.getFilterSelectBox()
+    const options = Array.from(select.options)
+    const hasStateFilter = options.find(option => option.value === FILTER_AUSTRALIA)
+
+    if (hasStateFilter) {
+      select.innerHTML = renderContinentFilters()
     }
   }
 
@@ -85,6 +125,14 @@ class Config extends Base {
 
   getForm () {
     return this.element.querySelector(CONFIG_FORM_SELECTOR)
+  }
+
+  getSolutionObjectSelectBox () {
+    return this.element.querySelector(SOLUTION_OBJECT_CONFIG_SELECTOR)
+  }
+
+  getFilterSelectBox () {
+    return this.element.querySelector(FILTER_CONFIG_SELECTOR)
   }
 
   beginQuiz () {  
