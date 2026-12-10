@@ -6,7 +6,7 @@ import {
   FILTER_NORTH_AMERICA,
   FILTER_OCEANIA,
   FILTER_SOUTH_AMERICA,
-} from '../constants/config.js'
+} from '../../constants/config.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 // I am making my contributions/submissions to this project solely in my personal

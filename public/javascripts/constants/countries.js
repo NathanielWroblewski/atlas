@@ -7,12 +7,6 @@ import {
   FILTER_NORTH_AMERICA,
   FILTER_OCEANIA,
   FILTER_SOUTH_AMERICA,
-  // Region filters
-  FILTER_NORTHERN_AFRICA,
-  FILTER_EASTERN_AFRICA,
-  FILTER_SOUTHERN_AFRICA,
-  FILTER_WESTERN_AFRICA,
-  FILTER_CENTRAL_AFRICA,
 } from './config.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
@@ -20,6 +14,16 @@ import {
 // I am making my contributions/submissions to this project solely in my
 // personal capacity and am not conveying any rights to any intellectual
 // property of any third parties.
+
+const MAP_REGION_TO_COUNTRY_NAMES = COUNTRIES_GEOJSON.features.reduce((memo, country) => {
+  if (country.properties.continent_region) {
+    const names = memo[country.properties.continent_region] ||= []
+
+    names.push(country.properties.NAME_EN)
+  }
+
+  return memo
+}, {})
 
 const MAP_CONTINENT_TO_COUNTRY_NAMES = COUNTRIES_GEOJSON.features.reduce((memo, country) => {
   const names = memo[country.properties.CONTINENT] ||= []
@@ -50,78 +54,5 @@ export const MAP_FILTER_TO_COUNTRIES_PROMPT = {
     ...MAP_CONTINENT_TO_COUNTRY_NAMES.Oceania,
     ...MAP_CONTINENT_TO_COUNTRY_NAMES['South America'],
   ],
-  // TODO: Add regions to the data instead of the code
-  // Regional
-  [FILTER_NORTHERN_AFRICA]: [
-    'Algeria',
-    'Egypt',
-    'Libya',
-    'Madeira',
-    'Morocco',
-    'Sudan',
-    'Tunisia',
-    'Western Sahara',
-  ],
-  [FILTER_EASTERN_AFRICA]: [
-    'Burundi',
-    'Comoros',
-    'Djibouti',
-    'Eritrea',
-    'Ethiopia',
-    'French Southern and Antarctic Lands',
-    'Kenya',
-    'Madagascar',
-    'Malawi',
-    'Mauritius',
-    'Mayotte',
-    'Mozambique',
-    'Réunion',
-    'Rwanda',
-    'Seychelles',
-    'Somalia',
-    'Somaliland',
-    'South Sudan',
-    'Tanzania',
-    'Uganda',
-    'Zambia',
-    'Zanzibar',
-    'Zimbabwe',
-  ],
-  [FILTER_SOUTHERN_AFRICA]: [
-    'Botswana',
-    'Eswatini',
-    'Lesotho',
-    'Namibia',
-    'South Africa',
-  ],
-  [FILTER_WESTERN_AFRICA]: [
-    'Benin',
-    'Burkina Faso',
-    'Cape Verde',
-    'The Gambia',
-    'Ghana',
-    'Guinea',
-    'Guinea-Bissau',
-    'Ivory Coast',
-    'Liberia',
-    'Mali',
-    'Mauritania',
-    'Niger',
-    'Nigeria',
-    'Saint Helena',
-    'Senegal',
-    'Sierra Leone',
-    'Togo',
-  ],
-  [FILTER_CENTRAL_AFRICA]: [
-    'Angola',
-    'Cameroon',
-    'Central African Republic',
-    'Chad',
-    'Republic of the Congo',
-    'Democratic Republic of the Congo',
-    'Equatorial Guinea',
-    'Gabon',
-    'São Tomé and Príncipe',
-  ],
+  ...MAP_REGION_TO_COUNTRY_NAMES,
 }

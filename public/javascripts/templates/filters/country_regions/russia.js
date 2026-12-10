@@ -7,7 +7,7 @@ import {
   FILTER_URAL_RUSSIA,
   FILTER_SIBERIAN_RUSSIA,
   FILTER_FAR_EASTERN_RUSSIA,
-} from '../constants/config.js'
+} from '../../../constants/config.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 // I am making my contributions/submissions to this project solely in my personal
@@ -31,3 +31,4 @@ const FILTERS_HTML = FILTERS.reduce((html, option) => html += renderOption(optio
 const render = () => FILTERS_HTML
 
 export default render
+

@@ -57,6 +57,14 @@ export const FILTER_URAL_RUSSIA = 'ural_russia'
 export const FILTER_SIBERIAN_RUSSIA = 'siberian_russia'
 export const FILTER_FAR_EASTERN_RUSSIA = 'far_eastern_russia'
 
+export const FILTER_NORTHERN_CHINA = 'northern_china'
+export const FILTER_NORTHEASTERN_CHINA = 'northeastern_china'
+export const FILTER_NORTHWESTERN_CHINA = 'northwestern_china'
+export const FILTER_EASTERN_CHINA = 'eastern_china'
+export const FILTER_CENTRAL_CHINA = 'central_china'
+export const FILTER_SOUTHERN_CHINA = 'southern_china'
+export const FILTER_SOUTHWESTERN_CHINA = 'southwestern_china'
+
 // SHOW BORDERS
 export const SHOW_BORDERS = 'show_borders'
 export const HIDE_BORDERS = 'hide_borders'
@@ -124,6 +132,13 @@ export const ALL_COUNTRY_REGION_FILTERS = [
   FILTER_URAL_RUSSIA,
   FILTER_SIBERIAN_RUSSIA,
   FILTER_FAR_EASTERN_RUSSIA,
+  FILTER_NORTHERN_CHINA,
+  FILTER_NORTHEASTERN_CHINA,
+  FILTER_NORTHWESTERN_CHINA,
+  FILTER_EASTERN_CHINA,
+  FILTER_CENTRAL_CHINA,
+  FILTER_SOUTHERN_CHINA,
+  FILTER_SOUTHWESTERN_CHINA,
 ]
 
 export const ALL_CONTINENT_AND_COUNTRY_AND_COUNTRY_REGION_FILTERS = [

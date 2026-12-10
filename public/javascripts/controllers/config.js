@@ -6,6 +6,7 @@ import {
   SO_STATES,
   SO_STATE_CAPITALS,
   SO_COUNTRIES,
+  SO_COUNTRY_CAPITALS,
   FILTER_AUSTRALIA,
   FILTER_NORTHERN_AFRICA,
 } from '../constants/config.js'
@@ -85,7 +86,7 @@ class Config extends Base {
       return select.innerHTML = template
     }
 
-    if (solutionObject === SO_COUNTRIES && !hasRegionFilter) {
+    if ([SO_COUNTRIES, SO_COUNTRY_CAPITALS].includes(solutionObject) && !hasRegionFilter) {
       return select.innerHTML = template
     }
 

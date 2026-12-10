@@ -1,5 +1,5 @@
 import renderContinentFilters from './continent_filters.js'
-import renderContinentRegionFilters from './continent_region_filters.js'
+import renderAfricanRegionFilters from './continent_regions/africa.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 // I am making my contributions/submissions to this project solely in my personal
@@ -11,7 +11,7 @@ const render = () => `
     ${renderContinentFilters()}
   </optgroup>
   <optgroup label="REGIONS">
-    ${renderContinentRegionFilters()}
+    ${renderAfricanRegionFilters()}
   </optgroup>
 `
 

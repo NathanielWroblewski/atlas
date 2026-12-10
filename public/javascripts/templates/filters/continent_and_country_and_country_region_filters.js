@@ -12,8 +12,9 @@ import {
   FILTER_RUSSIA,
   FILTER_SOUTH_AFRICA,
   FILTER_USA,
-} from '../constants/config.js'
-import renderCountryRegions from './country_region_filters.js'
+} from '../../constants/config.js'
+import renderRussianFilters from './country_regions/russia.js'
+import renderChineseFilters from './country_regions/china.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 // I am making my contributions/submissions to this project solely in my personal
@@ -49,8 +50,11 @@ const render = () => `
   <optgroup label="COUNTRIES">
     ${COUNTRY_FILTERS_HTML}
   </optgroup>
-  <optgroup label="COUNTRY DISTRICTS">
-    ${renderCountryRegions()}
+  <optgroup label="REGIONS OF CHINA">
+    ${renderChineseFilters()}
+  </optgroup>
+  <optgroup label="REGIONS OF RUSSIA">
+    ${renderRussianFilters()}
   </optgroup>
 `
 
