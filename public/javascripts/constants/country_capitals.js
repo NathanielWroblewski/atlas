@@ -50,8 +50,8 @@ const MAP_CONTINENT_TO_COUNTRY_CAPITALS = COUNTRY_CAPITALS_GEOJSON.features.redu
   const names = memo[continent] ||= []
 
   if (capital.properties.continent_region) {
-    const list = MAP_CONTINENT_REGION_TO_COUNTRY_NAMES[capital.properties.continent_region] || = []
-    list.push(fullName)
+    MAP_CONTINENT_REGION_TO_COUNTRY_NAMES[capital.properties.continent_region] ||= []
+    MAP_CONTINENT_REGION_TO_COUNTRY_NAMES[capital.properties.continent_region].push(fullName)
   }
 
   names.push(fullName)

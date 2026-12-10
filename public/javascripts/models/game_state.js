@@ -15,6 +15,7 @@ import {
   SO_STATES,
   SO_STATE_CAPITALS,
   SO_COUNTRIES,
+  SO_COUNTRY_CAPITALS,
 } from '../constants/config.js'
 import { MAX_GUESS_LENGTH } from '../constants/input.js'
 import { MAX_QUESTION_POINTS } from '../constants/score.js'
@@ -115,6 +116,7 @@ class GameState extends FiniteStateMachine {
       case SO_STATE_CAPITALS:
         return ALL_CONTINENT_AND_COUNTRY_AND_COUNTRY_REGION_FILTERS.includes(filter)
       case SO_COUNTRIES:
+      case SO_COUNTRY_CAPITALS:
         return ALL_CONTINENT_AND_CONTINENT_REGION_FILTERS.includes(filter)
       default:
         return ALL_CONTINENT_FILTERS.includes(filter)

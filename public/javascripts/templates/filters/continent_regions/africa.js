@@ -4,7 +4,7 @@ import {
   FILTER_SOUTHERN_AFRICA,
   FILTER_WESTERN_AFRICA,
   FILTER_CENTRAL_AFRICA,
-} from '../constants/config.js'
+} from '../../../constants/config.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 // I am making my contributions/submissions to this project solely in my personal
