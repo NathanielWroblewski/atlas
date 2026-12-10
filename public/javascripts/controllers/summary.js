@@ -1,6 +1,6 @@
 import Base from './base.js'
 import renderSummary from '../views/summary.js'
-import renderShare from '../views/share.js'
+import renderShare from '../templates/share.js'
 import { padScore } from '../utils/score.js'
 import { SHARE_LINK_SELECTOR } from '../constants/selectors.js'
 
@@ -23,15 +23,16 @@ class Summary extends Base {
   }
   
   render ({ element }) {
-    const solutionObject = this.gameState.getSolutionObject()
-    const filter = this.gameState.getFilter()
-    const score = padScore({ score: this.gameState.lastScore(), solutionObject, filter })
+    const score = padScore({
+      score: this.gameState.lastScore(),
+      possiblePoints: this.gameState.getPossiblePoints(),
+    })
     
     renderSummary({
       element,
       solutionType: this.gameState.getSolutionType(),
-      solutionObject,
-      filter,
+      solutionObject: this.gameState.getSolutionObject(),
+      filter: this.gameState.getFilter(),
       showBorders: this.gameState.showBorders(),
       limit: this.gameState.getLimit(),
       order: this.gameState.getOrder(),
@@ -89,7 +90,7 @@ class Summary extends Base {
       percentage: this.gameState.getScorePercentage(),
       date: new Date().toLocaleDateString(),
       score: this.gameState.lastScore(),
-      totalPoints: this.gameState.getTotalPoints(),
+      possiblePoints: this.gameState.getPossiblePoints(),
     })
   }
 

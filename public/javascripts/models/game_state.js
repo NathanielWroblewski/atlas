@@ -3,8 +3,9 @@ import { isPlainObject } from '../utils/type.js'
 import {
   ALL_SOLUTION_TYPES,
   ALL_SOLUTION_OBJECTS,
-  ALL_STANDARD_FILTERS,
-  ALL_STATE_FILTERS,
+  ALL_CONTINENT_FILTERS,
+  ALL_CONTINENT_AND_CONTINENT_REGION_FILTERS,
+  ALL_CONTINENT_AND_COUNTRY_FILTERS,
   ALL_BORDER_OPTIONS,
   ALL_SEQUENCING_OPTIONS,
   ALL_QUANTITY_OPTIONS,
@@ -13,8 +14,10 @@ import {
   SHOW_BORDERS,
   SO_STATES,
   SO_STATE_CAPITALS,
+  SO_COUNTRIES,
 } from '../constants/config.js'
 import { MAX_GUESS_LENGTH } from '../constants/input.js'
+import { MAX_QUESTION_POINTS } from '../constants/score.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 //
@@ -49,7 +52,7 @@ class GameState extends FiniteStateMachine {
       guess: null,
       prompts: [],
       scores: [],
-      totalPoints: null,
+      totalPrompts: null,
     }
   }
 
@@ -94,20 +97,28 @@ class GameState extends FiniteStateMachine {
     return clone
   }
   
-  isValidConfiguration (config) {
-    const validFilters = [SO_STATES, SO_STATE_CAPITALS].includes(config.solution_object)
-      ? ALL_STATE_FILTERS
-      : ALL_STANDARD_FILTERS
-    
+  isValidConfiguration (config) {    
     return (
       isPlainObject(config)
       && ALL_SOLUTION_TYPES.includes(config.solution_type)
       && ALL_SOLUTION_OBJECTS.includes(config.solution_object)
-      && validFilters.includes(config.filter)
+      && this.isValidFilter(config.solution_object, config.filter)
       && ALL_BORDER_OPTIONS.includes(config.show_borders)
       && ALL_QUANTITY_OPTIONS.includes(config.limit)
       && ALL_SEQUENCING_OPTIONS.includes(config.order)
     )
+  }
+
+  isValidFilter (solutionObject, filter) {
+    switch (solutionObject) {
+      case SO_STATES:
+      case SO_STATE_CAPITALS:
+        return ALL_CONTINENT_AND_COUNTRY_FILTERS.includes(filter)
+      case SO_COUNTRIES:
+        return ALL_CONTINENT_AND_CONTINENT_REGION_FILTERS.includes(filter)
+      default:
+        return ALL_CONTINENT_FILTERS.includes(filter)
+    }
   }
 
   resetConfiguration () {
@@ -216,19 +227,23 @@ class GameState extends FiniteStateMachine {
     this.data.scores = []
   }
 
-  setTotalPoints (total) {
+  setTotalPrompts (total) {
     if (total > 0 && total < Infinity) {
-      this.data.totalPoints = total
+      this.data.totalPrompts = total
     }
   }
 
-  getTotalPoints () {
-    return this.data.totalPoints || 0
+  getTotalPrompts () {
+    return this.data.totalPrompts || 0
+  }
+
+  getPossiblePoints () {
+    return this.getTotalPrompts() * MAX_QUESTION_POINTS
   }
 
   getScorePercentage () {
     if (this.data.totalPoints > 0) {
-      return this.lastScore() / this.getTotalPoints() * 100
+      return this.lastScore() / this.getPossiblePoints() * 100
     }
   }
 

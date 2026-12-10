@@ -1,5 +1,4 @@
-import renderStateFilters from './state_filters.js'
-import renderContinentFilters from './continent_filters.js'
+import { getSolutionObjectFilterTemplate } from '../utils/filter_template.js'
 import {
   ST_PINPOINT,
   ST_NAME,
@@ -67,10 +66,8 @@ const BORDER_VISIBILITY_HTML = BORDER_VISIBILITY.reduce((html, option) => html +
 const PROMPT_COUNT_HTML = PROMPT_COUNTS.reduce((html, option) => html += renderOption(option), '')
 const SEQUENCING_HTML = SEQUENCING.reduce((html, option) => html += renderOption(option), '')
 
-const render = ({ element, solutionObject }) => {
-  const renderFilterOptions = solutionObject === SO_STATES
-    ? renderStateFilters
-    : renderContinentFilters
+const render = ({ element, solutionObject = SO_COUNTRIES }) => {
+  const filtersHtml = getSolutionObjectFilterTemplate(solutionObject)
   
   element.innerHTML = `
     <div class="column">
@@ -94,7 +91,7 @@ const render = ({ element, solutionObject }) => {
             from
           </span>
           <select name="filter" class="serif config-filter">
-            ${renderFilterOptions()}
+            ${filtersHtml}
           </select>
           <div class="linebreak"></div>
           <span class="serif">

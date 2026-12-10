@@ -11,7 +11,6 @@ import {
   GUESS_SUBMIT_NAME,
   NEW_QUIZ_NAME,
 } from '../constants/selectors.js'
-import { MAX_QUESTION_POINTS } from '../constants/score.js'
 import { CURSOR_MOVES, ENTER } from '../constants/keys.js'
 import { INVALID_GUESS_ANIMATION, REDUCE_TEXT_SIZE } from '../constants/animations.js'
 import { GUESS_RESIZE_THRESHOLD, MAX_GUESS_LENGTH } from '../constants/input.js'
@@ -45,11 +44,9 @@ class Prompt extends Base {
   }
   
   render () {
-    const solutionObject = this.gameState.getSolutionObject()
     const score = padScore({
       score: this.gameState.lastScore(),
-      solutionObject,
-      filter: this.gameState.getFilter(),
+      possiblePoints: this.gameState.getPossiblePoints(),
     })
 
     renderPrompt({
@@ -149,9 +146,10 @@ class Prompt extends Base {
   }
 
   run ({ globe }) {
-    const solutionObject = this.gameState.getSolutionObject()
-    const filter = this.gameState.getFilter()
-    const score = padScore({ score: this.gameState.lastScore(), solutionObject, filter })
+    const score = padScore({
+      score: this.gameState.lastScore(),
+      possiblePoints: this.gameState.getPossiblePoints(),
+    })
 
     // By setting lastScore = score, score wheels will be offset but will not spin
     animateScore({ element: this.element, score, lastScore: score })
@@ -161,7 +159,7 @@ class Prompt extends Base {
       this.refocus()
     }
 
-    globe.toggleBorders(solutionObject, this.gameState.showBorders())
+    globe.toggleBorders(this.gameState.getSolutionObject(), this.gameState.showBorders())
   }
 
   populatePrompt () {
@@ -264,7 +262,7 @@ class Prompt extends Base {
   }
 
   setPossiblePoints () {
-    this.gameState.setTotalPoints(this.dealer.totalPrompts() * MAX_QUESTION_POINTS)
+    this.gameState.setTotalPrompts(this.dealer.totalPrompts())
   }
 }
 

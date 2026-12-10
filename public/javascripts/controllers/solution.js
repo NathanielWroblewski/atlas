@@ -36,10 +36,11 @@ class Solution extends Base {
   }
   
   render ({ element }) {
-    const solutionObject = this.gameState.getSolutionObject()
-    const filter = this.gameState.getFilter()
-    const score = padScore({ score: this.gameState.lastScore(), solutionObject, filter })
     const wasCorrect = this.gameState.isNaming() && this.isCloseEnough()
+    const score = padScore({
+      score: this.gameState.lastScore(),
+      possiblePoints: this.gameState.getPossiblePoints(),
+    })
 
     renderScore({
       element,
@@ -90,16 +91,15 @@ class Solution extends Base {
 
     // highlight and fly to solution
     if (this.gameState.isPinpointing()) {
-      const prompt = this.gameState.lastPrompt()
       const points = await globe.highlightLocation(solutionObject, this.getPromptGeoJSON())
 
       globe.flyToLocation(points)
     }
     
     // animate the scoreboard
-    const filter = this.gameState.getFilter()
-    const score = padScore({ score: this.gameState.lastScore(), solutionObject, filter })
-    const lastScore = padScore({ score: this.gameState.prevScore(), solutionObject, filter })
+    const possiblePoints = this.gameState.getPossiblePoints()
+    const score = padScore({ score: this.gameState.lastScore(), possiblePoints })
+    const lastScore = padScore({ score: this.gameState.prevScore(), possiblePoints })
 
     animateScore({ element: this.element, score, lastScore })
   }
