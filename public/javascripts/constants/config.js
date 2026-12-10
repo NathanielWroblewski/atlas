@@ -47,6 +47,16 @@ export const FILTER_RUSSIA = 'russia'
 export const FILTER_SOUTH_AFRICA = 'south_africa'
 export const FILTER_USA = 'usa'
 
+// COUNTRY REGION FILTERS
+export const FILTER_CENTRAL_RUSSIA = 'central_russia'
+export const FILTER_NORTHWESTERN_RUSSIA = 'northwestern_russia'
+export const FILTER_SOUTHERN_RUSSIA = 'southern_russia'
+export const FILTER_NORTH_CAUCASIAN_RUSSIA = 'north_caucasian_russia'
+export const FILTER_VOLGA_RUSSIA = 'volga_russia'
+export const FILTER_URAL_RUSSIA = 'ural_russia'
+export const FILTER_SIBERIAN_RUSSIA = 'siberian_russia'
+export const FILTER_FAR_EASTERN_RUSSIA = 'far_eastern_russia'
+
 // SHOW BORDERS
 export const SHOW_BORDERS = 'show_borders'
 export const HIDE_BORDERS = 'hide_borders'
@@ -105,9 +115,21 @@ export const ALL_COUNTRY_FILTERS = [
   FILTER_USA,
 ]
 
-export const ALL_CONTINENT_AND_COUNTRY_FILTERS = [
+export const ALL_COUNTRY_REGION_FILTERS = [
+  FILTER_CENTRAL_RUSSIA,
+  FILTER_NORTHWESTERN_RUSSIA,
+  FILTER_SOUTHERN_RUSSIA,
+  FILTER_NORTH_CAUCASIAN_RUSSIA,
+  FILTER_VOLGA_RUSSIA,
+  FILTER_URAL_RUSSIA,
+  FILTER_SIBERIAN_RUSSIA,
+  FILTER_FAR_EASTERN_RUSSIA,
+]
+
+export const ALL_CONTINENT_AND_COUNTRY_AND_COUNTRY_REGION_FILTERS = [
   ...ALL_CONTINENT_FILTERS,
   ...ALL_COUNTRY_FILTERS,
+  ...ALL_COUNTRY_REGION_FILTERS,
 ]
 
 export const ALL_BORDER_OPTIONS = [

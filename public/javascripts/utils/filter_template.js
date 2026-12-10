@@ -1,4 +1,4 @@
-import renderContinentAndCountryFilters from '../templates/continent_and_country_filters.js'
+import renderContinentAndCountryAndCountryRegionFilters from '../templates/continent_and_country_and_country_region_filters.js'
 import renderContinentAndContinentRegionFilters from '../templates/continent_and_continent_region_filters.js'
 import renderContinentFilters from '../templates/continent_filters.js'
 import {
@@ -17,7 +17,7 @@ export const getSolutionObjectFilterTemplate = solutionObject => {
   switch (solutionObject) {
     case SO_STATES:
     case SO_STATE_CAPITALS:
-      return renderContinentAndCountryFilters()
+      return renderContinentAndCountryAndCountryRegionFilters()
     case SO_COUNTRIES:
       return renderContinentAndContinentRegionFilters()
     default:
