@@ -2,7 +2,6 @@ import {
   MAX_QUESTION_POINTS,
   MAX_MISS_POINTS,
   FALLOFF_KM,
-  MAP_CONFIG_TO_TOTAL_QUESTIONS,
   REGION_CLOSE_ENOUGH,
   POINT_CLOSE_ENOUGH,
 } from '../constants/score.js'
@@ -30,9 +29,8 @@ export const scoreDistance = (km, solutionObject) => {
   return Math.round(MAX_MISS_POINTS * Math.exp(-km / FALLOFF_KM[solutionObject]))
 }
 
-export const padScore = ({ score, solutionObject, filter }) => {
-  const perfectScore = MAP_CONFIG_TO_TOTAL_QUESTIONS[solutionObject][filter] * MAX_QUESTION_POINTS
-  const maxPlaces = `${perfectScore}`.length
+export const padScore = ({ score, possiblePoints }) => {
+  const maxPlaces = `${possiblePoints}`.length
   
   return `${score || 0}`.padStart(maxPlaces, '0')
 }

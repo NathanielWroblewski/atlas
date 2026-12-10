@@ -1,9 +1,14 @@
 import Base from './base.js'
 import renderConfig from '../views/config.js'
-import renderStateFilters from '../views/state_filters.js'
-import renderContinentFilters from '../views/continent_filters.js'
-import { SO_STATES, SO_STATE_CAPITALS, FILTER_AUSTRALIA } from '../constants/config.js'
+import { getSolutionObjectFilterTemplate } from '../utils/filter_template.js'
 import { ENTER } from '../constants/keys.js'
+import {
+  SO_STATES,
+  SO_STATE_CAPITALS,
+  SO_COUNTRIES,
+  FILTER_AUSTRALIA,
+  FILTER_NORTHERN_AFRICA,
+} from '../constants/config.js'
 import {
   CONFIG_FORM_SELECTOR,
   SOLUTION_OBJECT_CONFIG_SELECTOR,
@@ -70,28 +75,22 @@ class Config extends Base {
   }
 
   handleSolutionObjectChange (solutionObject) {
-    [SO_STATES, SO_STATE_CAPITALS].includes(solutionObject)
-      ? this.updateStateFilters()
-      : this.updateContinentFilters() 
-  }
-
-  updateStateFilters () {
     const select = this.getFilterSelectBox()
     const options = Array.from(select.options)
+    const template = getSolutionObjectFilterTemplate(solutionObject)
     const hasStateFilter = options.find(option => option.value === FILTER_AUSTRALIA)
+    const hasRegionFilter = options.find(option => option.value === FILTER_NORTHERN_AFRICA)
 
-    if (!hasStateFilter) {
-      select.innerHTML = renderStateFilters()
+    if ([SO_STATES, SO_STATE_CAPITALS].includes(solutionObject) && !hasStateFilter) {
+      return select.innerHTML = template
     }
-  }
 
-  updateContinentFilters () {
-    const select = this.getFilterSelectBox()
-    const options = Array.from(select.options)
-    const hasStateFilter = options.find(option => option.value === FILTER_AUSTRALIA)
+    if (solutionObject === SO_COUNTRIES && !hasRegionFilter) {
+      return select.innerHTML = template
+    }
 
-    if (hasStateFilter) {
-      select.innerHTML = renderContinentFilters()
+    if (hasStateFilter || hasRegionFilter) {
+      return select.innerHTML = template
     }
   }
 

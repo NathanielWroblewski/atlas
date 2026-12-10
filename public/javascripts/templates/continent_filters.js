@@ -22,8 +22,8 @@ const FILTERS = [
   { name: 'Oceania', value: FILTER_OCEANIA },
   { name: 'S. America', value: FILTER_SOUTH_AMERICA },
 ]
-
 const renderOption = ({ value, name }) => `<option value="${value}">${name}</option>`
+
 const FILTERS_HTML = FILTERS.reduce((html, option) => html += renderOption(option), '')
 
 const render = () => FILTERS_HTML

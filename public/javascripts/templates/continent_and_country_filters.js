@@ -1,12 +1,8 @@
 import {
   FILTER_NONE,
-  FILTER_AFRICA,
   FILTER_ASIA,
-  FILTER_EUROPE,
   FILTER_NORTH_AMERICA,
-  FILTER_OCEANIA,
-  FILTER_SOUTH_AMERICA,
-  // state-specific filters
+  // country-specific filters
   FILTER_AUSTRALIA,
   FILTER_BRAZIL,
   FILTER_CANADA,

@@ -20,7 +20,7 @@ export const SO_AIRPORTS = 'airports'
 export const SO_POINTS = [SO_COUNTRY_CAPITALS, SO_STATE_CAPITALS, SO_AIRPORTS]
 export const SO_REGIONS = [SO_COUNTRIES, SO_STATES, SO_OCEANS, SO_SEAS]
 
-// FILTERS
+// CONTINENT FILTERS
 export const FILTER_NONE = 'none'
 export const FILTER_AFRICA = 'africa'
 export const FILTER_ASIA = 'asia'
@@ -29,7 +29,14 @@ export const FILTER_NORTH_AMERICA = 'north_america'
 export const FILTER_OCEANIA = 'oceania'
 export const FILTER_SOUTH_AMERICA = 'south_america'
 
-// STATE FILTERS
+// CONTINENT REGION FILTERS
+export const FILTER_NORTHERN_AFRICA = 'northern_africa'
+export const FILTER_EASTERN_AFRICA = 'eastern_africa'
+export const FILTER_SOUTHERN_AFRICA = 'southern_africa'
+export const FILTER_WESTERN_AFRICA = 'western_africa'
+export const FILTER_CENTRAL_AFRICA = 'central_africa'
+
+// COUNTRY FILTERS (for state, state capital solution objects)
 export const FILTER_AUSTRALIA = 'australia'
 export const FILTER_BRAZIL = 'brazil'
 export const FILTER_CANADA = 'canada'
@@ -63,7 +70,7 @@ export const ALL_SOLUTION_OBJECTS = [
   SO_AIRPORTS,
 ]
 
-export const ALL_STANDARD_FILTERS = [
+export const ALL_CONTINENT_FILTERS = [
   FILTER_NONE,
   FILTER_AFRICA,
   FILTER_ASIA,
@@ -73,8 +80,20 @@ export const ALL_STANDARD_FILTERS = [
   FILTER_SOUTH_AMERICA,
 ]
 
-export const ALL_STATE_FILTERS = [
-  ...ALL_STANDARD_FILTERS,
+export const ALL_CONTINENT_REGION_FILTERS = [
+  FILTER_NORTHERN_AFRICA,
+  FILTER_EASTERN_AFRICA,
+  FILTER_SOUTHERN_AFRICA,
+  FILTER_WESTERN_AFRICA,
+  FILTER_CENTRAL_AFRICA,
+]
+
+export const ALL_CONTINENT_AND_CONTINENT_REGION_FILTERS = [
+  ...ALL_CONTINENT_FILTERS,
+  ...ALL_CONTINENT_REGION_FILTERS,
+]
+
+export const ALL_COUNTRY_FILTERS = [
   FILTER_AUSTRALIA,
   FILTER_BRAZIL,
   FILTER_CANADA,
@@ -84,6 +103,11 @@ export const ALL_STATE_FILTERS = [
   FILTER_RUSSIA,
   FILTER_SOUTH_AFRICA,
   FILTER_USA,
+]
+
+export const ALL_CONTINENT_AND_COUNTRY_FILTERS = [
+  ...ALL_CONTINENT_FILTERS,
+  ...ALL_COUNTRY_FILTERS,
 ]
 
 export const ALL_BORDER_OPTIONS = [

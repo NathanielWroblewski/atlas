@@ -6,7 +6,7 @@ import { ST_NAME, STATIC_DAILY_ORDER } from '../constants/config.js'
 // personal capacity and am not conveying any rights to any intellectual
 // property of any third parties.
 
-const renderShare = ({
+const render = ({
   limit,
   order,
   filter,
@@ -15,7 +15,7 @@ const renderShare = ({
   solutionObject,
   showBorders,
   score,
-  totalPoints,
+  possiblePoints,
   date
 }) => {
   const percent = percentage.toFixed(1) + '%'
@@ -25,7 +25,7 @@ const renderShare = ({
   const obj = solutionObject.replace('_', ' ')
   const region = filter === 'none' ? 'anywhere' : `in ${filter.replace('_', ' ')}`
   const borders = showBorders ? 'with' : 'without'
-  const cta = score === totalPoints ? 'match' : 'top'
+  const cta = score === possiblePoints ? 'match' : 'top'
   const progress = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100].reduce((memo, threshold) => {
     return memo += percentage >= threshold ? '🟩' : '⬜'
   }, '')
@@ -38,4 +38,4 @@ Play at www.nathaniel.ai/atlas
   `.trim()
 }
 
-export default renderShare
+export default render
