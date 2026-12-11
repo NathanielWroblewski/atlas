@@ -1,4 +1,4 @@
-import { getSolutionObjectFilterTemplate } from '../utils/filter_template.js'
+import { getSolutionObjectFilterTemplate, getSubfilterTemplate } from '../utils/filter_template.js'
 import {
   ST_PINPOINT,
   ST_NAME,
@@ -14,6 +14,7 @@ import {
   RANDOM_ORDER,
   ALPHABETICAL_ORDER,
   STATIC_DAILY_ORDER,
+  FILTER_NONE,
 } from '../constants/config.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
@@ -66,8 +67,9 @@ const BORDER_VISIBILITY_HTML = BORDER_VISIBILITY.reduce((html, option) => html +
 const PROMPT_COUNT_HTML = PROMPT_COUNTS.reduce((html, option) => html += renderOption(option), '')
 const SEQUENCING_HTML = SEQUENCING.reduce((html, option) => html += renderOption(option), '')
 
-const render = ({ element, solutionObject = SO_COUNTRIES }) => {
+const render = ({ element, solutionObject = SO_COUNTRIES, filter = FILTER_NONE }) => {
   const filtersHtml = getSolutionObjectFilterTemplate(solutionObject)
+  const subfiltersHtml = getSubfilterTemplate(solutionObject, filter)
   
   element.innerHTML = `
     <div class="column">
@@ -93,6 +95,9 @@ const render = ({ element, solutionObject = SO_COUNTRIES }) => {
           <select name="filter" class="serif config-filter">
             ${filtersHtml}
           </select>
+          <span class="subfilter-container">
+            ${subfiltersHtml}
+          </span>
           <div class="linebreak"></div>
           <span class="serif">
             in

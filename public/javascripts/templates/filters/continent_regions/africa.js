@@ -1,4 +1,5 @@
 import {
+  FILTER_AFRICA,
   FILTER_NORTHERN_AFRICA,
   FILTER_EASTERN_AFRICA,
   FILTER_SOUTHERN_AFRICA,
@@ -12,6 +13,7 @@ import {
 // third parties.
 
 const FILTERS = [
+  { name: 'any region', value: FILTER_AFRICA },
   { name: 'N. Africa', value: FILTER_NORTHERN_AFRICA },
   { name: 'E. Africa', value: FILTER_EASTERN_AFRICA },
   { name: 'S. Africa', value: FILTER_SOUTHERN_AFRICA },

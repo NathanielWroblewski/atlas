@@ -1,4 +1,5 @@
 import {
+  FILTER_RUSSIA,
   FILTER_CENTRAL_RUSSIA,
   FILTER_NORTHWESTERN_RUSSIA,
   FILTER_SOUTHERN_RUSSIA,
@@ -15,6 +16,7 @@ import {
 // third parties.
 
 const FILTERS = [
+  { name: 'any region', value: FILTER_RUSSIA },
   { name: 'N.W. Russia', value: FILTER_NORTHWESTERN_RUSSIA },
   { name: 'Ural Russia', value: FILTER_URAL_RUSSIA },
   { name: 'Siberian Russia', value: FILTER_SIBERIAN_RUSSIA },
