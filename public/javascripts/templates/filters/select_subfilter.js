@@ -6,7 +6,7 @@
 
 export const render = options => {
   return `
-    <span class="serif">></span>
+    <span class="serif">within</span>
     <select name="subfilter" class="subfilter serif">
       ${options}
     </select>
