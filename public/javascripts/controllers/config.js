@@ -1,6 +1,6 @@
 import Base from './base.js'
 import renderConfig from '../views/config.js'
-import { getSolutionObjectFilterTemplate } from '../utils/filter_template.js'
+import { getSolutionObjectFilterTemplate, getSubfilterTemplate } from '../utils/filter_template.js'
 import { ENTER } from '../constants/keys.js'
 import {
   SO_STATES,
@@ -9,11 +9,15 @@ import {
   SO_COUNTRY_CAPITALS,
   FILTER_AUSTRALIA,
   FILTER_NORTHERN_AFRICA,
+  FILTER_AFRICA,
+  FILTER_CHINA,
+  FILTER_RUSSIA,
 } from '../constants/config.js'
 import {
   CONFIG_FORM_SELECTOR,
   SOLUTION_OBJECT_CONFIG_SELECTOR,
   FILTER_CONFIG_SELECTOR,
+  SUBFILTER_CONTAINER_SELECTOR,
 } from '../constants/selectors.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
@@ -40,20 +44,27 @@ class Config extends Base {
 
   setListeners () {
     this.getSolutionObjectSelectBox().addEventListener('change', this.updateDependents)
+    this.getFilterSelectBox().addEventListener('change', this.updateSubfilter)
     this.element.addEventListener('submit', this.handleSubmit)
     document.addEventListener('keydown', this.handleKeys)
   }
 
   removeListeners () {
     this.getSolutionObjectSelectBox().removeEventListener('change', this.updateDependents)
+    this.getFilterSelectBox().removeEventListener('change', this.updateSubfilter)
     this.element.removeEventListener('submit', this.handleSubmit)
     document.removeEventListener('keydown', this.handleEnter)
   }
 
   setEventHandlers () {
-    // Update dependent select boxes when solution object changes
+    // Update dependent select boxes when solution object changes (filter)
     this.updateDependents = event => {
       this.handleSolutionObjectChange(event.target.value)
+    }
+
+    // Update dependent select boxes when filter changes (sub-filter)
+    this.updateSubfilter = event => {
+      this.handleFilterChange(event.target.value)
     }
     
     // Form submission via clicking the button
@@ -95,6 +106,41 @@ class Config extends Base {
     }
   }
 
+  handleFilterChange (filter) {
+    const solutionObject = this.getSolutionObjectSelectBox().value
+    const template = getSubfilterTemplate(solutionObject, filter)
+    const subfilters = this.getSubfilterContainer()
+    const hasAfricaFilters = subfilters.innerText.includes('N. Africa')
+    const hasChinaFilters = subfilters.innerText.includes('N. China')
+    const hasRussiaFilters = subfilters.innerText.includes('N.W. Russia')
+
+    if (
+      [SO_COUNTRIES, SO_COUNTRY_CAPITALS].includes(solutionObject)
+      && filter === FILTER_AFRICA
+      && !hasAfricaFilters
+    ) {
+      subfilters.innerHTML = template
+    }
+
+    if (
+      [SO_STATES, SO_STATE_CAPITALS].includes(solutionObject)
+      && filter === FILTER_CHINA
+      && !hasChinaFilters
+    ) {
+      subfilters.innerHTML = template
+    }
+
+    if (
+      [SO_STATES, SO_STATE_CAPITALS].includes(solutionObject)
+      && filter === FILTER_RUSSIA
+      && !hasRussiaFilters
+    ) {
+      subfilters.innerHTML = template
+    }
+    
+    subfilters.innerHTML = template
+  }
+
   getValues () {
     try {
       const data = new FormData(this.getForm())
@@ -103,7 +149,7 @@ class Config extends Base {
       return {
         solution_type: json['solution-type'], 
         solution_object: json['solution-object'],
-        filter: json['filter'],
+        filter: json['subfilter'] || json['filter'],
         show_borders: json['show-borders'],
         limit: this.parseLimit(json['limit']),
         order: json['order'],
@@ -133,6 +179,10 @@ class Config extends Base {
 
   getFilterSelectBox () {
     return this.element.querySelector(FILTER_CONFIG_SELECTOR)
+  }
+
+  getSubfilterContainer () {
+    return this.element.querySelector(SUBFILTER_CONTAINER_SELECTOR)
   }
 
   beginQuiz () {  

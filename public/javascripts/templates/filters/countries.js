@@ -1,7 +1,5 @@
 import {
   FILTER_NONE,
-  FILTER_ASIA,
-  FILTER_NORTH_AMERICA,
   // country-specific filters
   FILTER_AUSTRALIA,
   FILTER_BRAZIL,
@@ -13,21 +11,14 @@ import {
   FILTER_SOUTH_AFRICA,
   FILTER_USA,
 } from '../../constants/config.js'
-import renderRussianFilters from './country_regions/russia.js'
-import renderChineseFilters from './country_regions/china.js'
 
 // Copyright (c) 2026 Nathaniel Wroblewski
 // I am making my contributions/submissions to this project solely in my personal
 // capacity and am not conveying any rights to any intellectual property of any
 // third parties.
 
-const CONTINENT_FILTERS = [
-  { name: 'any continent', value: FILTER_NONE },
-  { name: 'Asia', value: FILTER_ASIA },
-  { name: 'N. America', value: FILTER_NORTH_AMERICA },
-]
-
-const COUNTRY_FILTERS = [
+const FILTERS = [
+  { name: 'any countries', value: FILTER_NONE },
   { name: 'Australia', value: FILTER_AUSTRALIA },
   { name: 'Brazil', value: FILTER_BRAZIL },
   { name: 'Canada', value: FILTER_CANADA },
@@ -40,22 +31,8 @@ const COUNTRY_FILTERS = [
 ]
 
 const renderOption = ({ value, name }) => `<option value="${value}">${name}</option>`
-const CONTINENT_FILTERS_HTML = CONTINENT_FILTERS.reduce((html, option) => html += renderOption(option), '')
-const COUNTRY_FILTERS_HTML = COUNTRY_FILTERS.reduce((html, option) => html += renderOption(option), '')
+const FILTERS_HTML = FILTERS.reduce((html, option) => html += renderOption(option), '')
 
-const render = () => `
-  <optgroup label="CONTINENTS">
-    ${CONTINENT_FILTERS_HTML}
-  </optgroup>
-  <optgroup label="COUNTRIES">
-    ${COUNTRY_FILTERS_HTML}
-  </optgroup>
-  <optgroup label="REGIONS OF CHINA">
-    ${renderChineseFilters()}
-  </optgroup>
-  <optgroup label="REGIONS OF RUSSIA">
-    ${renderRussianFilters()}
-  </optgroup>
-`
+const render = () => FILTERS_HTML
 
 export default render

@@ -1,4 +1,5 @@
 import {
+  FILTER_CHINA,
   FILTER_NORTHERN_CHINA,
   FILTER_NORTHEASTERN_CHINA,
   FILTER_NORTHWESTERN_CHINA,
@@ -14,6 +15,7 @@ import {
 // third parties.
 
 const FILTERS = [
+  { name: 'any region', value: FILTER_CHINA },
   { name: 'N. China', value: FILTER_NORTHERN_CHINA },
   { name: 'N.E. China', value: FILTER_NORTHEASTERN_CHINA },
   { name: 'N.W. China', value: FILTER_NORTHWESTERN_CHINA },

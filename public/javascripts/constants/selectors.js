@@ -7,6 +7,7 @@
 export const CONFIG_FORM_SELECTOR = '.quiz-config'
 export const SOLUTION_OBJECT_CONFIG_SELECTOR = '.config-solution-object'
 export const FILTER_CONFIG_SELECTOR = '.config-filter'
+export const SUBFILTER_CONTAINER_SELECTOR = '.subfilter-container'
 export const HIDDEN_NAME_INPUT_SELECTOR = '.name-input'
 export const DISPLAYED_GUESS_SELECTOR = '.guess'
 export const DIGIT_SELECTOR = '.digit'
