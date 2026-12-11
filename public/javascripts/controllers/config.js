@@ -1,18 +1,12 @@
 import Base from './base.js'
 import renderConfig from '../views/config.js'
-import { getSolutionObjectFilterTemplate, getSubfilterTemplate } from '../utils/filter_template.js'
-import { ENTER } from '../constants/keys.js'
 import {
-  SO_STATES,
-  SO_STATE_CAPITALS,
-  SO_COUNTRIES,
-  SO_COUNTRY_CAPITALS,
-  FILTER_AUSTRALIA,
-  FILTER_NORTHERN_AFRICA,
-  FILTER_AFRICA,
-  FILTER_CHINA,
-  FILTER_RUSSIA,
-} from '../constants/config.js'
+  getSolutionObjectFilterTemplate,
+  getSubfilterTemplate,
+  shouldRenderSubfilterTemplate,
+  shouldRenderFilterTemplate,
+} from '../utils/filter_template.js'
+import { ENTER } from '../constants/keys.js'
 import {
   CONFIG_FORM_SELECTOR,
   SOLUTION_OBJECT_CONFIG_SELECTOR,
@@ -87,58 +81,22 @@ class Config extends Base {
   }
 
   handleSolutionObjectChange (solutionObject) {
-    const select = this.getFilterSelectBox()
-    const options = Array.from(select.options)
-    const template = getSolutionObjectFilterTemplate(solutionObject)
-    const hasStateFilter = options.find(option => option.value === FILTER_AUSTRALIA)
-    const hasRegionFilter = options.find(option => option.value === FILTER_NORTHERN_AFRICA)
+    const element = this.getFilterSelectBox()
 
-    if ([SO_STATES, SO_STATE_CAPITALS].includes(solutionObject) && !hasStateFilter) {
-      return select.innerHTML = template
+    if (shouldRenderFilterTemplate({ solutionObject, element })) {
+      element.innerHTML = getSolutionObjectFilterTemplate(solutionObject)
     }
 
-    if ([SO_COUNTRIES, SO_COUNTRY_CAPITALS].includes(solutionObject) && !hasRegionFilter) {
-      return select.innerHTML = template
-    }
-
-    if (hasStateFilter || hasRegionFilter) {
-      return select.innerHTML = template
-    }
+    this.handleFilterChange(this.getFilterSelectBox().value)
   }
 
   handleFilterChange (filter) {
     const solutionObject = this.getSolutionObjectSelectBox().value
-    const template = getSubfilterTemplate(solutionObject, filter)
-    const subfilters = this.getSubfilterContainer()
-    const hasAfricaFilters = subfilters.innerText.includes('N. Africa')
-    const hasChinaFilters = subfilters.innerText.includes('N. China')
-    const hasRussiaFilters = subfilters.innerText.includes('N.W. Russia')
+    const element = this.getSubfilterContainer()
 
-    if (
-      [SO_COUNTRIES, SO_COUNTRY_CAPITALS].includes(solutionObject)
-      && filter === FILTER_AFRICA
-      && !hasAfricaFilters
-    ) {
-      subfilters.innerHTML = template
-    }
-
-    if (
-      [SO_STATES, SO_STATE_CAPITALS].includes(solutionObject)
-      && filter === FILTER_CHINA
-      && !hasChinaFilters
-    ) {
-      subfilters.innerHTML = template
-    }
-
-    if (
-      [SO_STATES, SO_STATE_CAPITALS].includes(solutionObject)
-      && filter === FILTER_RUSSIA
-      && !hasRussiaFilters
-    ) {
-      subfilters.innerHTML = template
-    }
-    
-    subfilters.innerHTML = template
+    if (shouldRenderSubfilterTemplate({ solutionObject, filter, element })) {
+      element.innerHTML = getSubfilterTemplate(solutionObject, filter)
+    }        
   }
 
   getValues () {

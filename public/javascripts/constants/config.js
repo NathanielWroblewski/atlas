@@ -65,6 +65,32 @@ export const FILTER_CENTRAL_CHINA = 'central_china'
 export const FILTER_SOUTHERN_CHINA = 'southern_china'
 export const FILTER_SOUTHWESTERN_CHINA = 'southwestern_china'
 
+export const FILTER_NORTHEASTERN_USA = 'northeast_usa'
+export const FILTER_SOUTHERN_USA = 'south_usa'
+export const FILTER_MIDWESTERN_USA = 'midwest_usa'
+export const FILTER_WESTERN_USA = 'west_usa'
+
+export const FILTER_JAVA_INDONESIA = 'java_indonesia'
+export const FILTER_SUMATRA_INDONESIA = 'sumatra_indonesia'
+export const FILTER_KALIMANTAN_INDONESIA = 'kalimantan_indonesia'
+export const FILTER_SULAWESI_INDONESIA = 'sulawesi_indonesia'
+export const FILTER_NUSA_TENGGARA_INDONESIA = 'nusa_tenggara_indonesia'
+export const FILTER_MALUKU_ISLANDS_INDONESIA = 'maluku_islands_indonesia'
+export const FILTER_PAPUA_INDONESIA = 'papua_indonesia'
+
+export const FILTER_NORTHERN_BRAZIL = 'northern_brazil'
+export const FILTER_NORTHEASTERN_BRAZIL = 'northeastern_brazil'
+export const FILTER_CENTRAL_WESTERN_BRAZIL = 'central_western_brazil'
+export const FILTER_SOUTHEASTERN_BRAZIL = 'southeastern_brazil'
+export const FILTER_SOUTHERN_BRAZIL = 'southern_brazil'
+
+export const FILTER_NORTHERN_INDIA = 'northern_india'
+export const FILTER_WESTERN_INDIA = 'western_india'
+export const FILTER_SOUTHERN_INDIA = 'southern_india'
+export const FILTER_EASTERN_INDIA = 'eastern_india'
+export const FILTER_NORTHEASTERN_INDIA = 'northeastern_india'
+export const FILTER_CENTRAL_INDIA = 'central_india'
+
 // SHOW BORDERS
 export const SHOW_BORDERS = 'show_borders'
 export const HIDE_BORDERS = 'hide_borders'
@@ -132,6 +158,7 @@ export const ALL_COUNTRY_REGION_FILTERS = [
   FILTER_URAL_RUSSIA,
   FILTER_SIBERIAN_RUSSIA,
   FILTER_FAR_EASTERN_RUSSIA,
+
   FILTER_NORTHERN_CHINA,
   FILTER_NORTHEASTERN_CHINA,
   FILTER_NORTHWESTERN_CHINA,
@@ -139,6 +166,32 @@ export const ALL_COUNTRY_REGION_FILTERS = [
   FILTER_CENTRAL_CHINA,
   FILTER_SOUTHERN_CHINA,
   FILTER_SOUTHWESTERN_CHINA,
+
+  FILTER_NORTHEASTERN_USA,
+  FILTER_SOUTHERN_USA,
+  FILTER_MIDWESTERN_USA,
+  FILTER_WESTERN_USA,
+
+  FILTER_JAVA_INDONESIA,
+  FILTER_SUMATRA_INDONESIA,
+  FILTER_KALIMANTAN_INDONESIA,
+  FILTER_SULAWESI_INDONESIA,
+  FILTER_NUSA_TENGGARA_INDONESIA,
+  FILTER_MALUKU_ISLANDS_INDONESIA,
+  FILTER_PAPUA_INDONESIA,
+
+  FILTER_NORTHERN_BRAZIL,
+  FILTER_NORTHEASTERN_BRAZIL,
+  FILTER_CENTRAL_WESTERN_BRAZIL,
+  FILTER_SOUTHEASTERN_BRAZIL,
+  FILTER_SOUTHERN_BRAZIL,
+
+  FILTER_NORTHERN_INDIA,
+  FILTER_WESTERN_INDIA,
+  FILTER_SOUTHERN_INDIA,
+  FILTER_EASTERN_INDIA,
+  FILTER_NORTHEASTERN_INDIA,
+  FILTER_CENTRAL_INDIA,
 ]
 
 export const ALL_CONTINENT_AND_COUNTRY_AND_COUNTRY_REGION_FILTERS = [
