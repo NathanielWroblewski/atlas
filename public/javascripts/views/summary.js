@@ -17,7 +17,7 @@ const swaps = text => {
 }
 
 const render = ({ element, solutionType, solutionObject, filter, showBorders, score, limit, order }) => {
-  const continent = swaps(filter.split('_').map(cont => capitalize(cont)).join(' '))
+  const continent = filter.split('_').map(cont => swaps(capitalize(cont)).join(' '))
   const type = solutionType === ST_PINPOINT ? 'Pinpoint' : 'Name'
   const object = separate(solutionObject)
   const region = filter === FILTER_NONE ? 'globally' : `in ${continent}`
