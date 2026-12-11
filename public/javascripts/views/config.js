@@ -46,9 +46,9 @@ const BORDER_VISIBILITY = [
 ]
 
 const PROMPT_COUNTS = [
-  { name: 'up to 5', value: 5 },
-  { name: 'up to 10', value: 10 },
-  { name: 'up to 25', value: 25 },
+  { name: 'five', value: 5 },
+  { name: 'ten', value: 10 },
+  { name: '25', value: 25 },
   { name: 'all', value: Infinity },
 ]
 
