@@ -30,9 +30,80 @@ html, body {
 }
 
 .column {
-  width: 800px;
+  width: 390px;
   max-width: 800px;
   margin: 0 auto;
+}
+
+.config-solution-object {
+  width: 230px;
+}
+
+.left {
+  display: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: left;
+}
+
+.center {
+  text-align: left;
+}
+
+.truncate {
+  max-width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 600px) {
+  .column {
+    width: 590px;
+  }
+
+  .config-solution-object {
+    width: 435px;
+  }
+      
+  .truncate {
+    max-width: 450px;
+  }
+}
+
+@media (min-width: 800px) {
+  .banner {
+    min-height: 0;
+  }
+
+  .column {
+    width: 800px;
+  }
+
+  .config-solution-object {
+    width: auto;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+  
+  .left {
+    display: block;
+  }
+  
+  .truncate {
+    max-width: 100%;
+  }
 }
 
 .flexwrap {
@@ -76,18 +147,8 @@ html, body {
   height: 100%; 
 }
 
-.center {
-  text-align: center;
-}
-
 .small {
   font-size: 0.75rem;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
 }
 
 .left {
@@ -130,13 +191,6 @@ html, body {
 
 .reduce {
   font-size: 0.9rem;
-}
-
-.truncate {
-  max-width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .shake {
