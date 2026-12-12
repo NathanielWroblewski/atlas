@@ -36,6 +36,35 @@ export const FILTER_SOUTHERN_AFRICA = 'southern_africa'
 export const FILTER_WESTERN_AFRICA = 'western_africa'
 export const FILTER_CENTRAL_AFRICA = 'central_africa'
 
+export const FILTER_NORTHERN_ASIA = 'northern_asia'
+export const FILTER_CENTRAL_ASIA = 'central_asia'
+export const FILTER_EASTERN_ASIA = 'eastern_asia'
+export const FILTER_SOUTHERN_ASIA = 'southern_asia'
+export const FILTER_SOUTHEASTERN_ASIA = 'southeastern_asia'
+export const FILTER_WESTERN_ASIA = 'western_asia'
+
+export const FILTER_NORTHERN_EUROPE = 'northern_europe'
+export const FILTER_WESTERN_EUROPE = 'western_europe'
+export const FILTER_CENTRAL_EUROPE = 'central_europe'
+export const FILTER_SOUTHERN_EUROPE = 'southern_europe'
+export const FILTER_SOUTHEASTERN_EUROPE = 'southeastern_europe'
+export const FILTER_EASTERN_EUROPE = 'eastern_europe'
+
+export const FILTER_NORTHERN_NORTH_AMERICA = 'northern_north_america'
+export const FILTER_CENTRAL_NORTH_AMERICA = 'central_north_america'
+export const FILTER_CARIBBEAN_NORTH_AMERICA = 'caribbean_north_america'
+
+export const FILTER_AUSTRALASIA_OCEANIA = 'australasia_oceania'
+export const FILTER_MELANESIA_OCEANIA = 'melanesia_oceania'
+export const FILTER_MICRONESIA_OCEANIA = 'micronesia_oceania'
+export const FILTER_POLYNESIA_OCEANIA = 'polynesia_oceania'
+
+export const FILTER_NORTHERN_SOUTH_AMERICA = 'northern_south_america'
+export const FILTER_GUIANAS_SOUTH_AMERICA = 'guianas_south_america'
+export const FILTER_WESTERN_SOUTH_AMERICA = 'western_south_america'
+export const FILTER_EASTERN_SOUTH_AMERICA = 'eastern_south_america'
+export const FILTER_SOUTHERN_SOUTH_AMERICA = 'southern_south_america'
+
 // COUNTRY FILTERS (for state, state capital solution objects)
 export const FILTER_AUSTRALIA = 'australia'
 export const FILTER_BRAZIL = 'brazil'
@@ -130,6 +159,35 @@ export const ALL_CONTINENT_REGION_FILTERS = [
   FILTER_SOUTHERN_AFRICA,
   FILTER_WESTERN_AFRICA,
   FILTER_CENTRAL_AFRICA,
+
+  FILTER_NORTHERN_ASIA,
+  FILTER_CENTRAL_ASIA,
+  FILTER_EASTERN_ASIA,
+  FILTER_SOUTHERN_ASIA,
+  FILTER_SOUTHEASTERN_ASIA,
+  FILTER_WESTERN_ASIA,
+
+  FILTER_NORTHERN_EUROPE,
+  FILTER_WESTERN_EUROPE,
+  FILTER_CENTRAL_EUROPE,
+  FILTER_SOUTHERN_EUROPE,
+  FILTER_SOUTHEASTERN_EUROPE,
+  FILTER_EASTERN_EUROPE,
+
+  FILTER_NORTHERN_NORTH_AMERICA,
+  FILTER_CENTRAL_NORTH_AMERICA,
+  FILTER_CARIBBEAN_NORTH_AMERICA,
+
+  FILTER_AUSTRALASIA_OCEANIA,
+  FILTER_MELANESIA_OCEANIA,
+  FILTER_MICRONESIA_OCEANIA,
+  FILTER_POLYNESIA_OCEANIA,
+
+  FILTER_NORTHERN_SOUTH_AMERICA,
+  FILTER_GUIANAS_SOUTH_AMERICA,
+  FILTER_WESTERN_SOUTH_AMERICA,
+  FILTER_EASTERN_SOUTH_AMERICA,
+  FILTER_SOUTHERN_SOUTH_AMERICA,
 ]
 
 export const ALL_CONTINENT_AND_CONTINENT_REGION_FILTERS = [
