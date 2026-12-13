@@ -55,6 +55,16 @@ export const nameToGeoJSON = (solutionObject, name) => {
   const dataset = SOLUTION_OBJECT_TO_DATASET[solutionObject]
   const nameAttribute = SOLUTION_OBJECT_TO_NAME_ATTR[solutionObject]
   const entityName = name.split(',')[0]
+  const adm1name = name.split(', ')[1]
+  const country = name.split(', ')[2]
 
+  if ([SO_CITIES_POP_1M, SO_CITIES_POP_250K, SO_CITIES_POP_50K].includes(solutionObject)) {
+    return dataset.features.find(entity => {
+      return entity.properties[nameAttribute] === entityName && (
+        (entity.properties.adm1name === adm1name && entity.properties.country === country)
+        || entity.properties.country === adm1name
+      )
+    })
+  }
   return dataset.features.find(entity => entity.properties[nameAttribute] === entityName)
 }
