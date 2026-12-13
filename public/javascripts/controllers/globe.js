@@ -25,6 +25,9 @@ import {
   SO_OCEANS,
   SO_SEAS,
   SO_AIRPORTS,
+  SO_CITIES_POP_1M,
+  SO_CITIES_POP_250K,
+  SO_CITIES_POP_50K,
 } from '../constants/config.js'
 import { HIGHLIGHT_COLOR, HIGHLIGHT_ALPHA, BORDER_COLOR, BORDER_ALPHA } from '../constants/colors.js'
 import COUNTRIES_GEOJSON from '../data/countries.slim.geojson' with { type: 'json' }
@@ -328,7 +331,9 @@ class Globe extends Base {
   // Border visibility
 
   async toggleBorders (solutionObject, isVisible) {
-    const showStates = isVisible && [SO_STATES, SO_STATE_CAPITALS, SO_AIRPORTS].includes(solutionObject)
+    const showStates = isVisible && [
+      SO_STATES, SO_STATE_CAPITALS, SO_AIRPORTS, SO_CITIES_POP_1M, SO_CITIES_POP_250K, SO_CITIES_POP_50K,
+    ].includes(solutionObject)
     const showCountries = isVisible && (showStates // show countries when showing states
       || [SO_COUNTRIES, SO_COUNTRY_CAPITALS, SO_OCEANS, SO_SEAS].includes(solutionObject)
     )

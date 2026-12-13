@@ -9,6 +9,9 @@ import {
   SO_OCEANS,
   SO_SEAS,
   SO_AIRPORTS,
+  SO_CITIES_POP_1M,
+  SO_CITIES_POP_250K,
+  SO_CITIES_POP_50K,
   SHOW_BORDERS,
   HIDE_BORDERS,
   RANDOM_ORDER,
@@ -38,6 +41,9 @@ const POINT_SOLUTION_OBJECTS = [
   { name: 'country capitals', value: SO_COUNTRY_CAPITALS },
   { name: 'state capitals', value: SO_STATE_CAPITALS },
   { name: 'airports', value: SO_AIRPORTS },
+  { name: 'cities (pop. +1M)', value: SO_CITIES_POP_1M },
+  { name: 'cities (pop. +250K)', value: SO_CITIES_POP_250K },
+  { name: 'cities (pop. +50K)', value: SO_CITIES_POP_50K },
 ]
 
 const BORDER_VISIBILITY = [
