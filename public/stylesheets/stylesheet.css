@@ -99,11 +99,7 @@ html, body {
   
   .left {
     display: block;
-  }
-  
-  .truncate {
-    max-width: 100%;
-  }
+  }  
 }
 
 .flexwrap {

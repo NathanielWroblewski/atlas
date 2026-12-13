@@ -6,6 +6,11 @@ import { MAP_FILTER_TO_OCEANS_PROMPT } from '../constants/oceans.js'
 import { MAP_FILTER_TO_SEAS_PROMPT } from '../constants/seas.js'
 import { MAP_FILTER_TO_AIRPORTS_PROMPT } from '../constants/airports.js'
 import {
+  MAP_FILTER_TO_1M_POP_CITIES_PROMPT,
+  MAP_FILTER_TO_250K_POP_CITIES_PROMPT,
+  MAP_FILTER_TO_50K_POP_CITIES_PROMPT,
+} from '../constants/cities.js'
+import {
   SO_COUNTRIES,
   SO_STATES,
   SO_COUNTRY_CAPITALS,
@@ -13,6 +18,9 @@ import {
   SO_OCEANS,
   SO_SEAS,
   SO_AIRPORTS,
+  SO_CITIES_POP_1M,
+  SO_CITIES_POP_250K,
+  SO_CITIES_POP_50K,
   RANDOM_ORDER,
   ALPHABETICAL_ORDER,
   STATIC_DAILY_ORDER,
@@ -81,6 +89,9 @@ class Dealer {
       case SO_OCEANS: return [...MAP_FILTER_TO_OCEANS_PROMPT[filter]]
       case SO_SEAS: return [...MAP_FILTER_TO_SEAS_PROMPT[filter]]
       case SO_AIRPORTS: return [...MAP_FILTER_TO_AIRPORTS_PROMPT[filter]]
+      case SO_CITIES_POP_1M: return [...MAP_FILTER_TO_1M_POP_CITIES_PROMPT[filter]]
+      case SO_CITIES_POP_250K: return [...MAP_FILTER_TO_250K_POP_CITIES_PROMPT[filter]]
+      case SO_CITIES_POP_50K: return [...MAP_FILTER_TO_50K_POP_CITIES_PROMPT[filter]]
       default:
         throw new Error(`Unhandled configuration solution object "${solution_object}" in Dealer model`)
     }

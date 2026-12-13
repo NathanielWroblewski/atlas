@@ -16,8 +16,18 @@ export const SO_STATE_CAPITALS = 'state_capitals'
 export const SO_OCEANS = 'oceans'
 export const SO_SEAS = 'seas'
 export const SO_AIRPORTS = 'airports'
+export const SO_CITIES_POP_1M = 'cities_pop_1m'
+export const SO_CITIES_POP_250K = 'cities_pop_250k'
+export const SO_CITIES_POP_50K = 'cities_pop_50k'
 
-export const SO_POINTS = [SO_COUNTRY_CAPITALS, SO_STATE_CAPITALS, SO_AIRPORTS]
+export const SO_POINTS = [
+  SO_COUNTRY_CAPITALS,
+  SO_STATE_CAPITALS,
+  SO_AIRPORTS,
+  SO_CITIES_POP_1M,
+  SO_CITIES_POP_250K,
+  SO_CITIES_POP_50K,
+]
 export const SO_REGIONS = [SO_COUNTRIES, SO_STATES, SO_OCEANS, SO_SEAS]
 
 // CONTINENT FILTERS
@@ -141,6 +151,9 @@ export const ALL_SOLUTION_OBJECTS = [
   SO_OCEANS,
   SO_SEAS,
   SO_AIRPORTS,
+  SO_CITIES_POP_1M,
+  SO_CITIES_POP_250K,
+  SO_CITIES_POP_50K,
 ]
 
 export const ALL_CONTINENT_FILTERS = [
